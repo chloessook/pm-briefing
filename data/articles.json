@@ -1,142 +1,148 @@
 {
-  "updatedAt": "2026-12-16T16:06:45.238Z",
+  "updatedAt": "2026-12-16T16:15:42.849Z",
   "date": "2026-12-17",
   "articles": [
     {
       "id": "mk-20261217-01",
       "tab": "mk",
-      "section": "종합",
+      "section": "IT·테크",
       "source": "매일경제",
       "date": "2026-12-17",
-      "url": "https://www.mk.co.kr/news/society/12236131",
-      "title": "CXMT로 이직한 韓엔지니어 … 中 구금 3년 만에 징역 8년형",
-      "summary": "중국 반도체 기업 CXMT로 이직했던 한국인 엔지니어가 반간첩법 위반 혐의로 구금된 지 3년 만에 징역 8년형을 선고받았다. 이번 판결은 글로벌 인력 이동과 기술 유출 방지 조치가 국가 안보 및 외교적 차원에서 얼마나 엄격히 다뤄지고 있는지를 보여준다.",
+      "url": "https://www.mk.co.kr/news/realestate/12235796",
+      "title": "호반산업 건설안전관리 최고 등급",
+      "summary": "국토교통부 발표에 따르면 공공 건설현장 안전관리 미흡 시공사 비율이 1년 새 절반 이하로 감소했으나, 최고 등급인 '매우 우수'는 호반산업 단 한 곳에 그쳤다.",
       "paragraphs": [
-        "중국 안후이성 허페이시 중급인민법원은 삼성전자와 SK하이닉스 등 국내 주요 반도체 기업 출신으로 CXMT에 이직했던 한국인 엔지니어에게 반간첩법 위반 혐의로 징역 8년형을 선고했다.",
-        "해당 엔지니어가 체포된 지 약 3년 만에 실형이 확정되면서, 미·중 기술 패권 경쟁 속에서 핵심 기술 인력의 국가 간 이동에 대한 사법적 리스크가 현실화되었다.",
-        "이번 사건은 반도체 등 국가 핵심 산업뿐만 아니라 첨단 IT 및 AI 분야에서 글로벌 인재 채용과 컴플라이언스 관리가 기업의 생존을 좌우하는 중요한 요소임을 시사한다."
+        "국토교통부는 최근 공공 건설현장을 대상으로 실시한 안전관리 수준 평가 결과를 공개했다.",
+        "조사 결과 전반적인 안전 미흡 시공사 비중은 크게 줄어들었으나, 최상위 등급인 '매우 우수'를 획득한 곳은 호반산업이 유일했다.",
+        "이는 건설업계 전반의 하한선은 높아졌으나 엄격한 최고 수준의 안전 관리 체계를 증명한 곳은 드물다는 것을 보여준다."
       ],
-      "pmPoint": "글로벌 기술 인재 채용 및 리모트 협업 툴 기획 시, 국가별 데이터 주권 및 보안 컴플라이언스 모듈을 강화하여 민감 정보 접근 권한을 세분화하고 감사 로그(Audit Log) 추적 기능을 최우선으로 구축해야 합니다.",
-      "pmCategory": "신뢰·안전·규제"
+      "pmPoint": "국토부의 안전관리 평가 지표가 강화되고 최고 등급 획득이 희소해짐에 따라, 건설 B2B SaaS 제품 내에 실시간 위험요소 차단율과 현장 점검 완료율을 자동 리포팅하는 '국토부 평가 대비 대시보드' 모듈을 구축하여 차별화된 컴플라이언스 가치를 제공해야 합니다.",
+      "pmCategory": "신뢰·안전·규제",
+      "updatedAt": 1797437697741
     },
     {
       "id": "mk-20261217-02",
       "tab": "mk",
-      "section": "종합",
+      "section": "IT·테크",
       "source": "매일경제",
       "date": "2026-12-17",
-      "url": "https://www.mk.co.kr/news/world/12236109",
-      "title": "러트닉 \"내가 삼성 지분 15% 요구? … 가짜뉴스 보도한 FT는 사과하라\"",
-      "summary": "하워드 러트닉 미국 상무장관이 과거 한미 정상회담을 앞두고 미국 정부의 삼성 지분 15% 확보를 요구했다는 보도에 대해 전면 부인하며 파이낸셜타임스(FT)에 사과를 요구했다. 해당 보도는 한미 경제 및 반도체 동맹 관계에서 민감한 지분 및 투자 이슈가 국제적 논란이 될 수 있음을 보여준다.",
+      "url": "https://www.mk.co.kr/news/realestate/12235794",
+      "title": "총파업 예고한 LH노조… 공공주도 '닥공'도 암초",
+      "summary": "한국토지주택공사(LH) 노동조합이 정부의 조직 분리 추진에 반발해 대정부 총력투쟁에 돌입했다. 노조와의 협의 없이 조직 개편을 강행하면 총파업에 나서겠다고 예고하면서 정부의 주택 ..",
       "paragraphs": [
-        "하워드 러트닉 미국 상무장관은 지난해 8월 한미 정상회담을 앞두고 한국 정부에 삼성 지분 15%를 미국 정부가 확보하게 해달라고 요구했다는 외신 보도에 대해 강력히 반박했다.",
-        "로이터통신 등에 따르면 러트닉 장관은 해당 보도가 명백한 가짜뉴스라고 규정하며 파이낸셜타임스(FT) 측에 공식 사과를 촉구했다.",
-        "이번 논란은 글로벌 반도체 공급망과 대기업 지배구조를 둘러싼 미 정치권의 발언이 국제 금융 시장과 기업 가치에 즉각적인 파장을 일으키고 있음을 시사한다."
+        "한국토지주택공사(LH) 노동조합이 정부의 조직 분리 추진에 반발해 대정부 총력투쟁에 돌입했다.",
+        "노조와의 협의 없이 조직 개편을 강행하면 총파업에 나서겠다고 예고하면서 정부의 주택 .."
       ],
-      "pmPoint": "글로벌 대외 경제 리스크나 규제 이슈가 실시간으로 프로덕트에 미치는 영향을 파악하기 위해, 대시보드 내에 거시경제 뉴스 피드 및 지분 변동성 알림 봇을 연동하여 경영진의 즉각적인 대응을 지원해야 합니다.",
-      "pmCategory": "플랫폼·생태계"
+      "pmPoint": "[IT·테크] \"총파업 예고한 LH노조… 공공주도 '닥공'도 암초\" 이슈와 관련해 타겟 고객의 의사결정 병목·비용 민감도 변화를 제품 온보딩 및 핵심 지표(전환율·리텐션) 가설로 연결해 우선순위를 점검하세요.",
+      "updatedAt": 1797437697741
     },
     {
       "id": "mk-20261217-03",
       "tab": "mk",
-      "section": "종합",
+      "section": "IT·테크",
       "source": "매일경제",
       "date": "2026-12-17",
-      "url": "https://www.mk.co.kr/news/business/12236105",
-      "title": "EU서 테슬라 자율주행 길 열렸지만…국토부 “중국산은 아직 검증 더 필요”",
-      "summary": "유럽연합(EU) 전역에서 테슬라의 감독형 자율주행 시스템 도입이 승인된 반면, 국내 국토교통부는 중국에서 생산된 테슬라 차량의 국내 도입에 대해 신중한 검증이 필요하다는 입장을 고수했다. 자율주행 기술의 지역별 규제 승인 속도와 제조 국가에 따른 인증 기준 차이가 글로벌 모빌리티 시장의 변수로 작용하고 있다.",
+      "url": "https://www.mk.co.kr/news/realestate/12235793",
+      "title": "\"재초환에 착공못해\" 거리 나온 재건축조합",
+      "summary": "재건축초과이익환수제(재초환)에 반발하여 전국 재건축 조합장들이 청와대 앞에서 제도 폐지를 요구하며 삭발 투쟁을 단행했다.",
       "paragraphs": [
-        "EU 27개 회원국에서 테슬라의 감독형 자율주행 시스템을 사용할 수 있는 규제적 길이 열리면서 유럽 내 완전자율주행 상용화 경쟁이 가속화될 전망이다.",
-        "반면 한국 국토교통부는 테슬라 자율주행의 국내 도입 자체는 열려 있으나, 상하이 등 중국 공장에서 생산된 차량의 국내 수입 및 도입에 대해서는 철저한 안전 검증이 선행되어야 한다고 밝혔다.",
-        "이처럼 지역별, 제조 국가별로 상이한 규제 장벽은 글로벌 모빌리티 및 소프트웨어 정의 차량(SDV) 서비스 제공 기업들이 국가별 맞춤형 릴리스 전략을 수립해야 함을 보여준다."
+        "서울 강남권을 비롯해 대전, 대구, 부산 등 전국 각지의 재건축 조합장들이 상경해 집회를 열었다.",
+        "이들은 재건축초과이익환수제로 인해 사업 착공이 지연되고 조합원 부담이 가중된다고 주장했다.",
+        "제도 폐지를 촉구하며 삭발 투쟁까지 불사하는 등 정부 규제에 대한 업계의 반발이 거세지고 있다."
       ],
-      "pmPoint": "국가별/제조국별로 상이한 자율주행 규제와 인증 상태를 동적으로 반영하여, 앱 내 차량 연동 및 자율주행 기능 활성화 옵션을 지역별 빌드(Build) 단위로 유연하게 제어하는 피처 플래그(Feature Flag) 시스템을 설계해야 합니다.",
-      "pmCategory": "신뢰·안전·규제"
+      "pmPoint": "재초환 등 부동산 규제로 인한 조합의 사업 지연 리스크에 대응하기 위해, 프롭테크 및 정비사업 관리 플랫폼 내에 조합원 분담금 시뮬레이션과 규제 시나리오별 리스크 진단 툴을 고도화하여 가입 조합의 이탈을 방지해야 합니다.",
+      "pmCategory": "결제·커머스",
+      "updatedAt": 1797437697741
     },
     {
       "id": "mk-20261217-04",
       "tab": "mk",
-      "section": "종합",
+      "section": "IT·테크",
       "source": "매일경제",
       "date": "2026-12-17",
-      "url": "https://www.mk.co.kr/news/world/12236084",
-      "title": "과일·채소·우유 공급 다 꼬였다?…호주 국민마트 ‘연말 악몽’ 이유가",
-      "summary": "호주 최대 슈퍼마켓 체인 울워스가 대규모 사이버 공격 여파로 온라인 쇼핑 서비스를 연말까지 중단하기로 결정했다. 개인정보 유출에 이어 오프라인 매장 및 물류 공급망 전체에 차질이 빚어지면서 연말 성수기 식료품 유통에 비상등이 켜졌다.",
+      "url": "https://www.mk.co.kr/news/realestate/12235792",
+      "title": "서울 토허구역 실거주 확인… 내년 5월부터 휴대전화로",
+      "summary": "서울시가 토지거래허가구역 내 실거주 의무 이행 여부를 확인하기 위해 자체 개발한 비대면 사후이용실태조사 서비스를 내년 5월부터 도입한다.",
       "paragraphs": [
-        "호주 유통업계 1위 울워스가 최근 발생한 심각한 사이버 공격의 여파로 연말까지 온라인 쇼핑 및 배송 서비스 운영을 전면 중단한다고 발표했다.",
-        "이번 보안 사고로 인해 고객 개인정보 유출뿐만 아니라 오프라인 매장의 재고 관리 및 물류 네트워크 전반에 연쇄적인 마비가 발생했다.",
-        "이 사태는 이커머스 및 물류 플랫폼에서 보안 사고가 단순한 데이터 유출을 넘어 물리적 공급망 붕괴와 매출 직격탄으로 이어질 수 있음을명확히 보여준다."
+        "서울시는 토지거래허가구역의 실거주 확인 업무를 효율화하기 위해 비대면 사후이용실태조사 서비스를 자체 개발했다고 밝혔다.",
+        "내년 1월까지 용산구에서 시범 운영을 거친 뒤, 내년 5월부터 본격적으로 휴대전화를 통한 비대면 조사 방식을 전면 도입할 예정이다.",
+        "이를 통해 행정 비용을 절감하고 실거주 의무 위반에 대한 모니터링 실효성을 높일 계획이다."
       ],
-      "pmPoint": "이커머스/물류 서비스 기획 시 결제 및 주문 처리 시스템에 대한 실시간 침입 탐지 시스템(IDS)과 페일오버(Fail-over) 백업 서버를 구축하고, 공급망 장애 시 즉시 가동되는 대체 재고 소싱 라우팅 UX를 마련해야 합니다.",
-      "pmCategory": "결제·커머스"
+      "pmPoint": "서울시의 모바일 기반 비대면 실거주 조사 도입에 맞춰, 부동산 민원·행정 처리 앱 온보딩 프로세스에 간편인증 기반의 실거주 증빙 서류 자동 제출 및 푸시알림 연동 기능을 우선 구현하여 사용자 이탈률을 낮춰야 합니다.",
+      "pmCategory": "사용자·UX",
+      "updatedAt": 1797437697741
     },
     {
       "id": "mk-20261217-05",
       "tab": "mk",
-      "section": "경제·AI",
+      "section": "증권",
       "source": "매일경제",
       "date": "2026-12-17",
-      "url": "https://www.mk.co.kr/news/economy/12235993",
-      "title": "“북한도 아닌데, 고향 못갑니다”…시군구 56% 인구소멸위험",
-      "summary": "산업연구원의 K-지방소멸지수 발표에 따르면 전국 시군구의 56%가 인구소멸 위험에 처했으며 15년간 소멸위험을 탈출한 곳은 단 2곳에 불과했습니다. 지방 소멸 가속화는 인구 유출과 지역 경제 침체로 직결되어 국가적 구조 변화를 요구하고 있습니다.",
+      "url": "https://www.mk.co.kr/news/stock/12235989",
+      "title": "“원금손실? 내 일은 아니겠지”…경고에도 100조 넘은 파생결합상품",
+      "summary": "국내 파생결합증권 및 사채 잔액이 3분기 기준 3년 9개월 만에 100조 원을 다시 넘어섰습니다. 특히 원금보장형으로 오인하기 쉬운 파생결합사채(ELB)와 DLB 발행이 크게 늘어나며 투자자 주의가 요구됩니다.",
       "paragraphs": [
-        "산업연구원은 최근 K-지방소멸지수를 발표하며 전국 시군구의 과반수가 넘는 56%가 심각한 인구소멸 위험 단계에 진입했다고 진단했습니다. 특히 15년 전 소멸위험 지역으로 분류되었던 75곳 중 위기에서 벗어난 곳은 단 2곳에 불과해 고착화 양상을 보이고 있습니다.",
-        "이러한 지방 인구 감소 추세는 단순한 인구 통계의 문제를 넘어 지역 상권 붕괴, 지방 대학 폐교, 지역 노동력 부족 등 경제 전반의 연쇄적인 타격으로 이어지고 있습니다.",
-        "정부와 지자체는 물론 민간 기업들도 수도권 집중 현상에 대응해 비대면 서비스나 지역 상생형 비즈니스 모델을 시급히 모색해야 하는 국면입니다."
+        "국내 파생결합증권과 사채의 총 잔액이 3분기 들어 100조 원을 회복하며 시중 자금이 다시 파생상품으로 유입되고 있습니다.",
+        "이 중 원금이 보장된다는 인식이 강한 ELB와 DLB 등의 파생결합사채 발행량이 전분기 대비 두 자릿수 증가율을 기록했습니다.",
+        "금융당국과 전문가들의 경고에도 불구하고 고수익을 추구하는 투자수요가 맞물리면서 관련 상품 규모는 당분간 유지될 전망입니다."
       ],
-      "pmPoint": "전국 시군구의 56%가 인구소멸 위험에 처한 인구 구조적 현실에 맞춰, 지역 소상공인 대상 SaaS 제품의 온보딩 플로우에 '비대면 원격 관리 및 자동화 기능'을 전면 배치하여 인력 부족 문제를 해결할 수 있는 가치를 소구해야 합니다.",
-      "pmCategory": "성장·지표"
+      "pmPoint": "금융 플랫폼 내 고위험 파생결합사채(ELB·DLB) 가입 프로세스에서 '원금 보장 비보장' 여부를 명확히 인지시키는 마찰 장치(Friction)를 도입하고, 투자 위험도 고지 확인 단계를 UX 리서치를 통해 전면 개편해야 합니다.",
+      "pmCategory": "결제·커머스",
+      "updatedAt": 1797437725280
     },
     {
       "id": "mk-20261217-06",
       "tab": "mk",
-      "section": "경제·AI",
+      "section": "증권",
       "source": "매일경제",
       "date": "2026-12-17",
-      "url": "https://www.mk.co.kr/news/economy/12235944",
-      "title": "돈 주고도 석유 못 사는 날 온다…日 40%·韓 10% 이 숫자가 위험한 이유 [딥 머니 토크]",
-      "summary": "양수영 전 한국석유공사 대표는 인터뷰를 통해 향후 석유 공급 부족 가능성과 이에 따른 에너지 안보 위기를 경고했습니다. 일본과 한국 등 자원 빈국들이 겪을 수 있는 수급 불안정은 산업 전반의 비용 상승과 공급망 재편을 야기할 수 있습니다.",
+      "url": "https://www.mk.co.kr/news/stock/12235953",
+      "title": "“200만닉스 와도 본전 택도 없습니다”…레버리지 개미 ‘전원손실’",
+      "summary": "최근 6개월간 국내 증시의 변동성 확대 속에서 레버리지 ETF 투자자들이 '음의 복리' 효과로 인해 원금의 80% 이상을 잃는 전원 손실을 기록했습니다. 주가 하락 폭보다 레버리지 상품의 낙폭이 두 배 이상 크고 괴리율까지 확대되며 개인 투자자의 피해가 가중되고 있습니다.",
       "paragraphs": [
-        "'석유 없는 지구'의 저자 양수영 전 한국석유공사 대표는 유전 개발의 위험성과 향후 화석연료 고갈에 따른 공급망 충격을 경고했습니다. 돈을 주고도 석유를 구하지 못하는 '오일 쇼크'가 재발할 가능성이 제기되면서 글로벌 에너지 시장의 불확실성이 커지고 있습니다.",
-        "특히 일본은 40%, 한국은 10% 수준의 자원 자급률 및 비축 구조를 가지고 있어 에너지 수급 위기에 매우 취약한 구조적 한계를 안고 있습니다.",
-        "이에 따라 전통 에너지 의존도를 낮추고 신재생 에너지 및 자원 효율화 기술로의 전환이 기업 생존의 핵심 과제로 부상하고 있습니다."
+        "주요 증권사들의 투자자 수익률 분석 결과, 최근 6개월 동안 레버리지 상품에 투자한 개인들은 2만 원대였던 가격이 5천 원대로 추락하며 큰 손실을 입었습니다.",
+        "지수가 횡보하거나 등락을 반복할 때 자산이 깎이는 '음의 복리' 현상이 가속화되면서 단순 주가 하락률보다 훨씬 큰 원금 손실로 이어졌습니다.",
+        "여기에 거래량 감소로 인한 괴리율까지 확대되면서 매매 과정에서의 실질적 손실 규모가 더욱 커진 것으로 나타났습니다."
       ],
-      "pmPoint": "한국의 낮은 에너지 자급률(10%)과 석유 수급 불안정 리스크에 대응해, B2B 물류 및 제조 플랜트 SaaS 제품군에 '실시간 에너지 소비량 모니터링 및 탄소·연료 절감 최적화 AI 추천 엔진'을 핵심 과금 티어의 차별화 기능으로 탑재해야 합니다.",
-      "pmCategory": "AI 제품·에이전트"
+      "pmPoint": "주식 거래 앱(MTS)에서 레버리지·인버스 상품 주문 시, 과거 6개월간 음의 복리로 인한 실제 수익률 괴리율 데이터를 경고 팝업으로 실시간 노출하고 고위험 파생 상품 전용 온보딩 퀴즈를 의무화해야 합니다.",
+      "pmCategory": "사용자·UX",
+      "updatedAt": 1797437725280
     },
     {
       "id": "mk-20261217-07",
       "tab": "mk",
-      "section": "경제·AI",
+      "section": "증권",
       "source": "매일경제",
       "date": "2026-12-17",
-      "url": "https://www.mk.co.kr/news/economy/12235917",
-      "title": "\"한은 지방이전땐 국가 대외신인도 악영향\"",
-      "summary": "신현송 한국은행 총재는 한은 본점의 지방 이전이 중앙은행 제도의 신뢰 훼손 및 국가 대외신인도 하락으로 이어질 수 있다고 우려했습니다. 정부의 2차 공공기관 이전 추진 속에서 핵심 금융 인프라의 물리적 위치가 거시경제 신뢰도에 미치는 영향이 주목받고 있습니다.",
+      "url": "https://www.mk.co.kr/news/stock/12235951",
+      "title": "하이닉스 자사주 매입 약발 끝…18일 日 금리인상도 추가 악재 [머니닥터 시장진단]",
+      "summary": "코스피가 AI 산업 자금 조달 우려와 경기 침체 전망 속에서 5000선 아래로 하락했습니다. SK하이닉스의 자사주 매입 효과가 소멸된 가운데 오는 18일 일본의 금리 인상 가능성까지 겹치며 시장의 변동성이 커지고 있습니다.",
       "paragraphs": [
-        "신현송 한국은행 총재는 정부의 2차 공공기관 이전 발표와 관련해, 한국은행 본점이 지방으로 이전할 경우 중앙은행의 정책 수행 신뢰도가 훼손될 수 있다는 입장을 밝혔습니다.",
-        "중앙은행의 물리적 위치와 글로벌 금융 네트워크 간의 밀접한 연계성 때문에 이러한 이전이 국가 대외신인도에 부정적 영향을 미칠 수 있다는 분석입니다.",
-        "균형발전이라는 정책적 목표와 금융 통화 당국의 글로벌 소통 및 시장 안정성 유지라는 기능적 요구 사이의 정합성 검토가 요구되고 있습니다."
+        "이달 들어 처음으로 코스피가 장중 5000선을 하회하며 투자 심리가 급격히 위축되는 양상을 보였습니다.",
+        "글로벌 인공지능(AI) 산업 전반의 자금 조달 경색 우려와 실물 경기 침체 시그널이 복합적으로 작용했습니다.",
+        "여기에 SK하이닉스 등 대형주의 방어력 약화와 일본 중앙은행의 금리 인상 리스크가 추가 악재로 부각되고 있습니다."
       ],
-      "pmPoint": "중앙은행 지방 이전 논란에 따른 대외신인도 및 거시경제 변동성 리스크를 고려하여, 핀테크 및 금융 데이터 대시보드 서비스의 실시간 환율·국가신용도 연동 위젯에 '리스크 시나리오별 알림 설정 기능'을 추가해 기관 고객의 즉각적인 대응을 지원해야 합니다.",
-      "pmCategory": "플랫폼·생태계"
+      "pmPoint": "거시경제 악재와 글로벌 금리 이슈가 겹치는 장세에서는 MTS 실시간 푸시 알림 타겟팅을 정교화하여, 포트폴리오 내 고위험 자산 비중이 높은 사용자에게 리스크 관리 가이드 콘텐츠를 자동으로 제안하는 개인화 피드백 기능을 구축해야 합니다.",
+      "pmCategory": "성장·지표",
+      "updatedAt": 1797437725280
     },
     {
       "id": "mk-20261217-08",
       "tab": "mk",
-      "section": "경제·AI",
+      "section": "부동산",
       "source": "매일경제",
       "date": "2026-12-17",
-      "url": "https://www.mk.co.kr/news/economy/12235913",
-      "title": "유럽서 인정받은 '중국산 모델Y'… 韓시장도 테슬라 쓰나미 덮칠라",
-      "summary": "유럽연합이 테슬라의 감독형 FSD를 27개국 전역에서 허용하면서 중국산 테슬라 등 수입차의 국내 시장 공세도 거세질 전망입니다. 글로벌 자율주행 규제 완화와 중국산 전기차의 약진은 국내 완성차 및 모빌리티 생태계에 강력한 지각변동을 예고하고 있습니다.",
+      "url": "https://www.mk.co.kr/news/world/12236061",
+      "title": "젠슨 황 복귀 11일 만에 또…‘불륜 스캔들’ 확산에 뉴욕주도 엔비디아 조사",
+      "summary": "엔비디아 젠슨 황 CEO를 둘러싼 혼외관계 의혹과 중국 반도체 밀반출 논란에 대해 미국 캘리포니아에 이어 뉴욕주 당국까지 조사를 확대하고 있습니다. 경영진 리스크와 규제 불확실성이 겹치며 기업 거버넌스 차원의 대응이 요구되고 있습니다.",
       "paragraphs": [
-        "유럽연합은 최근 테슬라의 감독형 완전자율주행(FSD) 시스템을 EU 27개 회원국 전체에서 공식 허용하기로 결정하며 자율주행 상용화에 속도를 내고 있습니다.",
-        "이러한 규제 완화와 더불어 가격 경쟁력을 갖춘 중국산 테슬라 모델Y 등 수입 전기차들이 유럽에 이어 한국 시장까지 거세게 파고들 가능성이 높아졌습니다.",
-        "국내 모빌리티 시장은 수입차의 공세 속에서 소프트웨어 중심 자동차(SDV) 전환과 자율주행 기술 고도화를 통한 차별화 전략 마련이 시급해졌습니다."
+        "젠슨 황 엔비디아 CEO의 개인사 스캔들과 반도체 수출 통제 규제 위반 의혹이 동시에 불거졌습니다.",
+        "캘리포니아주에 이어 뉴욕주 금융 및 법 집행 당국까지 나서 엔비디아 이사회와 경영진을 상대로 조사를 강화하고 있습니다.",
+        "글로벌 AI 반도체 생태계의 핵심 기업인 엔비디아를 둘러싼 사법 리스크가 주가와 파트너십 전반에 부담으로 작용하고 있습니다."
       ],
-      "pmPoint": "유럽의 테슬라 FSD 허용 및 중국산 수입차의 국내 공세 심화에 맞춰, 커넥티드 카 및 내비게이션 UX 설정 메뉴에 '자율주행 주행 보조 데이터 실시간 공유 및 ADAS 주행 리포트' 기능을 도입하여 테슬라 및 수입차 사용자층의 이탈을 방어하고 락인(Lock-in) 지표를 개선해야 합니다.",
-      "pmCategory": "사용자·UX"
+      "pmPoint": "B2B AI 파트너십 및 클라우드 인프라 대시보드 제품에서 특정 빅테크 공급사의 지정학적·규제 리스크 지표를 모니터링할 수 있는 '서드파티 벤더 컴플라이언스 헬스체크' 위젯을 추가하여 엔터프라이즈 고객의 선제적 리스크 관리를 지원해야 합니다.",
+      "pmCategory": "신뢰·안전·규제",
+      "updatedAt": 1797437725280
     },
     {
       "id": "tech-20261217-01",
@@ -144,24 +150,25 @@
       "section": "AI & Startups",
       "source": "TechCrunch",
       "date": "2026-12-17",
-      "url": "https://techcrunch.com/2026/12/16/north-korean-hackers-stole-a-record-7-4-billion-in-cryptocurrency-in-2026/",
-      "title": "North Korean hackers stole a record $7.4 billion in cryptocurrency in 2026",
-      "titleKo": "북한 해커들, 2026년에 사상 최대 74억 달러 규모의 암호화폐 탈취",
+      "url": "https://techcrunch.com/2026/12/16/amazons-echo-show-16-shipping-now-doubles-as-an-ai-powered-family-organizer/",
+      "title": "Amazon’s Echo Show 16, shipping now, doubles as an AI-powered family organizer",
+      "titleKo": "지금 배송 중인 아마존의 에코 쇼 16, AI 기반 패밀리 오가니저로 진화",
       "cefr": "B2",
-      "summaryEn": "North Korean state-sponsored hackers have stolen a record-breaking $7.4 billion in cryptocurrency in 2026, posing massive cybersecurity threats to global digital asset platforms. These funds are increasingly suspected of financing illicit weapons programs, heightening the urgency for rigorous Web3 security standards.",
-      "summaryKo": "북한의 국가 배후 해커들이 2026년에 사상 최대 규모인 74억 달러 상당의 암호화폐를 탈취하며 글로벌 디지털 자산 플랫폼에 막대한 사이버 보안 위협을 가했습니다. 이 자금은 불법 무기 개발 자금으로 쓰이는 것으로 의심되어, 엄격한 웹3 보안 표준 마련의 시급성을 높이고 있습니다.",
+      "summaryEn": "Amazon has released the $499.99 Echo Show 16, a smart display that integrates shared family calendars, tasks, and smart home controls with conversational AI. It aims to serve as a centralized hub for household management and entertainment.",
+      "summaryKo": "아마존이 공유 가족 캘린더, 할 일, 스마트홈 제어를 대화형 AI와 통합한 499.99달러짜리 스마트 디스플레이 '에코 쇼 16'을 출시했습니다. 가정 내 관리와 엔터테인먼트를 위한 중앙 허브 역할을 목표로 합니다.",
       "paragraphsEn": [
-        "Cryptocurrency platforms have continuously faced sophisticated attacks from state-backed hacking syndicates aiming to bypass traditional financial sanctions. In 2026 alone, the stolen volume reached an unprecedented $7.4 billion, underscoring systemic vulnerabilities in decentralized protocols and cross-chain bridges.",
-        "Security analysts point out that these threat actors leverage advanced social engineering, supply chain compromises, and zero-day exploits targeting crypto exchanges and wallet providers. The sheer scale of the theft highlights the urgent need for institutional-grade security guardrails across the entire Web3 ecosystem.",
-        "Regulators and industry leaders are now pushing for mandatory compliance frameworks, real-time transaction monitoring, and multi-sig governance models to thwart these persistent state-sponsored intrusions before funds can be laundered globally."
+        "Amazon is expanding its smart home footprint by launching the Echo Show 16, priced at $499.99. This updated device shifts the focus from a basic media screen to a comprehensive family management center.",
+        "At its core, the device leverages conversational AI to parse natural language requests for scheduling, grocery lists, and chore tracking. It consolidates multiple disparate household tools into a single, always-on interface.",
+        "Beyond organization, it retains standard smart home controls and video streaming capabilities. This multifunctionality attempts to justify the premium price tag in a competitive consumer hardware market."
       ],
       "paragraphsKo": [
-        "암호화폐 플랫폼들은 전통적인 금융 제재를 우회하려는 국가 배후 해킹 조직의 고도화된 공격에 지속적으로 직면해 왔습니다. 2026년 한 해 동안만 탈취된 규모가 전례 없는 74억 달러에 달하며, 탈중앙화 프로토콜과 크로스체인 브리지의 체계적인 취약성을 여실히 보여주었습니다.",
-        "보안 분석가들은 이러한 위협 행위자들이 암호화폐 거래소와 지갑 업체를 타겟으로 고차원의 사회공학적 기법, 공급망 침해, 제로데이 취약점을 악용한다고 지적합니다. 이번 대규모 탈취 사건은 웹3 생태계 전반에 걸쳐 기관 수준의 보안 가드레일이 시급함을 강조합니다.",
-        "규제 기관과 업계 리더들은 자금이 전 세계적으로 세탁되기 전에 이러한 지속적인 국가 배후 침해를 차단하기 위해 의무적인 규정 준수 프레임워크, 실시간 거래 모니터링, 다중 서명 거버넌스 모델을 강력히 추진하고 있습니다."
+        "아마존이 499.99달러 가격의 에코 쇼 16을 출시하며 스마트홈 시장 내 입지를 넓히고 있습니다. 이번에 업그레이드된 기기는 단순한 미디어 화면에서 포괄적인 가족 관리 센터로 초점을 이동시켰습니다.",
+        "핵심적으로 이 기기는 대화형 AI를 활용하여 일정 관리, 식료품 목록, 집안일 추적에 대한 자연어 요청을 처리합니다. 서로 분산되어 있던 여러 가정용 도구를 상시 켜져 있는 단일 인터페이스로 통합합니다.",
+        "조직화 기능 외에도 표준 스마트홈 제어 및 비디오 스트리밍 기능을 유지합니다. 이러한 다기능성은 경쟁이 치열한 소비자 하드웨어 시장에서 고가 가격대를 정당화하려는 시도입니다."
       ],
-      "pmPoint": "웹3·핀테크 프로덕트 기획 시 자산 이동 및 출금 플로우에 지연 승인(Time-lock)과 이상 거래 탐지(FDS) 기반의 다중 서명(Multi-sig) 로직을 필수 도입하여 대규모 탈취 리스크를 방어하세요.",
-      "pmCategory": "신뢰·안전·규제"
+      "pmPoint": "가정용 AI 하드웨어 기획 시, 여러 구성원이 공유하는 캘린더나 장보기 목록 같은 반복적이고 마찰이 잦은 일상 태스크를 음성 및 멀티모달 입력으로 단번에 처리하도록 설계하세요. 온보딩 단계에서 가족 프로필별 권한과 알림 수신 동의를 명확히 분리하여 프라이버시 우로 인한 초기 이탈률을 낮추세요.",
+      "pmCategory": "AI 제품·에이전트",
+      "updatedAt": 1797437734000
     },
     {
       "id": "tech-20261217-02",
@@ -169,24 +176,25 @@
       "section": "AI & Startups",
       "source": "TechCrunch",
       "date": "2026-12-17",
-      "url": "https://techcrunch.com/2026/12/16/ramps-valuation-nearly-doubles-in-six-months-with-3b-raise/",
-      "title": "Ramp’s valuation nearly doubles in six months with $3B raise",
-      "titleKo": "램프(Ramp), 30억 달러 투자 유치로 6개월 만에 기업가치 거의 두 배로 성장",
-      "cefr": "B1",
-      "summaryEn": "Corporate spend management platform Ramp is raising $3 billion at a staggering $78 billion valuation. This marks its third funding round this year, aimed at scaling its financial operations platform and expanding its AI-powered tool suite.",
-      "summaryKo": "기업 지출 관리 플랫폼 램프(Ramp)가 780억 달러라는 엄청난 기업가치로 30억 달러의 투자를 유치했습니다. 이는 올해 들어 세 번째 자금 조달로, 금융 운영 플랫폼을 확장하고 AI 기반 도구 제품군을 넓히는 것을 목표로 합니다.",
+      "url": "https://techcrunch.com/2026/12/16/meta-adds-teen-safety-features-including-15-minute-break-reminders-after-18b-settlement/",
+      "title": "Meta adds teen safety features, including 15-minute break reminders, after $18B settlement",
+      "titleKo": "메타, 180억 달러 합의 이후 15분 휴식 알림 등 청소년 안전 기능 추가",
+      "cefr": "B2",
+      "summaryEn": "Following a major legal settlement, Meta is introducing new teen safety features including 15-minute break reminders. Starting next year, the company will also enforce a strict two-hour daily usage limit across Instagram and Facebook for teen accounts.",
+      "summaryKo": "대규모 법적 합의에 따라 메타는 15분 휴식 알림을 포함한 새로운 청소년 안전 기능을 도입합니다. 내년부터는 인스타그램과 페이스북에서 청소년 계정의 일일 사용 시간을 엄격히 2시간으로 제한할 예정입니다.",
       "paragraphsEn": [
-        "Ramp continues its meteoric rise in the fintech sector, securing $3 billion in a new funding round that pushes its valuation to $78 billion. This impressive milestone was achieved in just six months, reflecting strong market demand for automated corporate spend solutions.",
-        "The fresh capital will be heavily allocated toward scaling Ramp's comprehensive financial operations ecosystem and accelerating the deployment of new generative AI capabilities. These AI tools are designed to automate invoice processing, detect expense anomalies, and provide predictive budgeting insights.",
-        "As enterprise customers increasingly demand all-in-one financial suites, Ramp's aggressive growth strategy aims to outpace legacy competitors by embedding intelligence directly into daily expense workflows."
+        "Meta is rolling out enhanced teen safety controls across its major social platforms, Instagram and Facebook. The updates arrive in the wake of a massive legal settlement regarding youth mental health impacts.",
+        "Key features include subtle 15-minute break reminders designed to disrupt doom-scrolling habits. Additionally, Meta will cap daily usage at two hours for teen users starting next year.",
+        "These interventions represent a significant shift from pure engagement-driven metrics to mandatory wellbeing guardrails. Product teams must balance retention goals with regulatory compliance and user safety."
       ],
       "paragraphsKo": [
-        "램프는 핀테크 부문에서 눈부신 성장을 이어가며 30억 달러의 신규 투자를 유치해 기업가치를 780억 달러로 끌어올렸습니다. 이 놀라운 마일스톤은 단 6개월 만에 달성되었으며, 자동화된 기업 지출 솔루션에 대한 강력한 시장 수요를 반영합니다.",
-        "이번에 확보한 신규 자금은 램프의 종합 금융 운영 생태계를 확장하고 새로운 생성형 AI 기능의 도입을 가속화하는 데 집중적으로 투입될 예정입니다. 이러한 AI 도구들은 인보이스 처리 자동화, 비용 이상 탐지, 예측형 예산 인사이트 제공을 위해 설계되었습니다.",
-        "기업 고객들이 올인원 금융 제품군을 점점 더 요구함에 따라, 램프의 공격적인 성장 전략은 일상적인 지출 워크플로우에 인공지능을 직접 내장함으로써 기존 경쟁사들을 앞서 나가는 것을 목표로 합니다."
+        "메타는 인스타그램과 페이스북 등 주요 소셜 플랫폼 전반에 걸쳐 강화된 청소년 안전 제어 기능을 출시하고 있습니다. 이번 업데이트는 청소년 정신 건강 영향과 관련된 대규모 법적 합의의 여파로 이루어졌습니다.",
+        "핵심 기능에는 무분별한 스크롤 습관을 끊도록 설계된 미세한 15분 휴식 알림이 포함됩니다. 또한 메타는 내년부터 청소년 사용자의 일일 사용 시간을 2시간으로 제한할 예정입니다.",
+        "이러한 개입은 순수한 참여도 중심 지표에서 의무적인 웰빙 가이드라인으로의 중요한 전환을 나타냅니다. 제품 팀은 리텐션 목표와 규제 준수 및 사용자 안전 사이의 균형을 유지해야 합니다."
       ],
-      "pmPoint": "B2B SaaS 제품 내 AI 지출 분석 기능 도입 시, 단순 리포팅을 넘어 비용 이상 징후 발생 즉시 원클릭으로 예산 한도를 조정하거나 승인하는 워크플로우 자동화 기능을 결제·정산 플로우에 연동하세요.",
-      "pmCategory": "결제·커머스"
+      "pmPoint": "청소년 대상 소셜 또는 콘텐츠 플랫폼 기획 시, MAU/DAU 극대화 대신 강제 휴식 유도(15분 알림)나 일일 사용량 상한선(2시간 제한) 같은 안전 가이드라인을 핵심 UX 메트릭스로 도입하세요. 컴플라이언스 위반 리스크를 방어하기 위해 초기 회원가입 시 연령 인증 및 부모 동의 워크플로우를 결제·온보딩 퍼널에 필수 구현하세요.",
+      "pmCategory": "신뢰·안전·규제",
+      "updatedAt": 1797437734000
     },
     {
       "id": "tech-20261217-03",
@@ -194,24 +202,25 @@
       "section": "Frontend & UX",
       "source": "Smashing Magazine",
       "date": "2026-12-17",
-      "url": "https://smashingmagazine.com/2026/12/maturing-design-systems-pre-release/",
-      "title": "Meet Maturing Design Systems, A Brand-New Smashing Book",
-      "titleKo": "성숙한 디자인 시스템 만나기: 스매싱 매거진의 신간 도서",
-      "cefr": "B2",
-      "summaryEn": "Smashing Magazine has released a new book titled 'Maturing Design Systems' by Ben Callahan. The book provides a robust framework for long-term growth, stability, and organizational scalability based on years of consulting experience.",
-      "summaryKo": "스매싱 매거진이 벤 캘러핸(Ben Callahan)의 저서인 '성숙한 디자인 시스템(Maturing Design Systems)'을 출간했습니다. 이 책은 수년간의 컨설팅 경험을 바탕으로 장기적인 성장, 안정성, 조직적 확장성을 위한 탄탄한 프레임워크를 제공합니다.",
+      "url": "https://smashingmagazine.com/2026/12/debugging-mobile-applications-real-devices/",
+      "title": "Debugging Mobile Applications On Real Devices",
+      "titleKo": "실제 기기에서의 모바일 앱 디버깅 방법",
+      "cefr": "C1",
+      "summaryEn": "Mobile apps can exhibit unpredictable bugs based on device hardware, OS versions, or network conditions. This article outlines common mobile debugging challenges and highlights best practices and tools for real Android and iOS devices.",
+      "summaryKo": "모바일 앱은 기기 하드웨어, OS 버전 또는 네트워크 상태에 따라 예측할 수 없는 버그를 나타낼 수 있습니다. 이 글에서는 일반적인 모바일 디버깅 과제를 설명하고 실제 안드로이드 및 iOS 기기에서 문제를 찾고 수정하기 위한 모범 사례와 도구를 강조합니다.",
       "paragraphsEn": [
-        "Design systems have evolved from simple component libraries into core enterprise infrastructure that drives product consistency. Ben Callahan's new book, 'Maturing Design Systems,' captures years of hands-on consulting expertise to help teams scale these systems effectively.",
-        "The publication outlines strategic frameworks for managing organizational adoption, measuring design system ROI, and maintaining technical stability across fast-growing product teams. It addresses the common pitfalls of design system abandonment and offers solutions for long-term governance.",
-        "Whether through the print edition or the digital eBook, design leaders and frontend engineers can leverage these insights to bridge the gap between design and development, ensuring scalable UI delivery."
+        "Developing mobile applications requires rigorous testing because real-world environments are inherently fragmented. An app that works flawlessly in an emulator can break unexpectedly on specific hardware configurations or older OS releases.",
+        "Common mobile debugging challenges stem from varying screen dimensions, memory constraints, and fluctuating network latencies. Developers must look beyond local testing environments to catch edge cases early.",
+        "Utilizing dedicated debugging tools on physical Android and iOS devices remains critical for QA accuracy. Establishing a robust device lab or cloud-based testing pipeline helps ensure a stable user experience before public releases."
       ],
       "paragraphsKo": [
-        "디자인 시스템은 단순한 컴포넌트 라이브러리에서 제품 일관성을 주도하는 핵심 기업 인프라로 진화했습니다. 벤 캘러핸의 신간 '성숙한 디자인 시스템'은 팀이 이러한 시스템을 효과적으로 확장할 수 있도록 돕는 수년간의 실무 컨설팅 전문 지식을 담고 있습니다.",
-        "이 책은 조직 내 도입 관리, 디자인 시스템의 투자 대비 효과(ROI) 측정, 급성장하는 제품 팀 전반의 기술적 안정성 유지를 위한 전략적 프레임워크를 개괄합니다. 디자인 시스템이 방치되는 흔한 함정을 짚어보고 장기적인 거버넌스를 위한 솔루션을 제시합니다.",
-        "인쇄판이든 디지털 전자책이든, 디자인 리더와 프론트엔드 엔지니어들은 이러한 통찰력을 활용하여 디자인과 개발 사이의 간극을 좁히고 확장 가능한 UI 전달을 보장할 수 있습니다."
+        "모바일 애플리케이션 개발은 실제 환경이 본질적으로 분산되어 있기 때문에 엄격한 테스트가 필요합니다. 에뮬레이터에서는 완벽하게 작동하던 앱이 특정 하드웨어 구성이나 구버전 OS에서는 예기치 않게 고장날 수 있습니다.",
+        "일반적인 모바일 디버깅 과제는 다양한 화면 크기, 메모리 제약, 변동하는 네트워크 지연에서 비롯됩니다. 개발자는 엣지 케이스를 조기에 발견하기 위해 로컬 테스트 환경을 넘어선 시야를 가져야 합니다.",
+        "실제 안드로이드 및 iOS 기기에서 전용 디버깅 도구를 활용하는 것은 QA 정확성을 위해 여전히 중요합니다. 견고한 기기 랩이나 클라우드 기반 테스트 파이프라인을 구축하면 공개 배포 전에 안정적인 사용자 경험을 보장하는 데 도움이 됩니다."
       ],
-      "pmPoint": "디자인 시스템 리팩토링 및 도입 시, 컴포넌트 재사용률과 프론트엔드 배포 속도(Lead Time)를 KPI로 설정하고 디자이너와 개발자 간의 토큰 동기화 자동화 프로세스를 구축하여 프로덕트 확장 병목을 해소하세요.",
-      "pmCategory": "조직·협업"
+      "pmPoint": "모바일 프로덕트 매니저는 에뮬레이터 테스트만 믿지 말고, 사내 QA 및 베타테스트 단계에서 파편화된 실기기(저가형 안드로이드, 구형 iOS)와 불안정한 네트워크(3룸·지하철 환경) 시뮬레이션 지표를 모니터링 대시보드에 연동하세요. 크래시 리포트의 디바이스별 파편화율을 기반으로 기술 부채 해결 스프린트 우선순위를 직접 조율하세요.",
+      "pmCategory": "플랫폼·생태계",
+      "updatedAt": 1797437734000
     },
     {
       "id": "tech-20261217-04",
@@ -219,24 +228,25 @@
       "section": "Frontend & UX",
       "source": "Smashing Magazine",
       "date": "2026-12-17",
-      "url": "https://smashingmagazine.com/2026/12/how-make-design-system-documentation-ai-ready/",
-      "title": "How To Make Your Design System Documentation AI-Ready",
-      "titleKo": "디자인 시스템 문서를 AI가 쉽게 읽을 수 있도록 만드는 방법",
+      "url": "https://smashingmagazine.com/2026/12/moving-beyond-flat-design-interactive-experiences/",
+      "title": "The Secret Of Tomorrow: Moving Beyond Flat Design To Interactive Experiences",
+      "titleKo": "내일의 비밀: 플랫 디자인을 넘어 인터랙티브한 경험으로 진화하기",
       "cefr": "B1",
-      "summaryEn": "Analyzing around 1,000 agent runs, this article highlights how AI agents interact with design system documentation and provides practical page-level adjustments to prevent failure.",
-      "summaryKo": "약 1,000회의 에이전트 실행을 분석하여, AI 에이전트가 디자인 시스템 문서를 어떻게 활용하는지 살펴보고 실패를 방지하기 위한 실질적인 페이지 수준의 개선책을 제시합니다.",
+      "summaryEn": "UI design has evolved through various trends like skeuomorphism, flat design, and neumorphism. Combining the strengths of these visual styles helps make digital interfaces both more engaging and accessible to users.",
+      "summaryKo": "UI 디자인은 스큐어모피즘, 플랫 디자인, 뉴모피즘 등 다양한 트렌드를 거쳐 진화해 왔습니다. 이러한 시각적 스타일의 장점을 결합하면 디지털 인터페이스를 사용자에게 더욱 매력적이고 접근하기 쉽게 만들 수 있습니다.",
       "paragraphsEn": [
-        "As AI agents increasingly consume documentation directly to generate code or designs, traditional web pages often cause unexpected parsing errors. Developers and designers must understand that machines read text hierarchically rather than visually scanning layouts. Without structured semantic markup, autonomous agents frequently misinterpret component props and usage guidelines.",
-        "Luke Murphy's research tracking roughly 1,000 agent execution runs reveals recurring failure patterns in standard documentation sites. Agents frequently stumble when navigating ambiguous component hierarchies or missing API specifications. Fixing these friction points requires intentional text formatting and strict adherence to predictable, machine-readable structures.",
-        "Optimizing your design system for AI consumption ultimately improves human developer experience as well by enforcing clarity and consistency. Implementing explicit property tables, concise code snippets, and clear state descriptions ensures zero ambiguity for both human and synthetic users. As agent-driven development grows, AI-ready documentation will become a core competitive advantage for engineering teams."
+        "User interface design is constantly shifting, with every emerging trend redefining the look, feel, and overall behavior of digital products. Designers frequently debate the merits of distinct visual paradigms, ranging from early skeuomorphic elements to modern minimalist approaches.",
+        "By understanding the historical context of styles such as glassmorphism and Apple’s latest interface metaphors, product teams can leverage the right aesthetic for specific user contexts. Mixing tactile cues with clean layouts often yields the best balance of usability and aesthetic appeal.",
+        "Ultimately, the goal is to create interfaces that are not only visually stunning but also highly accessible to a diverse audience. Thoughtful integration of these design languages ensures a smoother and more intuitive user journey."
       ],
       "paragraphsKo": [
-        "AI 에이전트가 코드나 디자인을 생성하기 위해 문서를 직접 소비하는 일이 늘어나면서, 전통적인 웹페이지는 종종 예상치 못한 구문 분석 오류를 유발합니다. 개발자와 디자이너는 기계가 레이아웃을 시각적으로 훑어보는 대신 텍스트를 계층적으로 읽는다는 점을 이해해야 합니다. 구조화된 시맨틱 마크업이 없으면 자율 에이전트는 컴포넌트 속성과 사용 지침을 자주 오해합니다.",
-        "약 1,000회의 에이전트 실행을 추적한 루크 머피의 연구는 표준 문서 사이트에서 반복되는 실패 패턴을 보여줍니다. 에이전트는 모호한 컴포넌트 계층 구조를 탐색하거나 API 명세가 누락되었을 때 자주 좌절합니다. 이러한 마찰 지점을 해결하려면 의도적인 텍스트 서식 지정과 예측 가능하고 기계가 읽을 수 있는 구조에 대한 엄격한 준수가 필요합니다.",
-        "디자인 시스템을 AI 친화적으로 최적화하는 것은 명확성과 일관성을 강제함으로써 결과적으로 인간 개발자의 경험도 향상시킵니다. 명시적인 속성 테이블, 간결한 코드 스니펫, 명확한 상태 설명을 구현하면 인간과 합성 사용자 모두에게 모호함이 전혀 없어집니다. 에이전트 주도 개발이 성장함에 따라 AI 준비가 완료된 문서는 엔지니어링 팀의 핵심 경쟁력이 될 것입니다."
+        "사용자 인터페이스 디자인은 끊임없이 변화하고 있으며, 새롭게 부상하는 모든 트렌드는 디지털 제품의 외관, 느낌, 전반적인 동작을 재정의합니다. 디자이너들은 초기 스큐어모피즘 요소부터 현대적인 미니멀리즘 접근 방식에 이르기까지 서로 다른 시각적 패러다임의 장점에 대해 자주 논의합니다.",
+        "글래스모피즘 및 애플의 최신 인터페이스 메타포와 같은 스타일의 역사적 맥락을 이해함으로써, 제품 팀은 특정 사용자 컨텍스트에 맞는 올바른 미학을 활용할 수 있습니다. 촉각적 단서와 깔끔한 레이아웃을 혼합하면 사용성과 미적 매력의 최적의 균형을 이룰 수 있습니다.",
+        "결과적으로 목표는 시각적으로 아름다울 뿐만 아니라 다양한 사용자 층에게 접근성이 높은 인터페이스를 만드는 것입니다. 이러한 디자인 언어의 사려 깊은 통합은 더 부드럽고 직관적인 사용자 여정을 보장합니다."
       ],
-      "pmPoint": "사내 개발자 포털이나 디자인 시스템 문서를 AI 에이전트 기반 코딩 툴에 연동할 때, 마크다운 내 명시적 API 스펙 테이블과 컴포넌트 상태 정의를 강제하는 파싱 검증기를 구축하여 할루시네이션을 방지하세요.",
-      "pmCategory": "AI 모델·인프라"
+      "pmPoint": "신규 UI 개편 시 화려한 최신 스타일(글래스모피즘 등)만 추구하기보다 접근성 표준(WCAG) 준수 여부를 검증하고, 핵심 전환 퍼널에서 시각적 노이즈가 인지 부하를 높이지 않는지 A/B 테스트로 이탈률을 측정하세요.",
+      "pmCategory": "사용자·UX",
+      "updatedAt": 1797437742848
     },
     {
       "id": "tech-20261217-05",
@@ -244,24 +254,25 @@
       "section": "Tech & Product",
       "source": "The Verge",
       "date": "2026-12-17",
-      "url": "https://www.theverge.com/tech/1057430/nvidia-chip-theft-california",
-      "title": "Over $200 million of stolen Nvidia chips recovered from cargo heist",
-      "titleKo": "2억 달러 이상의 도난당한 엔비디아 칩이 화물 트럭 탈취 사건에서 회수되다",
-      "cefr": "B2",
-      "summaryEn": "California police have successfully tracked down two stolen truckloads of Nvidia chips worth over $200 million in retail value following a high-way cargo heist.",
-      "summaryKo": "캘리포니아 경찰이 고속도로 화물 탈취 사건 이후 소매가 2억 달러가 넘는 도난당한 엔비디아 칩 트럭 두 대를 성공적으로 추적하여 회수했습니다.",
+      "url": "https://www.theverge.com/tech/1056978/8bitdo-retro-68he-gaming-keyboard-magnetic-switch-machined-aluminum",
+      "title": "8BitDo’s new aluminum keyboard is a shiny tribute to the Nintendo GameCube",
+      "titleKo": "8비트두의 새로운 알루미늄 키보드, 닌텐도 게임큐브에 바치는 빛나는 오마주",
+      "cefr": "B1",
+      "summaryEn": "Following retro-inspired hardware releases, 8BitDo announced the Retro 68HE Gaming Keyboard. It features a CNC-machined aluminum alloy case and shiny metallic PBT keycaps reminiscent of the Nintendo GameCube.",
+      "summaryKo": "레트로 감성의 하드웨어 제품군에 이어, 8비트두가 레트로 68HE 게이밍 키보드를 발표했습니다. 이 제품은 CNC 가공된 알루미늄 합금 케이스와 닌텐도 게임큐브를 연상시키는 반짝이는 금속성 PBT 키캡을 특징으로 합니다.",
       "paragraphsEn": [
-        "The Fontana Police Department in California recently achieved a major breakthrough in a high-stakes cargo theft investigation. After tracking a stolen tractor-trailer carrying high-value Nvidia chips as the suspect fled down the freeway, law enforcement located a second hijacked truckload nearby. The combined retail value of these recovered semiconductor shipments exceeds an astounding $200 million.",
-        "High-end AI hardware has increasingly become a prime target for organized crime syndicates due to its immense market demand and scarce supply. As semiconductors transition into high-value currency, logistics networks face unprecedented security threats during transit. Transporting mission-critical enterprise hardware now requires military-grade tracking and security protocols.",
-        "While the immediate recovery of the hardware prevents a massive supply chain disruption for enterprise buyers, the incident exposes severe vulnerabilities in transit security. Hardware manufacturers and logistics providers must reevaluate their end-to-end monitoring systems to prevent similar multimillion-dollar heists. Enhanced geolocation tracking and real-time route anomaly detection are now mandatory for high-value tech shipments."
+        "Building on a series of nostalgic hardware announcements, 8BitDo continues to capture enthusiast attention with unique peripherals. Their latest keyboard draws aesthetic inspiration from classic gaming hardware of the past rather than older industrial eras.",
+        "The Retro 68HE Gaming Keyboard boasts premium materials, including a CNC-machined aluminum alloy case that offers robust durability. Additionally, the dye-sublimated PBT keycaps feature a distinct metallic finish that evokes strong memories of retro consoles.",
+        "This strategy of blending high-end modern engineering with nostalgic design appeals directly to niche hardware collectors and gamers. It proves that peripheral manufacturers can successfully differentiate their products through emotional branding."
       ],
       "paragraphsKo": [
-        "캘리포니아 폰타나 경찰국은 최근 고위험 화물 절도 수사에서 중요한 성과를 거두었습니다. 용의자가 고속도로로 도주할 때 고부가가치 엔비디아 칩을 싣고 있던 도난당한 트랙터-트레일러를 추적한 끝에, 법 집행 기관은 근처에서 탈취된 두 번째 트럭 적재함을 찾아냈습니다. 회수된 이 반도체 화물의 총 소매가는 놀랍게도 2억 달러를 넘어섭니다.",
-        "고성급 AI 하드웨어는 엄청난 시장 수요와 공급 부족으로 인해 조직범죄단의 주요 표적이 되고 있습니다. 반도체가 고가 통화로 전환됨에 따라 물류 네트워크는 운송 중에 전례 없는 보안 위협에 직면해 있습니다. 미션 크리티컬한 엔터프라이즈 하드웨어를 운송하려면 이제 군 수준의 추적 및 보안 프로토콜이 필요합니다.",
-        "하드웨어의 즉각적인 회수가 엔터프라이즈 구매자의 대규모 공급망 중단을 막아주기는 하지만, 이 사건은 운송 보안의 심각한 취약성을 노출합니다. 하드웨어 제조업체와 물류 제공업체는 유사한 수백만 달러 규모의 강도 사건을 방지하기 위해 엔드투엔드 모니터링 시스템을 재평가해야 합니다. 향상된 지리적 위치 추적과 실시간 경로 이상 감지는 이제 고부가가치 기술 선적에 필수적입니다."
+        "향수를 불러일으키는 일련의 하드웨어 발표를 바탕으로, 8비트두는 독특한 주변기기로 마니아들의 이목을 계속해서 사로잡고 있습니다. 그들의 최신 키보드는 과거의 오래된 산업 시대보다는 클래식 게이밍 하드웨어에서 미학적 영감을 얻었습니다.",
+        "레트로 68HE 게이밍 키보드는 견고한 내구성을 제공하는 CNC 가공 알루미늄 합금 케이스를 포함하여 프리미엄 소재를 자랑합니다. 또한 염료승화 PBT 키캡은 레트로 콘솔의 강렬한 추억을 불러일으키는 독특한 메탈릭 마감 처리되어 있습니다.",
+        "하드웨어 공학 기술과 향수를 불러일으키는 디자인을 결합하는 이러한 전략은 틈새 하드웨어 수집가와 게이머들에게 직접적으로 어필합니다. 이는 주변기기 제조사들이 감성적인 브랜딩을 통해 제품을 성공적으로 차별화할 수 있음을 증명합니다."
       ],
-      "pmPoint": "고가 물리적 자산이나 디지털 토큰을 다루는 플랫폼 기획 시, 실시간 지리적 위치 추적 및 비정상 이동 경로 감지 시 자동으로 거래를 동결하는 가드레일과 에스크로 승인 단계를 도입하세요.",
-      "pmCategory": "신뢰·안전·규제"
+      "pmPoint": "하드웨어 및 굿즈 라인업 기획 시 감성적 향수를 자극하는 에디션(Nostalgia Edition)을 한정판으로 출시하여 초기 바이럴 마케팅 효과를 극대화하고, 프리미엄 소재 원가 대비 객단가(AOV)를 높이는 가격 정책을 설계하세요.",
+      "pmCategory": "결제·커머스",
+      "updatedAt": 1797437742848
     },
     {
       "id": "tech-20261217-06",
@@ -269,24 +280,25 @@
       "section": "Tech & Product",
       "source": "The Verge",
       "date": "2026-12-17",
-      "url": "https://www.theverge.com/tech/1057381/motorola-razr-flex-wide-foldable-leak",
-      "title": "Leaked Motorola Razr Flex specs reveal a smaller design than the iPhone Duo",
-      "titleKo": "유출된 모토로라 레이저 플렉스 사양, 아이폰 듀오보다 작은 디자인 드러내",
+      "url": "https://www.theverge.com/tech/1057449/adobe-photoshop-lightroom-disable-generative-ai",
+      "title": "Photoshop and Lightroom will let you disable generative AI",
+      "titleKo": "포토샵과 라이트룸에서 생성형 AI 기능을 비활성화할 수 있게 됩니다",
       "cefr": "B2",
-      "summaryEn": "Following official teasers, European retailer Fnac accidentally leaked the specifications of the upcoming Motorola Razr Flex, highlighting its compact form factor and foldable display.",
-      "summaryKo": "공식 티저 공개에 이어 유럽 소매업체 Fnac가 출시 예정인 모토로라 레이저 플렉스의 사양을 실수로 유출하여, 콤팩트한 폼팩터와 폴더블 디스플레이를 부각시켰습니다.",
+      "summaryEn": "In response to creator feedback for more control, Adobe is introducing a setting to completely turn off all generative AI features in Creative Cloud apps, starting with Photoshop and Lightroom.",
+      "summaryKo": "창작자들의 더 나은 제어권 요청에 응답하여, 어도비는 포토샵과 라이트룸을 시작으로 크리에이티브 클라우드 앱의 모든 생성형 AI 기능을 완전히 끌 수 있는 설정을 도입합니다.",
       "paragraphsEn": [
-        "Just a day after Motorola provided our first official look at the Razr Flex and confirmed its CES 2027 debut, French retailer Fnac prematurely listed the device online. This early leak, quickly spotted by industry trackers, revealed comprehensive hardware specifications for the upcoming foldable smartphone. The device is slated to feature an impressive 6.92-inch foldable AMOLED display with high-resolution output.",
-        "The leaked documentation highlights Motorola's strategic push into ultra-portable foldable form factors designed to rival upcoming competitors like Apple's rumored devices. By maintaining a smaller physical footprint than the anticipated iPhone Duo, Motorola aims to capture the market segment demanding pocketability without sacrificing screen real estate. The competitive landscape for foldable devices is clearly heating up ahead of the 2027 consumer electronics showcase.",
-        "For product managers tracking mobile hardware trends, the aggressive timeline of foldable releases signals a shifting consumer preference toward flexible display integration. Software ecosystems must rapidly adapt to dynamic aspect ratios and multi-window multitasking to support these unique form factors effectively. Ensuring seamless app continuity across varying hinge states will be the defining UX challenge for mobile operating systems."
+        "Adobe has steadily integrated generative artificial intelligence across its entire suite of Creative Cloud applications. However, this aggressive rollout has led to increasing demands from professional creatives who desire strict control over their workspace tools.",
+        "To address these transparency and workflow concerns, the company is rolling out a dedicated toggle that disables all generative AI capabilities. Users of flagship tools like Photoshop and Lightroom will now have the final say on whether AI tools are present in their software.",
+        "This move highlights a broader industry shift toward respecting professional user autonomy in software ecosystems. Providing opt-out mechanisms ensures that platforms can cater to both AI-enthusiast users and traditional purists without alienating either group."
       ],
       "paragraphsKo": [
-        "모토로라가 레이저 플렉스의 첫 공식 모습을 공개하고 2027년 CES 데뷔를 확정한 지 불과 하루 만에, 프랑스 소매업체 Fnac가 온라인에 기기를 조기 등록했습니다. 업계 추적자들에 의해 빠르게 포착된 이 조기 유출은 다가오는 폴더블 스마트폰의 포괄적인 하드웨어 사양을 드러냈습니다. 이 기기는 고해상도 출력을 지원하는 인상적인 6.92인치 폴더블 AMOLED 디스플레이를 탑재할 예정입니다.",
-        "유출된 문서는 애플의 루머 속 기기 같은 다가오는 경쟁작들과 경쟁하기 위해 설계된 초소형 폴더블 폼팩터로의 모토로라의 전략적 행보를 강조합니다. 예상되는 아이폰 듀오보다 더 작은 물리적 크기를 유지함으로써, 모토로라는 화면 공간을 희생하지 않으면서도 휴대성을 요구하는 시장 세그먼트를 포착하고자 합니다. 2027년 가전제품 전시회를 앞두고 폴더블 기기의 경쟁 구도가 확연히 가열되고 있습니다.",
-        "모바일 하드웨어 트렌드를 추적하는 제품 관리자에게 폴더블 출시의 공격적인 일정은 유연한 디스플레이 통합에 대한 소비자 선호도의 변화를 나타냅니다. 소프트웨어 생태계는 이러한 고유한 폼팩터를 효과적으로 지원하기 위해 동적 화면비와 멀티윈도우 멀티태스킹에 신속하게 적응해야 합니다. 다양한 힌지 상태에서 원활한 앱 연속성을 보장하는 것이 모바일 운영체제의 결정적인 UX 과제가 될 것입니다."
+        "어도비는 크리에이티브 클라우드 애플리케이션 제품군 전체에 생성형 인공지능을 꾸준히 통합해 왔습니다. 그러나 이러한 공격적인 도입은 작업 공간 도구에 대한 엄격한 통제를 원하는 전문 창작자들로부터의 요구를 증가시키는 결과를 낳았습니다.",
+        "이러한 투명성 및 워크플로우 우려를 해결하기 위해, 어도비는 모든 생성형 AI 기능을 비활성화하는 전용 토글을 출시하고 있습니다. 포토샵 및 라이트룸과 같은 플래그십 도구의 사용자는 이제 소프트웨어 내에 AI 도구 존재 여부를 스스로 최종 결정할 수 있게 됩니다.",
+        "이번 조치는 소프트웨어 생태계에서 전문 사용자 자율성을 존중하는 더 넓은 업계의 흐름을 보여줍니다. 옵트아웃(opt-out) 메커니즘을 제공함으로써 플랫폼은 어느 한쪽 집단을 소외시키지 않고 AI 열성 사용자료와 전통적인 순수주의자 모두를 수용할 수 있습니다."
       ],
-      "pmPoint": "새로운 폼팩터(폴더블·듀얼스크린) 대응 앱을 기획할 때, 화면 접힘/펼침 상태 변화 시 레이아웃 깨짐을 방지하는 동적 리사이징 컴포넌트 라이브러리와 끊김 없는 상태 보존(State Restoration) 로직을 먼저 구현하세요.",
-      "pmCategory": "사용자·UX"
+      "pmPoint": "강력한 AI 기능을 제품에 기본 탑재할 때 기업 고객이나 프라이버시 민감 유저를 위해 '전체 AI 기능 일괄 비활성화(Opt-out)' 토글 설정을 반드시 제공하고, 설정 변경률과 고객 이탈(Churn) 방지 효과를 지표로 모니터링하세요.",
+      "pmCategory": "신뢰·안전·규제",
+      "updatedAt": 1797437742849
     }
   ]
 }
