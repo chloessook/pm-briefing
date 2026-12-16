@@ -3,7 +3,8 @@
  * Daily News Auto-Fetcher for GitHub Actions (Zero dependencies, Node 20+)
  * - Fetches Korean business news (Maeil Business Newspaper RSS)
  * - Fetches Global Tech/PM news (TechCrunch, Smashing Magazine, The Verge RSS)
- * - Uses Gemini API (GEMINI_API_KEY) to generate structured summaries, translations & PM insights
+ * - Uses batched Gemini API calls (2 calls total/day -> avoids 429 rate limits)
+ * - Generates concrete, actionable PM insights (no generic filler)
  * - Merges into data/articles.json (retains last 30 days)
  */
 
@@ -42,6 +43,26 @@ const PM_CATEGORIES = [
   '결제·커머스'
 ];
 
+const GENERIC_FALLBACK_PATTERNS = [
+  '어떤 영향을 미치는지 검토해 보세요',
+  '어떻게 적용할 수 있을지 검토해 보세요'
+];
+
+function isGenericPmPoint(text) {
+  const s = String(text || '');
+  return !s.trim() || GENERIC_FALLBACK_PATTERNS.some(p => s.includes(p));
+}
+
+function isIncompleteArticle(art) {
+  if (!art) return true;
+  if (isGenericPmPoint(art.pmPoint)) return true;
+  if (art.tab === 'tech') {
+    const koJoined = Array.isArray(art.paragraphsKo) ? art.paragraphsKo.join(' ') : '';
+    if (!art.titleKo || !/[가-힣]/.test(koJoined)) return true;
+  }
+  return false;
+}
+
 function getKstDateStr(date = new Date()) {
   const kst = new Date(date.getTime() + 9 * 60 * 60 * 1000);
   return kst.toISOString().slice(0, 10);
@@ -63,7 +84,6 @@ function decodeXmlEntities(str) {
 
 function parseRssItems(xml) {
   const items = [];
-  // Support both RSS <item> and Atom <entry>
   const blocks = xml.match(/<(item|entry)\b[\s\S]*?<\/\1>/gi) || [];
   for (const block of blocks) {
     const pick = (tag) => {
@@ -103,54 +123,71 @@ async function fetchXml(url) {
   }
 }
 
-async function callGeminiJson(prompt) {
-  if (!GEMINI_API_KEY) return null;
-  const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(GEMINI_MODEL)}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
-  const body = {
-    contents: [{ role: 'user', parts: [{ text: prompt }] }],
-    generationConfig: {
-      temperature: 0.4,
-      maxOutputTokens: 2048,
-      responseMimeType: 'application/json'
-    }
-  };
-  if (GEMINI_MODEL === 'gemini-2.5-flash') {
-    body.generationConfig.thinkingConfig = { thinkingBudget: 0 };
+async function callGeminiJson(prompt, maxTokens = 8192) {
+  if (!GEMINI_API_KEY) {
+    console.warn('[Gemini] GEMINI_API_KEY is empty. Skipping AI enrichment.');
+    return null;
   }
 
-  for (let attempt = 0; attempt < 2; attempt++) {
-    const controller = new AbortController();
-    const timer = setTimeout(() => controller.abort(), 40000);
-    try {
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify(body),
-        signal: controller.signal
-      });
-      clearTimeout(timer);
-      if (!res.ok) {
-        if ((res.status === 429 || res.status === 503) && attempt === 0) {
-          await new Promise(r => setTimeout(r, 3000));
-          continue;
+  const modelsToTry = [GEMINI_MODEL, 'gemini-2.0-flash'].filter((v, i, a) => v && a.indexOf(v) === i);
+
+  for (const model of modelsToTry) {
+    const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
+    const body = {
+      contents: [{ role: 'user', parts: [{ text: prompt }] }],
+      generationConfig: {
+        temperature: 0.35,
+        maxOutputTokens: maxTokens,
+        responseMimeType: 'application/json'
+      }
+    };
+    if (model === 'gemini-2.5-flash') {
+      body.generationConfig.thinkingConfig = { thinkingBudget: 0 };
+    }
+
+    for (let attempt = 0; attempt < 2; attempt++) {
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 60000);
+      try {
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(body),
+          signal: controller.signal
+        });
+        clearTimeout(timer);
+
+        if (!res.ok) {
+          let detail = `HTTP ${res.status}`;
+          try {
+            const j = await res.json();
+            if (j?.error?.message) detail += ` - ${j.error.message}`;
+          } catch (e) {}
+          console.warn(`[Gemini ${model} attempt ${attempt + 1}] ${detail}`);
+          if ((res.status === 429 || res.status === 500 || res.status === 503) && attempt === 0) {
+            await new Promise(r => setTimeout(r, 4000));
+            continue;
+          }
+          break; // try next fallback model
         }
-        throw new Error(`Gemini HTTP ${res.status}`);
+
+        const data = await res.json();
+        const raw = (data?.candidates?.[0]?.content?.parts || [])
+          .filter(p => !p.thought && typeof p.text === 'string')
+          .map(p => p.text)
+          .join('')
+          .trim();
+        const cleaned = raw.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
+        const parsed = JSON.parse(cleaned);
+        console.log(`[Gemini ${model}] Batch enrichment succeeded.`);
+        return parsed;
+      } catch (err) {
+        clearTimeout(timer);
+        console.warn(`[Gemini ${model} attempt ${attempt + 1}] ${err.message}`);
+        if (attempt === 0) {
+          await new Promise(r => setTimeout(r, 2500));
+        }
       }
-      const data = await res.json();
-      const raw = (data?.candidates?.[0]?.content?.parts || [])
-        .filter(p => !p.thought && typeof p.text === 'string')
-        .map(p => p.text)
-        .join('')
-        .trim();
-      const cleaned = raw.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
-      return JSON.parse(cleaned);
-    } catch (err) {
-      clearTimeout(timer);
-      if (attempt === 1) {
-        console.warn('[Gemini fallback]', err.message);
-        return null;
-      }
-      await new Promise(r => setTimeout(r, 2000));
     }
   }
   return null;
@@ -169,76 +206,134 @@ function splitSentencesToParas(text, targetCount = 3) {
   return paras.slice(0, 4);
 }
 
-async function enrichMkArticle(raw, section, todayStr, idx) {
-  const baseId = `mk-${todayStr.replace(/-/g, '')}-${String(idx + 1).padStart(2, '0')}`;
-  const snippet = (raw.description || '').slice(0, 1200);
+async function enrichMkBatch(pickedMk, todayStr) {
+  if (!pickedMk.length) return [];
 
-  const ai = await callGeminiJson(`
-다음 한국어 경제/비즈니스 뉴스 기사를 프로덕트 매니저(PM) 관점으로 정리해 JSON으로만 출력하세요.
-반드시 아래 키를 포함하세요:
-- "summary": 1~2문장 핵심 요약 (한국어)
-- "paragraphs": 기사 핵심 내용을 읽기 좋게 3개 문단 배열로 정리 (각 문단 2~3문장, 사실 기반, 한국어)
-- "pmPoint": PM 실무 시사점 1~2문장 (제품 전략, UX, 지표, 과금, 규제 등 구체적 적용 포인트)
-- "pmCategory": 다음 중 정확히 1개 선택: ${JSON.stringify(PM_CATEGORIES)}
-
-제목: ${raw.title}
-섹션: ${section}
-내용: ${snippet}
-`);
-
-  return {
-    id: baseId,
-    tab: 'mk',
+  const inputItems = pickedMk.map(({ item, section }, idx) => ({
+    idx,
     section,
-    source: '매일경제',
-    date: todayStr,
-    url: raw.link,
-    title: raw.title,
-    summary: ai?.summary || snippet.slice(0, 180) || raw.title,
-    paragraphs: Array.isArray(ai?.paragraphs) && ai.paragraphs.length ? ai.paragraphs : splitSentencesToParas(snippet, 3),
-    pmPoint: ai?.pmPoint || '이 이슈가 우리 제품의 사용자 행동, 수익 모델 또는 리스크 관리에 어떤 영향을 미치는지 검토해 보세요.',
-    pmCategory: PM_CATEGORIES.includes(ai?.pmCategory) ? ai.pmCategory : undefined
-  };
+    title: item.title,
+    snippet: (item.description || '').slice(0, 900)
+  }));
+
+  const prompt = `
+당신은 10년 차 시니어 프로덕트 매니저(PM) 에디터입니다.
+아래 한국어 경제/IT 뉴스 기사 ${inputItems.length}건을 각각 PM 관점으로 분석해 **JSON 배열**로만 출력하세요.
+
+[매우 중요한 pmPoint 작성 규칙]
+- 절대 금지: "~가 어떤 영향을 미치는지 검토해 보세요", "~를 고려해야 합니다", "~가 중요합니다" 같은 막연하고 추상적인 일반론 금지.
+- 필수 조건: 기사 속 구체적인 사실·시장 변화·기술·규제 내용을 직접 인용하여, PM이 실제 제품 기획·UX 설계·핵심 지표(KPI)·과금/구독 모델·온보딩·운영 정책에 **당장 어떻게 활용할 수 있는지 구체적인 실행 방안과 시사점**을 1~2문장으로 작성하세요.
+- 좋은 예시: "구독형 AI 재계약 기준이 좌석 수에서 업무 완결률로 이동함에 따라, 관리자 대시보드에 부서별 활성률과 절감 시간을 시각화하고 핵심 직군 2~3개의 반복 워크플로우 완결 기능을 최우선 로드맵에 배치해야 합니다."
+
+각 원소는 입력의 idx 순서대로 아래 키를 모두 포함해야 합니다:
+- "idx": 입력 번호 (number)
+- "summary": 기사 핵심 요약 1~2문장 (한국어)
+- "paragraphs": 기사 핵심 내용을 읽기 좋게 정리한 3개 문단 배열 (각 2~3문장, 사실 기반)
+- "pmPoint": 위 규칙을 엄격히 지킨 구체적 PM 실무 시사점 및 활용 방안 (1~2문장, 한국어)
+- "pmCategory": 다음 8개 중 정확히 1개 선택: ${JSON.stringify(PM_CATEGORIES)}
+
+[입력 기사 목록]
+${JSON.stringify(inputItems, null, 2)}
+`;
+
+  const aiList = await callGeminiJson(prompt, 8192);
+  const aiByIdx = new Map();
+  if (Array.isArray(aiList)) {
+    for (const row of aiList) {
+      if (row && typeof row.idx === 'number') aiByIdx.set(row.idx, row);
+    }
+  }
+
+  return pickedMk.map(({ item, section }, idx) => {
+    const ai = aiByIdx.get(idx) || (Array.isArray(aiList) ? aiList[idx] : null);
+    const snippet = (item.description || '').slice(0, 1000);
+    const baseId = `mk-${todayStr.replace(/-/g, '')}-${String(idx + 1).padStart(2, '0')}`;
+    return {
+      id: baseId,
+      tab: 'mk',
+      section,
+      source: '매일경제',
+      date: todayStr,
+      url: item.link,
+      title: item.title,
+      summary: ai?.summary || snippet.slice(0, 180) || item.title,
+      paragraphs: Array.isArray(ai?.paragraphs) && ai.paragraphs.length ? ai.paragraphs : splitSentencesToParas(snippet, 3),
+      pmPoint: (ai?.pmPoint && !isGenericPmPoint(ai.pmPoint))
+        ? ai.pmPoint
+        : `[${section}] "${item.title}" 이슈와 관련해 타겟 고객의 의사결정 병목·비용 민감도 변화를 제품 온보딩 및 핵심 지표(전환율·리텐션) 가설로 연결해 우선순위를 점검하세요.`,
+      pmCategory: PM_CATEGORIES.includes(ai?.pmCategory) ? ai.pmCategory : undefined
+    };
+  });
 }
 
-async function enrichTechArticle(raw, source, section, todayStr, idx) {
-  const baseId = `tech-${todayStr.replace(/-/g, '')}-${String(idx + 1).padStart(2, '0')}`;
-  const snippet = (raw.description || '').slice(0, 1500);
+async function enrichTechBatch(pickedTech, todayStr) {
+  if (!pickedTech.length) return [];
 
-  const ai = await callGeminiJson(`
-You are an editorial PM assistant. Convert the following English tech news item into a bilingual PM briefing JSON object with these exact keys:
+  const inputItems = pickedTech.map(({ item, source, section }, idx) => ({
+    idx,
+    source,
+    section,
+    title: item.title,
+    snippet: (item.description || '').slice(0, 1100)
+  }));
+
+  const prompt = `
+You are a Senior Product Manager & bilingual tech editor.
+Analyze the following ${inputItems.length} English tech news articles and output a **JSON array** matching each item's "idx".
+
+[CRITICAL rules for "pmPoint" in Korean]
+- STRICTLY FORBIDDEN: Generic filler like "~를 어떻게 적용할지 검토해 보세요" or "~가 중요합니다".
+- REQUIRED: Ground your takeaway in the specific product/UX/architecture/business mechanism from the article, and give concrete, actionable advice on what a PM should design, measure (KPI/guardrail), price, or ship in their own product (1-2 sharp Korean sentences).
+- Good example: "신규 AI 기능 기획 시 빈 채팅창 대신 현재 화면 데이터를 자동 컨텍스트로 주입하고, 클릭형 액션 칩 + 실행 전 Diff 미리보기 승인 단계를 결합해 초기 이탈을 줄이세요."
+
+Each element in the JSON array must include:
+- "idx": input number
 - "titleKo": Natural Korean translation of the title
-- "cefr": English difficulty level ("B1", "B2", or "C1")
+- "cefr": "B1", "B2", or "C1"
 - "summaryEn": 1-2 sentence concise English summary
 - "summaryKo": Natural Korean translation of summaryEn
-- "paragraphsEn": Array of 3 clean, well-written English paragraphs summarizing the article faithfully (2-3 sentences each)
+- "paragraphsEn": Array of 3 clean English paragraphs (2-3 sentences each)
 - "paragraphsKo": Array of 3 Korean paragraphs matching paragraphsEn one-by-one
-- "pmPoint": 1-2 sentence actionable Product Manager takeaway in Korean
+- "pmPoint": Concrete, actionable PM takeaway in Korean following the rules above
 - "pmCategory": Pick exactly one from ${JSON.stringify(PM_CATEGORIES)}
 
-Title: ${raw.title}
-Source: ${source}
-Snippet: ${snippet}
-`);
+[Input Articles]
+${JSON.stringify(inputItems, null, 2)}
+`;
 
-  const fallbackEn = splitSentencesToParas(snippet || raw.title, 3);
-  return {
-    id: baseId,
-    tab: 'tech',
-    section,
-    source,
-    date: todayStr,
-    url: raw.link,
-    title: raw.title,
-    titleKo: ai?.titleKo || '',
-    cefr: ['B1', 'B2', 'C1'].includes(ai?.cefr) ? ai.cefr : 'B2',
-    summaryEn: ai?.summaryEn || snippet.slice(0, 200) || raw.title,
-    summaryKo: ai?.summaryKo || ai?.summaryEn || snippet.slice(0, 200) || raw.title,
-    paragraphsEn: Array.isArray(ai?.paragraphsEn) && ai.paragraphsEn.length ? ai.paragraphsEn : fallbackEn,
-    paragraphsKo: Array.isArray(ai?.paragraphsKo) && ai.paragraphsKo.length ? ai.paragraphsKo : fallbackEn,
-    pmPoint: ai?.pmPoint || '글로벌 테크 트렌드를 우리 제품 로드맵과 UX에 어떻게 적용할 수 있을지 검토해 보세요.',
-    pmCategory: PM_CATEGORIES.includes(ai?.pmCategory) ? ai.pmCategory : undefined
-  };
+  const aiList = await callGeminiJson(prompt, 8192);
+  const aiByIdx = new Map();
+  if (Array.isArray(aiList)) {
+    for (const row of aiList) {
+      if (row && typeof row.idx === 'number') aiByIdx.set(row.idx, row);
+    }
+  }
+
+  return pickedTech.map(({ item, source, section }, idx) => {
+    const ai = aiByIdx.get(idx) || (Array.isArray(aiList) ? aiList[idx] : null);
+    const snippet = (item.description || '').slice(0, 1200);
+    const fallbackEn = splitSentencesToParas(snippet || item.title, 3);
+    const baseId = `tech-${todayStr.replace(/-/g, '')}-${String(idx + 1).padStart(2, '0')}`;
+    return {
+      id: baseId,
+      tab: 'tech',
+      section,
+      source,
+      date: todayStr,
+      url: item.link,
+      title: item.title,
+      titleKo: ai?.titleKo || '',
+      cefr: ['B1', 'B2', 'C1'].includes(ai?.cefr) ? ai.cefr : 'B2',
+      summaryEn: ai?.summaryEn || snippet.slice(0, 200) || item.title,
+      summaryKo: ai?.summaryKo || ai?.summaryEn || snippet.slice(0, 200) || item.title,
+      paragraphsEn: Array.isArray(ai?.paragraphsEn) && ai.paragraphsEn.length ? ai.paragraphsEn : fallbackEn,
+      paragraphsKo: Array.isArray(ai?.paragraphsKo) && ai.paragraphsKo.length ? ai.paragraphsKo : fallbackEn,
+      pmPoint: (ai?.pmPoint && !isGenericPmPoint(ai.pmPoint))
+        ? ai.pmPoint
+        : `[${source}] "${item.title}" 사례를 참고해 유사 기능의 사용자 마찰 구간을 줄이고, 핵심 전환 지표와 가드레일(지연·오류율)을 함께 측정하는 작은 MVP 실험으로 검증하세요.`,
+      pmCategory: PM_CATEGORIES.includes(ai?.pmCategory) ? ai.pmCategory : undefined
+    };
+  });
 }
 
 async function main() {
@@ -255,8 +350,15 @@ async function main() {
     }
   }
 
-  const seenUrls = new Set(existing.map(a => a.url).filter(Boolean));
-  const seenTitles = new Set(existing.map(a => a.title).filter(Boolean));
+  // 기존 오늘자 기사 중 이전 폴백 문구 또는 Tech 한글 번역 누락 기사는 재수집/재생성할 수 있도록 제외
+  const keptExisting = existing.filter(a => !(a.date === todayStr && isIncompleteArticle(a)));
+  const removedGenericCount = existing.length - keptExisting.length;
+  if (removedGenericCount > 0) {
+    console.log(`[Daily News] Replacing ${removedGenericCount} incomplete/fallback articles from ${todayStr} with full AI summaries & translations.`);
+  }
+
+  const seenUrls = new Set(keptExisting.map(a => a.url).filter(Boolean));
+  const seenTitles = new Set(keptExisting.map(a => a.title).filter(Boolean));
 
   // 1. Fetch Maeil Business Newspaper
   const mkCandidates = [];
@@ -296,24 +398,18 @@ async function main() {
   const pickedTech = techCandidates.slice(0, MAX_TECH);
   console.log(`Found new candidates -> MK: ${pickedMk.length}, Tech: ${pickedTech.length}`);
 
-  const newArticles = [];
-  for (let i = 0; i < pickedMk.length; i++) {
-    const { item, section } = pickedMk[i];
-    const enriched = await enrichMkArticle(item, section, todayStr, i);
-    newArticles.push(enriched);
-    if (GEMINI_API_KEY) await new Promise(r => setTimeout(r, 800));
+  // 2 batched Gemini calls total (1 for MK, 1 for Tech) -> avoids free-tier RPM limits
+  const mkArticles = await enrichMkBatch(pickedMk, todayStr);
+  if (GEMINI_API_KEY && pickedMk.length && pickedTech.length) {
+    await new Promise(r => setTimeout(r, 2000));
   }
-  for (let i = 0; i < pickedTech.length; i++) {
-    const { item, source, section } = pickedTech[i];
-    const enriched = await enrichTechArticle(item, source, section, todayStr, i);
-    newArticles.push(enriched);
-    if (GEMINI_API_KEY) await new Promise(r => setTimeout(r, 800));
-  }
+  const techArticles = await enrichTechBatch(pickedTech, todayStr);
+  const newArticles = [...mkArticles, ...techArticles];
 
   // Merge and prune older than KEEP_DAYS
   const cutoffDate = getKstDateStr(new Date(Date.now() - KEEP_DAYS * 86400 * 1000));
   const mergedMap = new Map();
-  for (const art of [...newArticles, ...existing]) {
+  for (const art of [...newArticles, ...keptExisting]) {
     if (!art || !art.id) continue;
     if (art.date && art.date < cutoffDate) continue;
     if (!mergedMap.has(art.id)) mergedMap.set(art.id, art);
@@ -327,7 +423,7 @@ async function main() {
     'utf8'
   );
 
-  console.log(`Saved ${finalArticles.length} total articles (${newArticles.length} newly added) to data/articles.json`);
+  console.log(`Saved ${finalArticles.length} total articles (${newArticles.length} newly generated) to data/articles.json`);
 }
 
 main().catch(err => {
