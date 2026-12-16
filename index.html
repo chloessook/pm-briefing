@@ -2495,9 +2495,10 @@ create policy "Allow anon all" on public.news_app_state
         articleContext
       ].join('\n');
 
-      // Gemini contents는 첫 메시지가 user여야 하며 동일 role 연속 시 병합
-      const firstUserIdx = messages.findIndex(m => m.role === 'user');
-      const slice = firstUserIdx >= 0 ? messages.slice(firstUserIdx) : messages;
+      // Gemini contents는 첫 메시지가 user여야 하며 이전 에러 문구 제외 & 동일 role 연속 시 병합
+      const cleaned = messages.filter(m => !String(m.text || '').startsWith('⚠️ Gemini AI 호출에 실패했습니다'));
+      const firstUserIdx = cleaned.findIndex(m => m.role === 'user');
+      const slice = firstUserIdx >= 0 ? cleaned.slice(firstUserIdx) : cleaned;
       const contents = [];
       for (const m of slice) {
         const role = m.role === 'user' ? 'user' : 'model';
@@ -2509,36 +2510,80 @@ create policy "Allow anon all" on public.news_app_state
           contents.push({ role, parts: [{ text: txt }] });
         }
       }
+      if (!contents.length) {
+        throw new Error('전송할 질문 내용이 없습니다.');
+      }
+
+      const generationConfig = {
+        temperature: 0.7,
+        maxOutputTokens: 4096
+      };
+      // gemini-2.5-flash는 thinking 토큰이 출력 한도를 소진해 응답이 비거나 끊기는 현상을 방지
+      if (model === 'gemini-2.5-flash') {
+        generationConfig.thinkingConfig = { thinkingBudget: 0 };
+      }
+
+      const payload = {
+        systemInstruction: { parts: [{ text: systemText }] },
+        contents,
+        generationConfig
+      };
 
       const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
-      const res = await fetch(url, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          systemInstruction: { parts: [{ text: systemText }] },
-          contents,
-          generationConfig: {
-            temperature: 0.7,
-            maxOutputTokens: 1024
-          }
-        })
-      });
 
-      if (!res.ok) {
-        let errMsg = `HTTP ${res.status}`;
+      let lastErr = null;
+      for (let attempt = 0; attempt < 2; attempt++) {
+        const controller = new AbortController();
+        const timeoutId = setTimeout(() => controller.abort(), 30000);
         try {
-          const errJson = await res.json();
-          if (errJson?.error?.message) errMsg = errJson.error.message;
-        } catch (e) {}
-        throw new Error(errMsg);
-      }
+          const res = await fetch(url, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload),
+            signal: controller.signal
+          });
+          clearTimeout(timeoutId);
 
-      const data = await res.json();
-      const replyText = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
-      if (!replyText) {
-        throw new Error('AI 응답이 비어 있습니다. 다시 시도해 주세요.');
+          if (!res.ok) {
+            let errMsg = `HTTP ${res.status}`;
+            try {
+              const errJson = await res.json();
+              if (errJson?.error?.message) errMsg = errJson.error.message;
+            } catch (e) {}
+            if ((res.status === 429 || res.status === 500 || res.status === 503) && attempt === 0) {
+              await new Promise(r => setTimeout(r, 1500));
+              continue;
+            }
+            throw new Error(errMsg);
+          }
+
+          const data = await res.json();
+          const candidate = data?.candidates?.[0];
+          const parts = candidate?.content?.parts || [];
+          const replyText = parts
+            .filter(p => !p.thought && typeof p.text === 'string')
+            .map(p => p.text)
+            .join('')
+            .trim();
+
+          if (!replyText) {
+            const reason = candidate?.finishReason || data?.promptFeedback?.blockReason || 'EMPTY';
+            throw new Error(`AI 응답이 비어 있습니다. (사유: ${reason})`);
+          }
+          return { usedApi: true, text: replyText };
+        } catch (err) {
+          clearTimeout(timeoutId);
+          lastErr = err?.name === 'AbortError'
+            ? new Error('응답 시간이 초과되었습니다(30초). 네트워크 상태를 확인하고 다시 시도해 주세요.')
+            : err;
+          if (attempt === 0 && /Failed to fetch|NetworkError|Load failed/i.test(String(lastErr?.message || ''))) {
+            await new Promise(r => setTimeout(r, 1200));
+            continue;
+          }
+          throw lastErr;
+        }
       }
-      return { usedApi: true, text: replyText };
+      throw lastErr || new Error('알 수 없는 오류가 발생했습니다.');
     }
 
     function setGeminiStatus(html, isError = false) {
