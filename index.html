@@ -3318,9 +3318,7 @@ create policy "Allow anon all" on public.news_app_state
             key: String(parsed.key).trim(),
             userKey: String(parsed.userKey || '').trim() || 'default-user'
           });
-          if (window.history && window.history.replaceState) {
-            window.history.replaceState(null, '', window.location.pathname + window.location.search);
-          }
+          // 다른 브라우저로 열기(예: 카카오톡 -> 크롬) 시에도 설정이 유지되도록 #cloud= 해시를 유지함
           setTimeout(() => showToast('모바일 클라우드가 자동 연결되었습니다!'), 300);
         }
       } catch (e) {}
