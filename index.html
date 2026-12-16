@@ -117,6 +117,12 @@
       .ed-list-row { padding: 13px 2px; gap: 10px; }
       .ed-row-title { font-size: 15px; }
       .ed-floating-collect { bottom: 24px; right: 14px; padding: 9px 14px; font-size: 13px; }
+      /* 모바일 토론 화면: 모달이 아닌 전체 화면 팝업으로 표시 */
+      #discussModal { padding: 0 !important; background: #ffffff !important; backdrop-filter: none !important; align-items: stretch !important; }
+      #discussModal > div { width: 100% !important; max-width: 100% !important; height: 100dvh !important; max-height: 100dvh !important; border-radius: 0 !important; border: none !important; box-shadow: none !important; }
+      #discussForm { display: flex !important; width: 100% !important; gap: 8px !important; }
+      #discussInput { flex: 1 1 0% !important; min-width: 0 !important; width: 100% !important; }
+      #discussSubmitBtn { flex-shrink: 0 !important; white-space: nowrap !important; }
     }
     /* 스크롤바 정돈 */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -307,8 +313,8 @@ create policy "Allow anon all" on public.news_app_state
             <label for="geminiModelSelect" class="block text-xs font-semibold text-slate-700 mb-1">AI 모델</label>
             <select id="geminiModelSelect" class="w-full text-sm border border-slate-200 rounded-xl px-3 py-2 bg-white focus:outline-none focus:border-slate-900">
               <option value="gemini-2.5-flash">gemini-2.5-flash (추천 · 빠름)</option>
-              <option value="gemini-2.5-pro">gemini-2.5-pro (심층 분석)</option>
-              <option value="gemini-2.0-flash">gemini-2.0-flash (경량)</option>
+              <option value="gemini-2.0-flash">gemini-2.0-flash (초고속 · 경량)</option>
+              <option value="gemini-2.5-pro">gemini-2.5-pro (심층 분석 · 응답 느림)</option>
             </select>
           </div>
           <div class="flex flex-wrap items-center gap-2">
@@ -1830,12 +1836,12 @@ create policy "Allow anon all" on public.news_app_state
                             ${(d.pmPoint || g.pmPoint) ? `
                               <div class="rounded-xl bg-blue-50 border border-blue-100 px-3.5 py-2.5">
                                 <div class="flex items-center justify-between gap-2">
-                                  <span class="text-[11px] font-bold text-teal-800">💡 PM 포인트</span>
-                                  <button type="button" data-toggle-note-pm="notePm_${d.id}" class="text-[11px] font-semibold text-blue-700 hover:underline px-1.5 py-0.5 rounded">
-                                    ${window.innerWidth < 640 ? '펼치기 ▾' : '접기 ▴'}
+                                  <button type="button" data-toggle-note-pm="notePm_${d.id}" class="w-full flex items-center justify-between gap-2 text-left">
+                                    <span class="text-[11px] font-bold text-teal-800">💡 PM 포인트</span>
+                                    <span data-toggle-note-pm-label="notePm_${d.id}" class="text-[11px] font-semibold text-blue-700 px-1.5 py-0.5 rounded">접기 ▴</span>
                                   </button>
                                 </div>
-                                <div id="notePm_${d.id}" data-annotatable="true" data-article-id="${g.articleId}" data-block-key="disc_pm_${d.id}" class="${window.innerWidth < 640 ? 'hidden ' : ''}mt-1.5 text-xs sm:text-sm text-slate-800 leading-relaxed">
+                                <div id="notePm_${d.id}" data-annotatable="true" data-article-id="${g.articleId}" data-block-key="disc_pm_${d.id}" class="mt-1.5 text-xs sm:text-sm text-slate-800 leading-relaxed">
                                   ${renderAnnotatedText(d.pmPoint || g.pmPoint, g.articleId, `disc_pm_${d.id}`)}
                                 </div>
                               </div>
@@ -2332,8 +2338,8 @@ create policy "Allow anon all" on public.news_app_state
             const pmEl = document.getElementById(`notePm_${discId}`);
             if (pmEl && pmEl.classList.contains('hidden')) {
               pmEl.classList.remove('hidden');
-              const pmToggleBtn = document.querySelector(`[data-toggle-note-pm="notePm_${discId}"]`);
-              if (pmToggleBtn) pmToggleBtn.textContent = '접기 ▴';
+              const pmLabel = document.querySelector(`[data-toggle-note-pm-label="notePm_${discId}"]`);
+              if (pmLabel) pmLabel.textContent = '접기 ▴';
             }
           } else if (parts.length >= 3) {
             const discId = parts.slice(1, -1).join('_');
@@ -2382,10 +2388,10 @@ create policy "Allow anon all" on public.news_app_state
 
       uiState.discussSessionSeq += 1;
       uiState.discussLoading = false;
+      uiState.discussStreaming = false;
       uiState.discussArticleId = articleId;
       const cat = article.pmCategory || classifyPmCategory(article.pmPoint, article.title);
       const starterSentence = `[${cat}] ${article.pmPoint} — (${article.title}, ${article.source}, ${article.date}${article.url ? ', ' + article.url : ''})`;
-      const isMobileView = window.innerWidth < 640;
       const cfg = getCloudConfig();
       const hasAiKey = !!(cfg.geminiKey && cfg.geminiKey.trim());
       document.getElementById('discussModalTitle').textContent = article.title;
@@ -2402,11 +2408,11 @@ create policy "Allow anon all" on public.news_app_state
               ${hasAiKey ? '🤖 Gemini' : '⚙️ AI 키 설정'}
             </button>
             <button id="toggleDiscussPmBtn" type="button" class="px-2 py-0.5 rounded-md border border-slate-200 bg-white hover:bg-slate-100 text-[11px] font-semibold text-slate-700">
-              ${isMobileView ? 'PM 포인트 ▾' : 'PM 포인트 ▴'}
+              PM 포인트 ▴
             </button>
           </div>
         </div>
-        <div id="discussPmBody" class="${isMobileView ? 'hidden ' : ''}space-y-2">
+        <div id="discussPmBody" class="space-y-2">
           <div><strong class="text-teal-800">PM 포인트:</strong> ${escapeHtml(article.pmPoint)}</div>
           <div class="flex items-center justify-between gap-2 pt-0.5">
             <button id="copyStarterBtn" type="button" data-starter="${escapeHtml(starterSentence)}" class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-[11px] font-semibold text-slate-700">문장 복사</button>
@@ -2430,6 +2436,7 @@ create policy "Allow anon all" on public.news_app_state
 
       renderDiscussMessages();
       document.getElementById('discussModal').classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
     }
 
     function renderDiscussMessages() {
@@ -2463,10 +2470,10 @@ create policy "Allow anon all" on public.news_app_state
       box.innerHTML = htmlParts.join('');
       box.scrollTop = box.scrollHeight;
       const submitBtn = document.getElementById('discussSubmitBtn');
-      if (submitBtn) submitBtn.disabled = !!uiState.discussLoading;
+      if (submitBtn) submitBtn.disabled = !!(uiState.discussLoading || uiState.discussStreaming);
     }
 
-    async function callGeminiDiscussionApi(article, messages) {
+    async function callGeminiDiscussionApi(article, messages, onChunk = null) {
       const cfg = getCloudConfig();
       const apiKey = (cfg.geminiKey || '').trim();
       const model = (cfg.geminiModel || 'gemini-2.5-flash').trim();
@@ -2482,14 +2489,14 @@ create policy "Allow anon all" on public.news_app_state
         `매체/날짜: ${article.source} · ${article.date}`,
         `PM 포인트: ${article.pmPoint}`,
         article.summaryKo || article.summary ? `요약: ${article.summaryKo || article.summary}` : '',
-        bodyParas.length ? `본문 발췌:\n${bodyParas.slice(0, 4).join('\n')}` : ''
+        bodyParas.length ? `본문 발췌:\n${bodyParas.slice(0, 3).join('\n')}` : ''
       ].filter(Boolean).join('\n');
 
       const systemText = [
         '당신은 경험 많은 시니어 프로덕트 매니저(PM) 동료입니다.',
         '사용자와 아래 뉴스 기사의 PM 시사점에 대해 실무적이고 구체적인 토론을 진행하세요.',
-        '답변은 한국어로 작성하고, 핵심을 구조화(불릿/번호)하되 너무 장황하지 않게 3~6단락 이내로 명확하게 답하세요.',
-        '필요하면 사용자 제품 맥락을 되묻는 짧은 후속 질문 1개로 마무리하세요.',
+        '답변은 한국어로 핵심만 간결하게(약 400~700자, 3~4단락 이내) 구조화해 작성하세요.',
+        '마지막에 사용자 제품 맥락을 되묻는 짧은 후속 질문 1개로 마무리하세요.',
         '',
         '[기사 정보]',
         articleContext
@@ -2516,9 +2523,9 @@ create policy "Allow anon all" on public.news_app_state
 
       const generationConfig = {
         temperature: 0.7,
-        maxOutputTokens: 4096
+        maxOutputTokens: 2048
       };
-      // gemini-2.5-flash는 thinking 토큰이 출력 한도를 소진해 응답이 비거나 끊기는 현상을 방지
+      // gemini-2.5-flash는 thinking 토큰이 출력 한도를 소진해 응답이 비거나 느려지는 현상을 방지
       if (model === 'gemini-2.5-flash') {
         generationConfig.thinkingConfig = { thinkingBudget: 0 };
       }
@@ -2529,22 +2536,22 @@ create policy "Allow anon all" on public.news_app_state
         generationConfig
       };
 
-      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const streamUrl = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:streamGenerateContent?alt=sse&key=${encodeURIComponent(apiKey)}`;
 
       let lastErr = null;
       for (let attempt = 0; attempt < 2; attempt++) {
         const controller = new AbortController();
-        const timeoutId = setTimeout(() => controller.abort(), 30000);
+        const timeoutId = setTimeout(() => controller.abort(), 60000);
         try {
-          const res = await fetch(url, {
+          const res = await fetch(streamUrl, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
             body: JSON.stringify(payload),
             signal: controller.signal
           });
-          clearTimeout(timeoutId);
 
           if (!res.ok) {
+            clearTimeout(timeoutId);
             let errMsg = `HTTP ${res.status}`;
             try {
               const errJson = await res.json();
@@ -2557,24 +2564,68 @@ create policy "Allow anon all" on public.news_app_state
             throw new Error(errMsg);
           }
 
-          const data = await res.json();
-          const candidate = data?.candidates?.[0];
-          const parts = candidate?.content?.parts || [];
-          const replyText = parts
-            .filter(p => !p.thought && typeof p.text === 'string')
-            .map(p => p.text)
-            .join('')
-            .trim();
+          let accumulated = '';
+          let lastFinishReason = '';
 
+          if (res.body && typeof res.body.getReader === 'function') {
+            const reader = res.body.getReader();
+            const decoder = new TextDecoder('utf-8');
+            let buffer = '';
+            while (true) {
+              const { value, done } = await reader.read();
+              if (done) break;
+              buffer += decoder.decode(value, { stream: true });
+              const lines = buffer.split(/\r?\n/);
+              buffer = lines.pop() || '';
+              for (const line of lines) {
+                const trimmed = line.trim();
+                if (!trimmed.startsWith('data:')) continue;
+                const jsonStr = trimmed.slice(5).trim();
+                if (!jsonStr || jsonStr === '[DONE]') continue;
+                try {
+                  const chunk = JSON.parse(jsonStr);
+                  const cand = chunk?.candidates?.[0];
+                  if (cand?.finishReason) lastFinishReason = cand.finishReason;
+                  const parts = cand?.content?.parts || [];
+                  const delta = parts
+                    .filter(p => !p.thought && typeof p.text === 'string')
+                    .map(p => p.text)
+                    .join('');
+                  if (delta) {
+                    accumulated += delta;
+                    if (onChunk) onChunk(accumulated);
+                  }
+                } catch (e) {}
+              }
+            }
+          } else {
+            // 스트리밍 미지원 환경 폴백
+            const rawText = await res.text();
+            for (const line of rawText.split(/\r?\n/)) {
+              const trimmed = line.trim();
+              if (!trimmed.startsWith('data:')) continue;
+              const jsonStr = trimmed.slice(5).trim();
+              if (!jsonStr || jsonStr === '[DONE]') continue;
+              try {
+                const chunk = JSON.parse(jsonStr);
+                const cand = chunk?.candidates?.[0];
+                if (cand?.finishReason) lastFinishReason = cand.finishReason;
+                const parts = cand?.content?.parts || [];
+                accumulated += parts.filter(p => !p.thought && typeof p.text === 'string').map(p => p.text).join('');
+              } catch (e) {}
+            }
+          }
+
+          clearTimeout(timeoutId);
+          const replyText = accumulated.trim();
           if (!replyText) {
-            const reason = candidate?.finishReason || data?.promptFeedback?.blockReason || 'EMPTY';
-            throw new Error(`AI 응답이 비어 있습니다. (사유: ${reason})`);
+            throw new Error(`AI 응답이 비어 있습니다. (사유: ${lastFinishReason || 'EMPTY'})`);
           }
           return { usedApi: true, text: replyText };
         } catch (err) {
           clearTimeout(timeoutId);
           lastErr = err?.name === 'AbortError'
-            ? new Error('응답 시간이 초과되었습니다(30초). 네트워크 상태를 확인하고 다시 시도해 주세요.')
+            ? new Error('응답 시간이 초과되었습니다(60초). 모델이 gemini-2.5-pro라면 gemini-2.5-flash로 변경해 보세요.')
             : err;
           if (attempt === 0 && /Failed to fetch|NetworkError|Load failed/i.test(String(lastErr?.message || ''))) {
             await new Promise(r => setTimeout(r, 1200));
@@ -3220,10 +3271,12 @@ create policy "Allow anon all" on public.news_app_state
       // 내 기록 탭에서 PM 포인트 접기/펼치기
       const toggleNotePmBtn = e.target.closest('[data-toggle-note-pm]');
       if (toggleNotePmBtn) {
-        const targetEl = document.getElementById(toggleNotePmBtn.dataset.toggleNotePm);
+        const targetId = toggleNotePmBtn.dataset.toggleNotePm;
+        const targetEl = document.getElementById(targetId);
         if (targetEl) {
           const isHidden = targetEl.classList.toggle('hidden');
-          toggleNotePmBtn.textContent = isHidden ? '펼치기 ▾' : '접기 ▴';
+          const labelEl = toggleNotePmBtn.querySelector(`[data-toggle-note-pm-label="${targetId}"]`);
+          if (labelEl) labelEl.textContent = isHidden ? '펼치기 ▾' : '접기 ▴';
         }
         return;
       }
@@ -3372,6 +3425,7 @@ create policy "Allow anon all" on public.news_app_state
         if (!window.confirm('대화 내용을 정말 지우시겠습니까? 지운 대화는 복구할 수 없습니다.')) return;
         uiState.discussSessionSeq += 1;
         uiState.discussLoading = false;
+        uiState.discussStreaming = false;
         const art = appState.articles.find(a => a.id === uiState.discussArticleId);
         uiState.discussDraftMessages = art ? [{
           role: 'ai',
@@ -3598,7 +3652,9 @@ create policy "Allow anon all" on public.news_app_state
     document.getElementById('closeDiscussModalBtn').addEventListener('click', () => {
       uiState.discussSessionSeq += 1;
       uiState.discussLoading = false;
+      uiState.discussStreaming = false;
       document.getElementById('discussModal').classList.add('hidden');
+      document.body.style.overflow = '';
     });
     document.querySelectorAll('.prompt-chip').forEach(chip => {
       chip.addEventListener('click', () => {
@@ -3634,7 +3690,7 @@ create policy "Allow anon all" on public.news_app_state
 
     document.getElementById('discussForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      if (uiState.discussLoading) return;
+      if (uiState.discussLoading || uiState.discussStreaming) return;
       const input = document.getElementById('discussInput');
       const text = input.value.trim();
       if (!text || !uiState.discussArticleId) return;
@@ -3648,22 +3704,40 @@ create policy "Allow anon all" on public.news_app_state
       uiState.discussDraftMessages.push({ role: 'user', text });
       input.value = '';
       uiState.discussLoading = true;
+      uiState.discussStreaming = true;
       renderDiscussMessages();
       persistCurrentDiscussion(false);
 
       try {
-        const result = await callGeminiDiscussionApi(article, uiState.discussDraftMessages);
+        let streamingMsgIdx = -1;
+        const result = await callGeminiDiscussionApi(article, uiState.discussDraftMessages, (partialText) => {
+          if (uiState.discussSessionSeq !== seqAtSend || uiState.discussArticleId !== targetArtId) return;
+          if (streamingMsgIdx < 0) {
+            uiState.discussDraftMessages.push({ role: 'ai', text: partialText });
+            streamingMsgIdx = uiState.discussDraftMessages.length - 1;
+          } else {
+            uiState.discussDraftMessages[streamingMsgIdx].text = partialText;
+          }
+          uiState.discussLoading = false;
+          renderDiscussMessages();
+        });
         if (uiState.discussSessionSeq !== seqAtSend || uiState.discussArticleId !== targetArtId) return;
         uiState.discussLoading = false;
+        uiState.discussStreaming = false;
         const replyText = result.usedApi
           ? result.text
           : `${result.text}\n\n(※ 실제 AI 답변을 받으려면 상단 "⚙️ AI 키 설정"에서 Gemini API 키를 입력해 주세요.)`;
-        uiState.discussDraftMessages.push({ role: 'ai', text: replyText });
+        if (streamingMsgIdx >= 0) {
+          uiState.discussDraftMessages[streamingMsgIdx].text = replyText;
+        } else {
+          uiState.discussDraftMessages.push({ role: 'ai', text: replyText });
+        }
         renderDiscussMessages();
         persistCurrentDiscussion(false);
       } catch (err) {
         if (uiState.discussSessionSeq !== seqAtSend || uiState.discussArticleId !== targetArtId) return;
         uiState.discussLoading = false;
+        uiState.discussStreaming = false;
         uiState.discussDraftMessages.push({
           role: 'ai',
           text: `⚠️ Gemini AI 호출에 실패했습니다: ${err.message}\n\n상단 "⚙️ AI 키 설정"에서 API 키와 모델을 확인해 주세요.`
@@ -3737,7 +3811,11 @@ create policy "Allow anon all" on public.news_app_state
       if (modalEl) {
         modalEl.addEventListener('click', (e) => {
           if (e.target === modalEl) {
-            if (modalId === 'discussModal') uiState.discussSessionSeq += 1;
+            if (modalId === 'discussModal') {
+              uiState.discussSessionSeq += 1;
+              uiState.discussLoading = false;
+              document.body.style.overflow = '';
+            }
             modalEl.classList.add('hidden');
           }
         });
@@ -3747,6 +3825,8 @@ create policy "Allow anon all" on public.news_app_state
       if (e.key === 'Escape') {
         if (!document.getElementById('discussModal').classList.contains('hidden')) {
           uiState.discussSessionSeq += 1;
+          uiState.discussLoading = false;
+          document.body.style.overflow = '';
         }
         ['collectModal', 'cloudModal', 'discussModal', 'addArticleModal'].forEach(modalId => {
           const modalEl = document.getElementById(modalId);
