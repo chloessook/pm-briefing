@@ -2740,7 +2740,7 @@ create policy "Allow anon all" on public.news_app_state
           const prevReadTs = Math.max(prev.readUpdatedAt || 0, prevUpdated);
           const resolvedRead = nextReadTs >= prevReadTs ? !!a.read : !!prev.read;
           const resolvedReadTs = Math.max(nextReadTs, prevReadTs);
-          if (nextUpdated >= prevUpdated) {
+          if (nextUpdated > prevUpdated) {
             if (builtinIds.has(a.id)) {
               artMap.set(a.id, enrichArticle({
                 ...prev,
@@ -2753,7 +2753,12 @@ create policy "Allow anon all" on public.news_app_state
               artMap.set(a.id, enrichArticle({ ...prev, ...a, read: resolvedRead, readUpdatedAt: resolvedReadTs }));
             }
           } else {
-            artMap.set(a.id, enrichArticle({ ...prev, read: resolvedRead, readUpdatedAt: resolvedReadTs }));
+            artMap.set(a.id, enrichArticle({
+              ...prev,
+              bookmarked: prev.bookmarked || !!a.bookmarked,
+              read: resolvedRead,
+              readUpdatedAt: resolvedReadTs
+            }));
           }
         }
       };
@@ -3091,9 +3096,10 @@ create policy "Allow anon all" on public.news_app_state
               read: !!prev.read,
               bookmarked: !!prev.bookmarked,
               readUpdatedAt: prev.readUpdatedAt || 0,
-              updatedAt: prev.updatedAt || incoming.updatedAt || 0
+              updatedAt: Math.max(prev.updatedAt || 0, incoming.updatedAt || 0)
             });
             if (prev.pmPoint !== merged.pmPoint || prev.titleKo !== merged.titleKo || JSON.stringify(prev.paragraphsKo || []) !== JSON.stringify(merged.paragraphsKo || [])) {
+              merged.updatedAt = Date.now();
               updatedCount += 1;
             }
             existingMap.set(incoming.id, merged);
@@ -3101,7 +3107,7 @@ create policy "Allow anon all" on public.news_app_state
         }
         if (addedCount > 0 || updatedCount > 0) {
           appState.articles = Array.from(existingMap.values());
-          saveAppState(false);
+          saveAppState(updatedCount > 0);
           const active = document.activeElement;
           const isTyping = active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA');
           if (!isTyping) renderApp();
