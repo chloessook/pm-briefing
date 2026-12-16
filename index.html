@@ -982,7 +982,15 @@ create policy "Allow anon all" on public.news_app_state
         BUILTIN_ARTICLES.forEach(a => map.set(a.id, JSON.parse(JSON.stringify(a))));
         if (Array.isArray(parsed.articles)) {
           parsed.articles.forEach(a => {
-            if (a && a.id && !map.has(a.id)) map.set(a.id, a);
+            if (!a || !a.id) return;
+            if (map.has(a.id)) {
+              const base = map.get(a.id);
+              base.bookmarked = !!a.bookmarked;
+              base.read = !!a.read;
+              if (a.updatedAt) base.updatedAt = Math.max(base.updatedAt || 0, a.updatedAt);
+            } else {
+              map.set(a.id, a);
+            }
           });
         }
 
@@ -1374,7 +1382,11 @@ create policy "Allow anon all" on public.news_app_state
     }
 
     function renderPmPointsTab(container) {
-      const dateFiltered = appState.articles.filter(a => uiState.selectedDate === 'all' || a.date === uiState.selectedDate);
+      const dateFiltered = appState.articles.filter(a => {
+        if (uiState.selectedDate !== 'all' && a.date !== uiState.selectedDate) return false;
+        if (uiState.bookmarkOnly && !a.bookmarked) return false;
+        return true;
+      });
       const q = uiState.pmSearch.trim().toLowerCase();
 
       const catChipsHtml = `
@@ -2361,6 +2373,7 @@ create policy "Allow anon all" on public.news_app_state
     function mergeRemoteState(remote) {
       const mergedDeleted = { ...(appState.deletedIds || {}), ...(remote.deletedIds || {}) };
 
+      const builtinIds = new Set(BUILTIN_ARTICLES.map(b => b.id));
       const artMap = new Map();
       BUILTIN_ARTICLES.forEach(a => artMap.set(a.id, enrichArticle(JSON.parse(JSON.stringify(a)))));
       const mergeArticleIntoMap = (a) => {
@@ -2369,7 +2382,16 @@ create policy "Allow anon all" on public.news_app_state
         if (!prev) {
           artMap.set(a.id, enrichArticle(a));
         } else if ((a.updatedAt || 0) >= (prev.updatedAt || 0)) {
-          artMap.set(a.id, enrichArticle({ ...prev, ...a }));
+          if (builtinIds.has(a.id)) {
+            artMap.set(a.id, enrichArticle({
+              ...prev,
+              bookmarked: !!a.bookmarked,
+              read: !!a.read,
+              updatedAt: a.updatedAt || prev.updatedAt || 0
+            }));
+          } else {
+            artMap.set(a.id, enrichArticle({ ...prev, ...a }));
+          }
         }
       };
       (appState.articles || []).forEach(mergeArticleIntoMap);
@@ -2709,6 +2731,7 @@ create policy "Allow anon all" on public.news_app_state
         const artObj = appState.articles.find(a => a.id === rowBmBtn.dataset.toggleBookmark);
         if (artObj) {
           artObj.bookmarked = !artObj.bookmarked;
+          artObj.updatedAt = Date.now();
           saveAppState(true);
           renderApp();
           showToast(artObj.bookmarked ? '북마크에 추가했습니다.' : '북마크를 해제했습니다.');
@@ -2749,6 +2772,7 @@ create policy "Allow anon all" on public.news_app_state
         const artObj = appState.articles.find(a => a.id === readBtn.dataset.toggleRead);
         if (artObj) {
           artObj.read = !artObj.read;
+          artObj.updatedAt = Date.now();
           saveAppState(true);
           renderApp();
         }
@@ -2760,6 +2784,7 @@ create policy "Allow anon all" on public.news_app_state
         const artObj = appState.articles.find(a => a.id === bmBtn.dataset.toggleBookmark);
         if (artObj) {
           artObj.bookmarked = !artObj.bookmarked;
+          artObj.updatedAt = Date.now();
           saveAppState(true);
           renderApp();
           showToast(artObj.bookmarked ? '북마크에 추가했습니다.' : '북마크를 해제했습니다.');
