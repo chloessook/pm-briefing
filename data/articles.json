@@ -1,278 +1,275 @@
 {
-  "updatedAt": "2026-12-16T15:42:49.483Z",
+  "updatedAt": "2026-12-16T15:53:33.406Z",
   "date": "2026-12-17",
   "articles": [
     {
       "id": "mk-20261217-01",
       "tab": "mk",
-      "section": "IT·테크",
+      "section": "종합",
       "source": "매일경제",
       "date": "2026-12-17",
-      "url": "https://www.mk.co.kr/news/realestate/12235796",
-      "title": "호반산업 건설안전관리 최고 등급",
-      "summary": "공공 건설현장의 안전관리 미흡 기업 비중이 크게 감소했으나, 국토교통부 평가에서 최고 등급인 '매우 우수'를 획득한 곳은 호반산업 단 한 곳에 그쳤습니다.",
+      "url": "https://www.mk.co.kr/news/society/12236131",
+      "title": "CXMT로 이직한 韓엔지니어 … 中 구금 3년 만에 징역 8년형",
+      "summary": "중국에서 반간첩법 위반 혐의로 구금됐던 한국인 반도체 엔지니어가 체포된 지 약 3년 만에 실형을 선고받았다. 로이터통신에 따르면 중국 안후이성 허페이시 중급인민법원은 16일 삼성전..",
       "paragraphs": [
-        "국토교통부가 발표한 공공 건설현장 안전관리 평가 결과에 따르면, 안전관리가 미흡하다고 평가받은 건설사의 비중이 1년 만에 절반 이하로 급감했습니다. 이는 전반적인 건설 업계의 안전 관리 수준이 향상되었음을 보여주는 지표입니다.",
-        "그러나 전체 평가 대상 중 최고 등급인 '매우 우수'를 획득한 시공사는 호반산업 단 한 곳에 불과했습니다. 대다수의 건설사가 중간 단계의 양호한 수준에 머물러 있어, 최상위 수준의 안전관리 체계를 구축한 기업은 여전히 소수라는 점을 시사합니다.",
-        "이번 평가는 공공 발주 공사의 안전 공백을 줄이고 현장 관리의 실효성을 높이기 위한 목적으로 시행되었습니다. 정부의 지속적인 규제와 평가 강화는 향후 건설사들의 안전 관리 시스템 고도화에 큰 영향을 미칠 것으로 예상됩니다."
+        "중국에서 반간첩법 위반 혐의로 구금됐던 한국인 반도체 엔지니어가 체포된 지 약 3년 만에 실형을 선고받았다.",
+        "로이터통신에 따르면 중국 안후이성 허페이시 중급인민법원은 16일 삼성전.."
       ],
-      "pmPoint": "정부 규제 및 안전 지표 강화에 대응하여, 건설/현장 관리 B2B SaaS 제품은 컴플라이언스 준수 현황을 실시간으로 모니터링하고 최상위 등급(매우 우수) 달성을 지원하는 맞춤형 대시보드 기능을 제공해야 합니다.",
-      "pmCategory": "신뢰·안전·규제"
+      "pmPoint": "[종합] \"CXMT로 이직한 韓엔지니어 … 中 구금 3년 만에 징역 8년형\" 이슈와 관련해 타겟 고객의 의사결정 병목·비용 민감도 변화를 제품 온보딩 및 핵심 지표(전환율·리텐션) 가설로 연결해 우선순위를 점검하세요."
     },
     {
       "id": "mk-20261217-02",
       "tab": "mk",
-      "section": "IT·테크",
+      "section": "종합",
       "source": "매일경제",
       "date": "2026-12-17",
-      "url": "https://www.mk.co.kr/news/realestate/12235794",
-      "title": "총파업 예고한 LH노조… 공공주도 '닥공'도 암초",
-      "summary": "LH 노동조합이 정부의 일방적인 조직 개편 추진에 반발하며 총파업을 예고해 공공 주택 공급 정책 차질이 우려되고 있습니다.",
+      "url": "https://www.mk.co.kr/news/world/12236109",
+      "title": "러트닉 \"내가 삼성 지분 15% 요구? … 가짜뉴스 보도한 FT는 사과하라\"",
+      "summary": "하워드 러트닉 미국 상무장관이 지난해 8월 한미 정상회담을 앞두고 이재명 대통령에게 삼성 지분 15%를 미국 정부가 확보할 수 있도록 해달라고 요구한 것으로 전해졌다. 이 대통령이..",
       "paragraphs": [
-        "한국토지주택공사(LH) 노동조합은 정부가 노조와의 충분한 협의 없이 조직 분리를 강행하고 있다고 주장하며 대정부 총력투쟁에 돌입했습니다.",
-        "만약 정부가 개편안을 철회하지 않을 경우 실제 총파업에 나서겠다고 경고해, 공공 부문의 핵심 주택 공급 및 인프라 정책 전반에 상당한 암초가 될 것으로 보입니다.",
-        "이번 갈등은 공공기관의 구조조정 방식과 내부 이해관계자 간의 소통 부재가 주요 원인으로 작용하며 공공 서비스 운영의 리스크를 높이고 있습니다."
+        "하워드 러트닉 미국 상무장관이 지난해 8월 한미 정상회담을 앞두고 이재명 대통령에게 삼성 지분 15%를 미국 정부가 확보할 수 있도록 해달라고 요구한 것으로 전해졌다.",
+        "이 대통령이.."
       ],
-      "pmPoint": "대규모 조직 개편이나 구조적 변경 시 내부 이해관계자(임직원 및 노동조합)와의 사전 소통과 얼라인먼트가 부족할 경우, 서비스 운영 및 프로젝트 실행에 치명적인 병목 현상과 리스크가 발생할 수 있음을 시사합니다.",
-      "pmCategory": "조직·협업"
+      "pmPoint": "[종합] \"러트닉 \"내가 삼성 지분 15% 요구? … 가짜뉴스 보도한 FT는 사과하라\"\" 이슈와 관련해 타겟 고객의 의사결정 병목·비용 민감도 변화를 제품 온보딩 및 핵심 지표(전환율·리텐션) 가설로 연결해 우선순위를 점검하세요."
     },
     {
       "id": "mk-20261217-03",
       "tab": "mk",
-      "section": "IT·테크",
+      "section": "종합",
       "source": "매일경제",
       "date": "2026-12-17",
-      "url": "https://www.mk.co.kr/news/realestate/12235793",
-      "title": "\"재초환에 착공못해\" 거리 나온 재건축조합",
-      "summary": "재건축초과이익환수제(재초환)에 반발한 전국 재건축 조합장들이 청와대 앞에서 삭발 투쟁에 나섰다. 서울 강남권뿐 아니라 대전·대구·부산 등 지방 재건축 조합까지 상경해 제도 폐지를 ..",
+      "url": "https://www.mk.co.kr/news/business/12236105",
+      "title": "EU서 테슬라 자율주행 길 열렸지만…국토부 “중국산은 아직 검증 더 필요”",
+      "summary": "유럽연합(EU) 27개 회원국에서 테슬라의 감독형 자율주행 시스템을 사용할 수 있는 길이 열린 가운데 국토교통부가 중국산 테슬라 차량의 국내 도입에는 신중한 입장을 보였다. 국내 ..",
       "paragraphs": [
-        "재건축초과이익환수제(재초환)에 반발한 전국 재건축 조합장들이 청와대 앞에서 삭발 투쟁에 나섰다.",
-        "서울 강남권뿐 아니라 대전·대구·부산 등 지방 재건축 조합까지 상경해 제도 폐지를 .."
+        "유럽연합(EU) 27개 회원국에서 테슬라의 감독형 자율주행 시스템을 사용할 수 있는 길이 열린 가운데 국토교통부가 중국산 테슬라 차량의 국내 도입에는 신중한 입장을 보였다.",
+        "국내 .."
       ],
-      "pmPoint": "이 이슈가 우리 제품의 사용자 행동, 수익 모델 또는 리스크 관리에 어떤 영향을 미치는지 검토해 보세요."
+      "pmPoint": "[종합] \"EU서 테슬라 자율주행 길 열렸지만…국토부 “중국산은 아직 검증 더 필요”\" 이슈와 관련해 타겟 고객의 의사결정 병목·비용 민감도 변화를 제품 온보딩 및 핵심 지표(전환율·리텐션) 가설로 연결해 우선순위를 점검하세요."
     },
     {
       "id": "mk-20261217-04",
       "tab": "mk",
-      "section": "IT·테크",
+      "section": "종합",
       "source": "매일경제",
       "date": "2026-12-17",
-      "url": "https://www.mk.co.kr/news/realestate/12235792",
-      "title": "서울 토허구역 실거주 확인… 내년 5월부터 휴대전화로",
-      "summary": "서울시는 토지거래허가구역 내 실거주 의무 이행 여부를 확인하기 위해 자체 개발한 '비대면 사후이용실태조사 서비스'를 도입한다고 16일 밝혔다. 내년 1월까지 용산구에서 시범운영한 ..",
+      "url": "https://www.mk.co.kr/news/world/12236084",
+      "title": "과일·채소·우유 공급 다 꼬였다?…호주 국민마트 ‘연말 악몽’ 이유가",
+      "summary": "호주 최대 슈퍼마켓 체인 울워스가 사이버 공격 여파로 온라인 쇼핑 서비스를 올해 연말까지 중단한다. 개인정보 유출에 이어 오프라인 매장과 물류망까지 차질이 빚어지면서 식료품 공급망..",
       "paragraphs": [
-        "서울시는 토지거래허가구역 내 실거주 의무 이행 여부를 확인하기 위해 자체 개발한 '비대면 사후이용실태조사 서비스'를 도입한다고 16일 밝혔다.",
-        "내년 1월까지 용산구에서 시범운영한 .."
+        "호주 최대 슈퍼마켓 체인 울워스가 사이버 공격 여파로 온라인 쇼핑 서비스를 올해 연말까지 중단한다.",
+        "개인정보 유출에 이어 오프라인 매장과 물류망까지 차질이 빚어지면서 식료품 공급망.."
       ],
-      "pmPoint": "이 이슈가 우리 제품의 사용자 행동, 수익 모델 또는 리스크 관리에 어떤 영향을 미치는지 검토해 보세요."
+      "pmPoint": "[종합] \"과일·채소·우유 공급 다 꼬였다?…호주 국민마트 ‘연말 악몽’ 이유가\" 이슈와 관련해 타겟 고객의 의사결정 병목·비용 민감도 변화를 제품 온보딩 및 핵심 지표(전환율·리텐션) 가설로 연결해 우선순위를 점검하세요."
     },
     {
       "id": "mk-20261217-05",
       "tab": "mk",
-      "section": "증권",
+      "section": "경제·AI",
       "source": "매일경제",
       "date": "2026-12-17",
-      "url": "https://www.mk.co.kr/news/stock/12235989",
-      "title": "“원금손실? 내 일은 아니겠지”…경고에도 100조 넘은 파생결합상품",
-      "summary": "3분기 ELS 발행 33% 늘고 ELB 등 파생결합사채 12%↑국내 파생결합증권·사채 잔액이 지난 3분기 3년9개월 만에 100조원 수준을 회복했다. 특히 파생결합사채(ELB·DL..",
+      "url": "https://www.mk.co.kr/news/economy/12235993",
+      "title": "“북한도 아닌데, 고향 못갑니다”…시군구 56% 인구소멸위험",
+      "summary": "산업연, K-지방소멸지수 발표 15년간 소멸위험 탈출 2곳뿐전국 시군구 절반 이상이 지방소멸 위험에 처한 것으로 나타났다. 15년 전 소멸위험 지역으로 분류됐던 75곳 가운데 위기..",
       "paragraphs": [
-        "3분기 ELS 발행 33% 늘고 ELB 등 파생결합사채 12%↑국내 파생결합증권·사채 잔액이 지난 3분기 3년9개월 만에 100조원 수준을 회복했다.",
-        "특히 파생결합사채(ELB·DL.."
+        "산업연, K-지방소멸지수 발표 15년간 소멸위험 탈출 2곳뿐전국 시군구 절반 이상이 지방소멸 위험에 처한 것으로 나타났다.",
+        "15년 전 소멸위험 지역으로 분류됐던 75곳 가운데 위기.."
       ],
-      "pmPoint": "이 이슈가 우리 제품의 사용자 행동, 수익 모델 또는 리스크 관리에 어떤 영향을 미치는지 검토해 보세요."
+      "pmPoint": "[경제·AI] \"“북한도 아닌데, 고향 못갑니다”…시군구 56% 인구소멸위험\" 이슈와 관련해 타겟 고객의 의사결정 병목·비용 민감도 변화를 제품 온보딩 및 핵심 지표(전환율·리텐션) 가설로 연결해 우선순위를 점검하세요."
     },
     {
       "id": "mk-20261217-06",
       "tab": "mk",
-      "section": "증권",
+      "section": "경제·AI",
       "source": "매일경제",
       "date": "2026-12-17",
-      "url": "https://www.mk.co.kr/news/stock/12235953",
-      "title": "“200만닉스 와도 본전 택도 없습니다”…레버리지 개미 ‘전원손실’",
-      "summary": "최근 주가 하락과 음의 복리 효과로 인해 레버리지 ETF 투자자 전원이 큰 손실을 입었으며, 거래량 감소로 괴리율까지 확대되고 있습니다.",
+      "url": "https://www.mk.co.kr/news/economy/12235944",
+      "title": "돈 주고도 석유 못 사는 날 온다…日 40%·韓 10% 이 숫자가 위험한 이유 [딥 머니 토크]",
+      "summary": "‘석유 없는 지구’ 저자 양수영 전 한국석유공사 대표 인터뷰“유전에서 석유를 뽑아 올리는 건 지구상에서 가장 위험한 일이다. 우리가 좋아서 하는 게 아니라, 달리 방법이 없어서 하..",
       "paragraphs": [
-        "NH투자증권과 토스증권의 투자자 수익률 분석에 따르면, 특정 레버리지 상품의 가격이 2만 원대에서 5천 원대까지 급락하며 최근 6개월간 80%에 달하는 하락률을 기록했습니다.",
-        "특히 변동성이 큰 장세가 지속되면서 레버리지 상품 특유의 음의 복리 효과가 작용해, 단순 주가 하락 폭보다 2배 이상 큰 손실이 발생한 것으로 나타났습니다.",
-        "이 과정에서 거래량이 급감함에 따라 시장가격과 순자산가치 간의 괴리율이 더욱 확대되어 투자자들의 피해를 가중시키는 요인으로 작용했습니다."
+        "‘석유 없는 지구’ 저자 양수영 전 한국석유공사 대표 인터뷰“유전에서 석유를 뽑아 올리는 건 지구상에서 가장 위험한 일이다.",
+        "우리가 좋아서 하는 게 아니라, 달리 방법이 없어서 하.."
       ],
-      "pmPoint": "변동성이 높은 금융 상품이나 고위험 투자 기능을 제공할 때는 사용자가 리스크를 직관적으로 인지할 수 있는 UX 장치와 명확한 경고 메시지 설계가 필수적입니다.",
-      "pmCategory": "신뢰·안전·규제"
+      "pmPoint": "[경제·AI] \"돈 주고도 석유 못 사는 날 온다…日 40%·韓 10% 이 숫자가 위험한 이유 [딥 머니 토크]\" 이슈와 관련해 타겟 고객의 의사결정 병목·비용 민감도 변화를 제품 온보딩 및 핵심 지표(전환율·리텐션) 가설로 연결해 우선순위를 점검하세요."
     },
     {
       "id": "mk-20261217-07",
       "tab": "mk",
-      "section": "증권",
+      "section": "경제·AI",
       "source": "매일경제",
       "date": "2026-12-17",
-      "url": "https://www.mk.co.kr/news/stock/12235951",
-      "title": "하이닉스 자사주 매입 약발 끝…18일 日 금리인상도 추가 악재 [머니닥터 시장진단]",
-      "summary": "최재원의 마켓워치코스피가 15일 이달 들어 처음으로 장중 5000선 아래로 하락했다. 인공지능(AI) 산업의 자금 조달 우려와 경기 침체 가능성이 맞물린 상황에서 SK하이닉스의 자..",
+      "url": "https://www.mk.co.kr/news/economy/12235917",
+      "title": "\"한은 지방이전땐 국가 대외신인도 악영향\"",
+      "summary": "신현송 한국은행 총재가 한은 본점이 지방으로 이전하면 중앙은행 제도의 신뢰가 훼손되고, 대외신인도에 부정적 영향을 미칠 수 있다는 의견을 밝혔다. 정부의 2차 공공기관 이전 발표를..",
       "paragraphs": [
-        "최재원의 마켓워치코스피가 15일 이달 들어 처음으로 장중 5000선 아래로 하락했다.",
-        "인공지능(AI) 산업의 자금 조달 우려와 경기 침체 가능성이 맞물린 상황에서 SK하이닉스의 자.."
+        "신현송 한국은행 총재가 한은 본점이 지방으로 이전하면 중앙은행 제도의 신뢰가 훼손되고, 대외신인도에 부정적 영향을 미칠 수 있다는 의견을 밝혔다.",
+        "정부의 2차 공공기관 이전 발표를.."
       ],
-      "pmPoint": "이 이슈가 우리 제품의 사용자 행동, 수익 모델 또는 리스크 관리에 어떤 영향을 미치는지 검토해 보세요."
+      "pmPoint": "[경제·AI] \"\"한은 지방이전땐 국가 대외신인도 악영향\"\" 이슈와 관련해 타겟 고객의 의사결정 병목·비용 민감도 변화를 제품 온보딩 및 핵심 지표(전환율·리텐션) 가설로 연결해 우선순위를 점검하세요."
     },
     {
       "id": "mk-20261217-08",
       "tab": "mk",
-      "section": "부동산",
+      "section": "경제·AI",
       "source": "매일경제",
       "date": "2026-12-17",
-      "url": "https://www.mk.co.kr/news/world/12236061",
-      "title": "젠슨 황 복귀 11일 만에 또…‘불륜 스캔들’ 확산에 뉴욕주도 엔비디아 조사",
-      "summary": "젠슨 황 엔비디아 최고경영자(CEO)의 혼외관계 의혹과 반도체 중국 밀반출 논란을 둘러싸고 미국 당국의 조사가 확대되고 있다. 캘리포니아주에 이어 뉴욕주도 엔비디아 이사회와 경영진..",
+      "url": "https://www.mk.co.kr/news/economy/12235913",
+      "title": "유럽서 인정받은 '중국산 모델Y'… 韓시장도 테슬라 쓰나미 덮칠라",
+      "summary": "유럽연합(EU)이 15일(현지시간) 테슬라의 감독형 완전자율주행(FSD)을 27개 회원국 전역에서 허용하기로 결정하며 중국산 테슬라 등 수입차의 한국 시장 공세가 한층 더 거세지게..",
       "paragraphs": [
-        "젠슨 황 엔비디아 최고경영자(CEO)의 혼외관계 의혹과 반도체 중국 밀반출 논란을 둘러싸고 미국 당국의 조사가 확대되고 있다.",
-        "캘리포니아주에 이어 뉴욕주도 엔비디아 이사회와 경영진.."
+        "유럽연합(EU)이 15일(현지시간) 테슬라의 감독형 완전자율주행(FSD)을 27개 회원국 전역에서 허용하기로 결정하며 중국산 테슬라 등 수입차의 한국 시장 공세가 한층 더 거세지게.."
       ],
-      "pmPoint": "이 이슈가 우리 제품의 사용자 행동, 수익 모델 또는 리스크 관리에 어떤 영향을 미치는지 검토해 보세요."
+      "pmPoint": "[경제·AI] \"유럽서 인정받은 '중국산 모델Y'… 韓시장도 테슬라 쓰나미 덮칠라\" 이슈와 관련해 타겟 고객의 의사결정 병목·비용 민감도 변화를 제품 온보딩 및 핵심 지표(전환율·리텐션) 가설로 연결해 우선순위를 점검하세요."
     },
     {
       "id": "tech-20261217-01",
       "tab": "tech",
-      "section": "Frontend & UX",
-      "source": "Smashing Magazine",
+      "section": "AI & Startups",
+      "source": "TechCrunch",
       "date": "2026-12-17",
-      "url": "https://smashingmagazine.com/2026/12/maturing-design-systems-pre-release/",
-      "title": "Meet Maturing Design Systems, A Brand-New Smashing Book",
-      "titleKo": "",
-      "cefr": "B2",
-      "summaryEn": "Meet our brand-new book, “Maturing Design Systems.” Ben Callahan pulls from years of experience building and consulting on design systems to create a framework for growth and stability. Pre-order the ",
-      "summaryKo": "Meet our brand-new book, “Maturing Design Systems.” Ben Callahan pulls from years of experience building and consulting on design systems to create a framework for growth and stability. Pre-order the ",
+      "url": "https://techcrunch.com/2026/12/16/amazons-echo-show-16-shipping-now-doubles-as-an-ai-powered-family-organizer/",
+      "title": "Amazon’s Echo Show 16, shipping now, doubles as an AI-powered family organizer",
+      "titleKo": "지금 배송 중인 아마존 에코 쇼 16, AI 기반 패밀리 오가니저 역할 겸비",
+      "cefr": "B1",
+      "summaryEn": "Amazon's new $499.99 Echo Show 16 integrates conversational AI with shared family calendars, smart home controls, and entertainment streaming. The device aims to act as a centralized household command center driven by multimodal AI interactions.",
+      "summaryKo": "아마존의 새로운 499.99달러짜리 에코 쇼 16은 대화형 AI를 공유 가족 캘린더, 스마트 홈 제어, 엔터테인먼트 스트리밍과 결합합니다. 이 기기는 멀티모달 AI 상호작용으로 구동되는 중앙 집중형 가정용 제어 센터 역할을 목표로 합니다.",
       "paragraphsEn": [
-        "Meet our brand-new book, “Maturing Design Systems.” Ben Callahan pulls from years of experience building and consulting on design systems to create a framework for growth and stability.",
-        "Pre-order the print edition or get the eBook right away."
+        "Amazon has officially started shipping the Echo Show 16, a $499.99 smart display designed to serve as a comprehensive family hub. It merges traditional smart home controls with advanced conversational AI to simplify household management.",
+        "The device features shared calendars, task lists, and personalized notes that are easily accessible to all household members. By leveraging generative AI, family members can interact with the system using natural language to schedule events or organize chores.",
+        "In addition to organization, it retains robust entertainment streaming capabilities and visual dashboard features. This positioning allows Amazon to capture family households looking for unified ambient computing solutions."
       ],
       "paragraphsKo": [
-        "Meet our brand-new book, “Maturing Design Systems.” Ben Callahan pulls from years of experience building and consulting on design systems to create a framework for growth and stability.",
-        "Pre-order the print edition or get the eBook right away."
+        "아마존이 포괄적인 가족 허브 역할을 하도록 설계된 499.99달러짜리 스마트 디스플레이인 에코 쇼 16의 배송을 공식 시작했습니다. 이 제품은 전통적인 스마트 홈 제어와 고급 대화형 AI를 결합하여 가정 관리를 단순화합니다.",
+        "이 기기에는 모든 가구원이 쉽게 접근할 수 있는 공유 캘린더, 할 일 목록, 개인화된 메모가 포함되어 있습니다. 생성형 AI를 활용하여 가구원들은 자연어를 사용하여 일정을 예약하거나 집안일을 정리할 수 있습니다.",
+        "조직화 기능 외에도 강력한 엔터테인먼트 스트리밍 기능과 시각적 대시보드 기능을 유지합니다. 이러한 포지셔닝을 통해 아마존은 통합된 앰비언트 컴퓨팅 솔루션을 찾는 가정용 고객층을 확보할 수 있습니다."
       ],
-      "pmPoint": "글로벌 테크 트렌드를 우리 제품 로드맵과 UX에 어떻게 적용할 수 있을지 검토해 보세요."
+      "pmPoint": "가정용 AI 제품 기획 시 단일 사용자 중심의 인터랙션에서 벗어나 다중 사용자 프로필을 자동 인식하는 음성/비전 컨텍스트 스위칭 구조를 설계하고, 가족 공유 캘린더와 연동된 추천 액티비티 전환율(CR)을 핵심 지표로 관리하세요.",
+      "pmCategory": "AI 제품·에이전트"
     },
     {
       "id": "tech-20261217-02",
       "tab": "tech",
-      "section": "Frontend & UX",
-      "source": "Smashing Magazine",
+      "section": "AI & Startups",
+      "source": "TechCrunch",
       "date": "2026-12-17",
-      "url": "https://smashingmagazine.com/2026/12/how-make-design-system-documentation-ai-ready/",
-      "title": "How To Make Your Design System Documentation AI-Ready",
-      "titleKo": "디자인 시스템 문서를 AI가 쉽게 읽을 수 있도록 만드는 방법",
-      "cefr": "B2",
-      "summaryEn": "Luke Murphy analyzes approximately 1,000 AI agent runs to reveal how they interact with design system documentation, identifying common failure points and actionable page-level improvements.",
-      "summaryKo": "루크 머피(Luke Murphy)는 약 1,000회의 AI 에이전트 실행을 분석하여 디자인 시스템 문서와의 상호작용 방식을 밝히고, 일반적인 실패 지점과 페이지 수준의 개선 방안을 제시합니다.",
+      "url": "https://techcrunch.com/2026/12/16/meta-adds-teen-safety-features-including-15-minute-break-reminders-after-18b-settlement/",
+      "title": "Meta adds teen safety features, including 15-minute break reminders, after $18B settlement",
+      "titleKo": "메타, 180억 달러 합의 이후 15분 휴식 알림 포함 청소년 안전 기능 추가",
+      "cefr": "B1",
+      "summaryEn": "Following a massive settlement, Meta is introducing stricter safety features for teens, including mandatory 15-minute break reminders. Starting next year, teen usage across Instagram and Facebook will also be capped at a maximum of two hours daily.",
+      "summaryKo": "대규모 합의 이후 메타는 의무적인 15분 휴식 알림을 포함하여 청소년을 위한 더욱 엄격한 안전 기능을 도입하고 있습니다. 내년부터는 인스타그램과 페이스북에서 청소년의 사용 시간도 하루 최대 2시간으로 제한됩니다.",
       "paragraphsEn": [
-        "As AI agents increasingly consume design system documentation to generate user interfaces, the structure and clarity of these pages become critical. Traditional human-readable formats often lack the semantic structure that machines need to interpret design tokens and component rules accurately. Without optimization, agents frequently misinterpret guidelines, leading to broken layouts and inconsistent UI generation.",
-        "Analyzing data from roughly 1,000 agent runs reveals specific friction points where current documentation falls short. AI models struggle with ambiguous naming conventions, deeply nested navigation, and poorly defined component states. Recognizing these failure patterns allows product and design teams to proactively restructure their content for machine readability.",
-        "Making your design system AI-ready involves implementing clear markdown structures, explicit parameter descriptions, and robust context setting. By treating AI agents as primary users of your documentation, you ensure higher automation accuracy and smoother design-to-code workflows. These small adjustments ultimately accelerate product development cycles and reduce manual intervention."
+        "Meta is rolling out a series of enhanced safety features targeted at teenage users across its major social media platforms. These updates arrive in the wake of an $18 billion legal settlement regarding adolescent mental health concerns.",
+        "Key additions include automated 15-minute break reminders designed to prevent endless scrolling and digital fatigue. Furthermore, starting next year, teen accounts will face a hard usage cap of two hours per day across Instagram and Facebook.",
+        "These proactive product changes reflect increasing regulatory pressures on big tech to protect younger demographics. PMs must balance engagement metrics with mandatory guardrails that prioritize user well-being over raw screen time."
       ],
       "paragraphsKo": [
-        "AI 에이전트가 사용자 인터페이스를 생성하기 위해 디자인 시스템 문서를 점점 더 많이 참조함에 따라, 이러한 문서의 구조와 명확성이 매우 중요해지고 있습니다. 전통적인 인간 중심의 포맷은 기계가 디자인 토큰과 컴포넌트 규칙을 정확히 해석하는 데 필요한 시맨틱 구조가 부족한 경우가 많습니다. 최적화가 이루어지지 않으면 에이전트가 가이드라인을 오해하여 깨진 레이아웃과 일관성 없는 UI를 생성하게 됩니다.",
-        "약 1,000회의 에이전트 실행 데이터를 분석한 결과, 현재 문서가 한계를 드러내는 구체적인 마찰 지점들이 밝혀졌습니다. AI 모델은 모호한 네이밍 규칙, 깊게 중첩된 탐색 구조, 제대로 정의되지 않은 컴포넌트 상태 등으로 인해 어려움을 겪습니다. 이러한 실패 패턴을 파악하면 제품 및 디자인 팀이 기계 가독성에 맞춰 콘텐츠를 선제적으로 재구조화할 수 있습니다.",
-        "디자인 시스템을 AI 친화적으로 만드는 것은 명확한 마크다운 구조, 명시적인 매개변수 설명, 그리고 강력한 컨텍스트 설정을 구현하는 것을 포함합니다. AI 에이전트를 문서의 주요 사용자로 대우함으로써 더 높은 자동화 정확도와 원활한 디자인-코드 워크플로우를 보장할 수 있습니다. 이러한 작은 조정들은 결국 제품 개발 주기를 단축하고 수동 개입을 줄여줍니다."
+        "메타는 주요 소셜 미디어 플랫폼에서 청소년 사용자를 겨냥한 일련의 강화된 안전 기능을 출시하고 있습니다. 이번 업데이트는 청소년 정신 건강 우려와 관련된 180억 달러 규모의 법적 합의 이후에 이루어졌습니다.",
+        "주요 추가 사항에는 끝없는 스크롤과 디지털 피로를 방지하도록 설계된 자동 15분 휴식 알림이 포함됩니다. 나아가 내년부터 청소년 계정은 인스타그램과 페이스북에서 하루 2시간의 엄격한 사용 시간 제한을 받게 됩니다.",
+        "이러한 사전 예방적 제품 변경 사항은 어린 인구 통계를 보호해야 하는 빅테크에 대한 규제 압력이 증가하고 있음을 반영합니다. PM은 참여 지표와 원시 화면 시간보다 사용자 웰빙을 우선시하는 필수 가드레일 간의 균형을 맞춰야 합니다."
       ],
-      "pmPoint": "디자인 시스템 문서를 작성할 때 AI 에이전트를 주요 사용자로 상정하여 명확한 마크다운 구조와 명시적인 매개변수를 제공해야, 에이전트 기반 UI 생성의 정확도를 높이고 개발 워크플로우를 가속화할 수 있습니다.",
-      "pmCategory": "AI 제품·에이전트"
+      "pmPoint": "청소년 타겟 서비스 기획 시 강제 휴식 알림이나 사용 시간 캡(Cap) 도입으로 인한 총 체류 시간(Dwell Time) 하락에 대비하고, 이탈률 대신 세션 당 리텐션과 웰빙 만족도 점수를 가드레일 지표로 모니터링하세요.",
+      "pmCategory": "신뢰·안전·규제"
     },
     {
       "id": "tech-20261217-03",
       "tab": "tech",
-      "section": "Tech & Product",
-      "source": "The Verge",
+      "section": "AI & Startups",
+      "source": "TechCrunch",
       "date": "2026-12-17",
-      "url": "https://www.theverge.com/tech/1057430/nvidia-chip-theft-california",
-      "title": "Over $200 million of stolen Nvidia chips recovered from cargo heist",
-      "titleKo": "2억 달러 이상의 도난당한 엔비디아 칩, 화물 강도 사건에서 회수",
+      "url": "https://techcrunch.com/2026/12/16/orange-collective-has-a-new-playbook-for-ai-native-venture-capital/",
+      "title": "Orange Collective has a new playbook for AI-native venture capital",
+      "titleKo": "오렌지 콜렉티브, AI 네이티브 벤처 캐피털을 위한 새로운 플레이북 공개",
       "cefr": "B2",
-      "summaryEn": "Law enforcement in California recovered two stolen truckloads of Nvidia chips worth over $200 million in retail value following major cargo heists. The investigation is ongoing as authorities track down the suspects and trace the distribution network.",
-      "summaryKo": "캘리포니아 법 집행기관이 대규모 화물 강도 사건 이후 소매가 2억 달러가 넘는 도난당한 엔비디아 칩 트럭 두 대분을 회수했습니다. 당국이 용의자를 추적하고 유통망을 파악함에 따라 수사는 계속 진행 중입니다.",
+      "summaryEn": "Venture firm Orange Collective has secured a new $56 million fund utilizing a specialized playbook centered on proactive diligence and continuous AI-driven research. The firm focuses on early-stage investments by automating deal sourcing and market analysis.",
+      "summaryKo": "벤처 투자사인 오렌지 콜렉티브는 사전 실사와 지속적인 AI 기반 연구를 중심으로 하는 특화된 플레이북을 활용하여 5,600만 달러 규모의 신규 펀드를 조성했습니다. 이 회사는 딜 소싱과 시장 분석을 자동화하여 초기 단계 투자에 집중합니다.",
       "paragraphsEn": [
-        "The Fontana Police Department in California successfully tracked down a stolen tractor-trailer carrying Nvidia chips after a high-speed freeway pursuit. This initial bust led authorities to a second location in Palmdale, where another full truckload of high-value hardware was discovered.",
-        "Combined, the two recovered shipments are estimated to be worth more than $200 million at retail. These sophisticated heists highlight the extreme black-market value of advanced AI hardware amid ongoing global shortages and high demand.",
-        "While the hardware has been largely recovered, officials have not yet disclosed specific details regarding the exact chip models or the organization behind the thefts. Investigations are continuing to determine how the thieves targeted and planned these high-stakes logistics operations."
+        "Orange Collective has successfully raised a $56 million fund, pioneering a novel approach to early-stage venture capital. The fund relies heavily on AI-native infrastructure to transform traditional investment workflows.",
+        "Instead of waiting for inbound pitches, the firm utilizes continuous AI-powered research and proactive diligence algorithms to identify emerging tech trends and hidden startup gems. This methodology allows them to evaluate market signals faster than legacy competitors.",
+        "The success of this $56 million raise validates the market appetite for automated, data-driven investment strategies. It signals a broader structural shift in how financial capital intersects with artificial intelligence."
       ],
       "paragraphsKo": [
-        "캘리포니아주 폰타나 경찰서는 고속도로 추격전 끝에 엔비디아 칩을 실은 도난 트랙터 트레이너를 성공적으로 추적했습니다. 이번 최초 검거를 통해 당국은 팔메일의 두 번째 장소를 발견했고, 그곳에서 또 다른 고가 하드웨어가 실린 트럭을 찾아냈습니다.",
-        "두 차례에 걸쳐 회수된 화물의 소매 가치는 총 2억 달러가 넘는 것으로 추정됩니다. 이러한 치밀한 강도 사건들은 지속되는 글로벌 공급 부족과 높은 수요 속에서 첨단 AI 하드웨어의 극단적인 암시장 가치를 보여줍니다.",
-        "하드웨어는 대부분 회수되었으나, 관계자들은 아직 정확한 칩 모델이나 범행 배후 조직에 대한 구체적인 세부 사항을 밝히지 않았습니다. 범인이 어떻게 이 고위험 물류 작업을 타겟팅하고 계획했는지 밝히기 위한 수사가 계속되고 있습니다."
+        "오렌지 콜렉티브는 초기 단계 벤처 캐피털에 대한 새로운 접근 방식을 개척하며 5,600만 달러 규모의 펀드 조성을 성공적으로 마쳤습니다. 이 펀드는 전통적인 투자 워크플로우를 혁신하기 위해 AI 네이티브 인프라에 크게 의존하고 있습니다.",
+        "인바운드 피치를 기다리는 대신, 회사는 지속적인 AI 기반 연구와 사전 실사 알고리즘을 활용하여 신흥 기술 트렌드와 숨겨진 스타트업 원석을 발굴합니다. 이 방법론을 통해 기존 경쟁사보다 더 빠르게 시장 신호를 평가할 수 있습니다.",
+        "이번 5,600만 달러 모금의 성공은 자동화된 데이터 기반 투자 전략에 대한 시장의 수요를 입증합니다. 이는 자본이 인공지능과 교차하는 방식에 있어 더 넓은 구조적 변화를 시사합니다."
       ],
-      "pmPoint": "고가 AI 하드웨어의 유통 및 공급망 보안은 제품 출시 일정과 인프라 구축 계획에 직접적인 영향을 미치므로, 파트너사의 물류 리스크 관리 체계를 철저히 점검해야 합니다.",
-      "pmCategory": "AI 모델·인프라"
+      "pmPoint": "B2B 데이터 플랫폼이나 검색/분석 제품 기획 시 사용자의 수동 입력 검색 의존도를 낮추고, 백그라운드 AI 에이전트가 선제적으로 인사이트를 브리핑하는 프로액티브 풀(Proactive Pull) UX를 구현하세요.",
+      "pmCategory": "성장·지표"
     },
     {
       "id": "tech-20261217-04",
       "tab": "tech",
-      "section": "Tech & Product",
-      "source": "The Verge",
+      "section": "AI & Startups",
+      "source": "TechCrunch",
       "date": "2026-12-17",
-      "url": "https://www.theverge.com/tech/1057381/motorola-razr-flex-wide-foldable-leak",
-      "title": "Leaked Motorola Razr Flex specs reveal a smaller design than the iPhone Duo",
-      "titleKo": "유출된 모토로라 레이저 플렉스 사양, 아이폰 듀오보다 더 작은 디자인 시사",
+      "url": "https://techcrunch.com/2026/12/16/adobe-will-let-photoshop-and-lightroom-users-turn-off-generative-ai/",
+      "title": "Adobe will let Photoshop and Lightroom users turn off generative AI",
+      "titleKo": "어도비, 포토샵 및 라이트룸 사용자가 생성형 AI를 끌 수 있도록 허용 예정",
       "cefr": "B2",
-      "summaryEn": "Specifications for the upcoming Motorola Razr Flex leaked via a European retailer listing, revealing a compact foldable device set to debut at CES 2027. The device features a 6.92-inch AMOLED display and positions itself as a strong competitor in the evolving foldable form-factor market.",
-      "summaryKo": "유럽 유통 업체의 유출 정보를 통해 다가오는 CES 2027에서 공개될 모토로라 레이저 플렉스의 주요 사양이 드러났습니다. 이 기기는 6.92인치 AMOLED 디스플레이를 탑재하여 진화하는 폴더블 폼팩터 시장에서 강력한 경쟁력 지위를 확보할 것으로 보입니다.",
+      "summaryEn": "Adobe is introducing a new setting that allows Photoshop and Lightroom users to completely turn off generative AI features like Generative Fill. This update responds directly to professional photographers' complaints regarding image authenticity and unsolicited AI editing tools.",
+      "summaryKo": "어도비는 포토샵 및 라이트룸 사용자가 생성형 필터와 같은 생성형 AI 기능을 완전히 끌 수 있는 새로운 설정을 도입합니다. 이번 업데이트는 사진의 진위성과 원치 않는 AI 편집 도구에 불만을 제기한 전문 사진작가들의 요구에 직접적으로 대응한 것입니다.",
       "paragraphsEn": [
-        "Just a day after Motorola officially teased the Razr Flex ahead of its CES 2027 debut, French retailer Fnac accidentally published the device's complete product page. Thanks to this early listing, discovered by WinFuture, consumers now have a clear picture of what to expect from the hardware.",
-        "The leaked specifications highlight a 6.92-inch foldable AMOLED screen, emphasizing a compact form factor designed to rival upcoming ultra-thin devices like the rumored iPhone Duo. This strategic sizing points to an industry-wide push toward more pocket-friendly foldable designs that do not compromise on screen real estate.",
-        "Such early leaks are critical for product teams tracking competitor movements in the hardware space. As the foldable market matures, PMs must monitor how form-factor innovations directly influence consumer adoption and hardware-software integration."
+        "Adobe is responding to mounting user feedback by introducing granular control over AI tools in its flagship editing software. Users of Photoshop and Lightroom will soon be able to disable features like Generative Fill entirely.",
+        "The change comes after professional photographers voiced strong concerns regarding image authenticity, copyright integrity, and workspace clutter. Many creative professionals prefer a purely manual editing environment without automated AI intrusions.",
+        "By giving users a straightforward opt-out toggle, Adobe bridges the gap between AI innovators and traditional artists. Product teams must recognize that forcing AI features can alienate core power users who value deterministic control."
       ],
       "paragraphsKo": [
-        "모토로라가 CES 2027 데뷔를 앞두고 레이저 플렉스를 공식 티징한 지 불과 하루 만에, 프랑스 유통업체 Fnac이 실수로 제품 상세 페이지를 공개했습니다. WinFuture가 발견한 이번 조기 유출 덕분에 소비자는 해당 하드웨어의 면모를 정확히 파악할 수 있게 되었습니다.",
-        "유출된 사양은 6.92인치 폴더블 AMOLED 화면을 부각시키며, 소문으로만 돌던 아이폰 듀오 같은 초슬림 기기들과 경쟁하기 위해 설계된 컴팩트한 폼팩터를 강조합니다. 이러한 전략적 크기는 화면 공간을 희생하지 않으면서도 휴대성을 높인 폴더블 디자인으로 업계가 이동하고 있음을 보여줍니다.",
-        "이러한 조기 유출은 하드웨어 시장에서 경쟁사의 움직임을 추적하는 제품 팀에게 매우 중요합니다. 폴더블 시장이 성숙해짐에 따라, PM은 폼팩터 혁신이 소비자 채택과 하드웨어-소프트웨어 통합에 미치는 영향을 면밀히 모니터링해야 합니다."
+        "어도비는 플래그십 편집 소프트웨어에서 AI 도구에 대한 세밀한 제어 기능을 도입하여 증가하는 사용자 피드백에 대응하고 있습니다. 포토샵과 라이트룸 사용자들은 곧 생성형 채우기와 같은 기능을 완전히 비활성화할 수 있게 됩니다.",
+        "이번 변경은 전문 사진작가들이 이미지 진위성, 저작권 무결성, 워크스페이스 복잡성에 대해 강한 우려를 표명한 후에 이루어졌습니다. 많은 크리에이티브 전문가들은 자동화된 AI의 개입이 없는 순수 수동 편집 환경을 선호합니다.",
+        "사용자에게 간단한 옵트아웃(opt-out) 토글을 제공함으로써 어도비는 AI 혁신가와 전통 예술가 사이의 간극을 좁힙니다. 제품 팀은 AI 기능을 강제하는 것이 결정론적 제어를 중시하는 핵심 파워 유저를 소외시킬 수 있음을 인식해야 합니다."
       ],
-      "pmPoint": "경쟁사의 폼팩터 혁신과 하드웨어 스펙 유출은 향후 제품 로드맵 수립 및 시장 포지셔닝 전략을 재검토하는 중요한 기회가 됩니다.",
-      "pmCategory": "AI 모델·인프라"
+      "pmPoint": "AI 기반 자동화 기능을 제품에 도입할 때는 반드시 전역적 혹은 세부적 옵트아웃(Opt-out) 설정을 제공하고, 파워 유저의 워크플로우 이탈률과 수동 모드 유지 비율을 코호트별로 추적하세요.",
+      "pmCategory": "사용자·UX"
     },
     {
       "id": "tech-20261217-05",
       "tab": "tech",
-      "section": "Tech & Product",
-      "source": "The Verge",
+      "section": "Frontend & UX",
+      "source": "Smashing Magazine",
       "date": "2026-12-17",
-      "url": "https://www.theverge.com/transportation/1056424/avride-jersey-city-delivery-robots-citywide-expansion",
-      "title": "Avride’s delivery robots are taking over Jersey City — your town could be next",
-      "titleKo": "아브라이드의 배달 로봇, 저지 시티 전역으로 확산… 다음은 당신의 도시가 될 수도 있습니다",
+      "url": "https://smashingmagazine.com/2026/12/debugging-mobile-applications-real-devices/",
+      "title": "Debugging Mobile Applications On Real Devices",
+      "titleKo": "실제 기기에서의 모바일 앱 디버깅 방법",
       "cefr": "B2",
-      "summaryEn": "Autonomous vehicle startup Avride has expanded its delivery robot fleet to cover the entirety of Jersey City, marking the first citywide deployment of its kind in the US.",
-      "summaryKo": "자율주행 스타트업 아브라이드가 배달 로봇 운영 범위를 저지 시티 전역으로 확대하며 미국 내 최초의 도시 단위 로봇 배송 상용화를 기록했습니다.",
+      "summaryEn": "Mobile apps often exhibit unpredictable behavior due to variations in devices, OS versions, and network environments. This guide highlights common debugging challenges and offers best practices for identifying and resolving bugs on real Android and iOS hardware.",
+      "summaryKo": "모바일 앱은 기기, OS 버전, 네트워크 환경의 차이로 인해 종종 예측 불가능한 동작을 보입니다. 이 가이드는 일반적인 디버깅 과제를 조명하고 실제 안드로이드 및 iOS 하드웨어에서 버그를 식별하고 해결하기 위한 모범 사례를 제공합니다.",
       "paragraphsEn": [
-        "Austin-based autonomous vehicle startup Avride has officially expanded its delivery robot fleet to cover all of Jersey City, New Jersey. This milestone represents the first time a delivery robot service has achieved a complete citywide deployment within the United States.",
-        "Previously, autonomous delivery robots were strictly restricted to isolated, geofenced neighborhood zones, limiting their operational scope. Avride's broader rollout indicates a significant leap in regulatory approval, operational maturity, and public acceptance for sidewalk delivery technology.",
-        "As urban centers become more receptive to autonomous logistics, tech companies and city planners are closely watching this deployment. Success in Jersey City could pave the way for nationwide expansion, transforming how last-mile delivery services operate in dense metropolitan areas."
+        "Developing mobile applications requires rigorous testing because apps behave differently across diverse devices, OS versions, and network conditions. Emulators alone cannot catch every hardware-specific nuance or performance bottleneck.",
+        "Effective mobile debugging involves leveraging remote debugging tools, performance profiling, and crash-reporting software on physical hardware. Engineers must isolate device fragmentation issues early in the release cycle.",
+        "Implementing robust logging and real-time network monitoring helps teams diagnose elusive bugs before they impact end users. Prioritizing real-device testing drastically improves overall app stability and user retention."
       ],
       "paragraphsKo": [
-        "오스틴에 본사를 둔 자율주행 스타트업 아브라이드가 뉴저지주 저지 시티 전역을 커버하도록 배달 로봇 운영을 공식적으로 확대했습니다. 이번 성과는 미국 내에서 배달 로봇 서비스가 도시 전체를 대상으로 상용화된 최초의 사례를 의미합니다.",
-        "이전까지 자율주행 배달 로봇은 엄격하게 격리된 지오펜싱(가상 울타리) 구역 내로만 제한되어 운영 반경에 한계가 있었습니다. 이번 아브라이드의 광범위한 서비스 확장은 보도 배송 기술에 대한 규제 승인, 운영 성숙도, 그리고 대중적 수용성이 크게 향상되었음을 보여줍니다.",
-        "도시들이 자율주행 물류에 대해 우호적인 태도를 취함에 따라, 기술 기업과 도시 계획가들은 이번 배포 과정을 예의주시하고 있습니다. 저지 시티에서의 성공은 전국적인 확장의 발판이 되어, 인구 밀집 지역에서의 라스트 마일 배송 서비스 방식을 근본적으로 바꿀 수 있습니다."
+        "모바일 앱 개발은 다양한 기기, OS 버전, 네트워크 조건에 따라 앱이 다르게 동작하기 때문에 엄격한 테스트가 필요합니다. 에뮬레이터만으로는 모든 하드웨어별 미묘한 차이나 성능 병목 현상을 잡아낼 수 없습니다.",
+        "효과적인 모바일 디버깅에는 물리적 하드웨어에서 원격 디버깅 도구, 성능 프로파일링, 충돌 보고 소프트웨어를 활용하는 것이 포함됩니다. 엔지니어는 릴리스 주기의 초기 단계에 기기 단편화 문제를 격리해야 합니다.",
+        "탄력적인 로깅과 실시간 네트워크 모니터링을 구현하면 팀이 최종 사용자에게 영향을 미치기 전에 찾기 힘든 버그를 진단할 수 있습니다. 실제 기기 테스트를 우선시하면 전반적인 앱 안정성과 사용자 유지율이 크게 향상됩니다."
       ],
-      "pmPoint": "도심 전역을 커버하는 로봇 배송의 상용화는 규제 승인과 사용자 수용성 확보가 선행되어야 가능하므로, 신규 모빌리티 서비스를 기획할 때 초기 지오펜싱 한계를 극복할 로드맵을 함께 마련해야 합니다.",
-      "pmCategory": "플랫폼·생태계"
+      "pmPoint": "모바일 프로덕트 매니저는 QA 및 엔지니어링 팀과 협력하여 출시 전 기기 파편화(Fragmentation) 테스트 커버리지 기준을 정의하고, 실제 디바이스 크래시율과 ANR(앱 응답 없음) 발생 빈도를 스프린트 내 주요 안정성 KPI로 설정하세요.",
+      "pmCategory": "조직·협업"
     },
     {
       "id": "tech-20261217-06",
       "tab": "tech",
-      "section": "Tech & Product",
-      "source": "The Verge",
+      "section": "Frontend & UX",
+      "source": "Smashing Magazine",
       "date": "2026-12-17",
-      "url": "https://www.theverge.com/report/1057043/meta-child-safety-settlement-time-limit-teens",
-      "title": "Meta will soon limit teens to two hours of scrolling a day and restrict use at night and during school",
-      "titleKo": "",
-      "cefr": "B2",
-      "summaryEn": "The first wave of changes is coming for teenagers on Instagram and Facebook following a settlement this summer between Meta and state attorneys general across the US, with much bigger changes happenin",
-      "summaryKo": "The first wave of changes is coming for teenagers on Instagram and Facebook following a settlement this summer between Meta and state attorneys general across the US, with much bigger changes happenin",
+      "url": "https://smashingmagazine.com/2026/12/moving-beyond-flat-design-interactive-experiences/",
+      "title": "The Secret Of Tomorrow: Moving Beyond Flat Design To Interactive Experiences",
+      "titleKo": "내일의 비밀: 플랫 디자인을 넘어 인터랙티브한 경험으로의 진화",
+      "cefr": "C1",
+      "summaryEn": "UI design continuously evolves through aesthetic trends like skeuomorphism, flat design, neumorphism, glassmorphism, and Apple's Liquid Glass. Exploring these paradigms helps designers combine strengths to build engaging, highly accessible interfaces.",
+      "summaryKo": "UI 디자인은 스큐어모피즘, 플랫 디자인, 뉴모피즘, 글래스모피즘, 애플의 리퀴드 글래스 같은 미학적 트렌드를 통해 지속적으로 진화합니다. 이러한 패러다임을 탐구함으로써 디자이너들은 장점을 결합하여 매력적이고 접근성이 높은 인터페이스를 구축할 수 있습니다.",
       "paragraphsEn": [
-        "The first wave of changes is coming for teenagers on Instagram and Facebook following a settlement this summer between Meta and state attorneys general across the US, with much bigger changes happening next year.",
-        "As part of the agreement, Meta will significantly limit how teens can use its platforms.",
-        "Beginning Wednesday, children on Instagram and […]"
+        "User interface design is in a perpetual state of reinvention, with each passing era introducing distinct visual philosophies. From the tactile realism of skeuomorphism to the stark minimalism of flat design, aesthetics directly shape user perception.",
+        "Modern trends like neumorphism, glassmorphism, and Apple's Liquid Glass push the boundaries of depth, light, and texture. These styles strive to create immersive digital environments that feel both organic and responsive to touch.",
+        "Successful design strategy requires blending the functional clarity of flat design with the emotional engagement of rich interactive textures. By balancing novelty with accessibility, product teams can craft memorable, user-friendly digital experiences."
       ],
       "paragraphsKo": [
-        "The first wave of changes is coming for teenagers on Instagram and Facebook following a settlement this summer between Meta and state attorneys general across the US, with much bigger changes happening next year.",
-        "As part of the agreement, Meta will significantly limit how teens can use its platforms.",
-        "Beginning Wednesday, children on Instagram and […]"
+        "사용자 인터페이스 디자인은 끊임없는 재창조의 상태에 있으며, 지나가는 시대마다 독특한 시각적 철학을 도입합니다. 스큐어모피즘의 촉각적 사실주의부터 플랫 디자인의 뚜렷한 미니멀즘까지, 미학은 사용자의 인식을 직접적으로 형성합니다.",
+        "뉴모피즘, 글래스모피즘, 애플의 리퀴드 글래스와 같은 현대적 트렌드는 깊이, 빛, 텍스처의 경계를 넓힙니다. 이러한 스타일은 유기적이면서도 터치에 반응하는 몰입형 디지털 환경을 조성하기 위해 노력합니다.",
+        "성공적인 디자인 전략은 플랫 디자인의 기능적 명확성과 풍부한 인터랙티브 텍스처의 감정적 몰입도를 결합해야 합니다. 새로움과 접근성의 균형을 맞춤으로써, 제품 팀은 기억에 남고 사용자 친화적인 디지털 경험을 만들 수 있습니다."
       ],
-      "pmPoint": "글로벌 테크 트렌드를 우리 제품 로드맵과 UX에 어떻게 적용할 수 있을지 검토해 보세요."
+      "pmPoint": "신규 UI 리뉴얼 기획 시 시각적 트렌드(글래스모피즘 등) 도입이 웹/앱 성능(렌더링 속도) 및 웹 접근성(WCAG 명암비 기준)에 미치는 영향을 사전 측정하고, 전환율에 미치는 유의미한 상관관계를 A/B 테스트로 검증하세요.",
+      "pmCategory": "사용자·UX"
     }
   ]
 }
