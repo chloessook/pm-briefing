@@ -3078,6 +3078,7 @@ create policy "Allow anon all" on public.news_app_state
 
         const existingMap = new Map(appState.articles.map(a => [a.id, a]));
         let addedCount = 0;
+        let updatedCount = 0;
         for (const incoming of data.articles) {
           if (!incoming || !incoming.id) continue;
           const prev = existingMap.get(incoming.id);
@@ -3085,24 +3086,28 @@ create policy "Allow anon all" on public.news_app_state
             existingMap.set(incoming.id, enrichArticle(incoming));
             addedCount += 1;
           } else {
-            existingMap.set(incoming.id, enrichArticle({
+            const merged = enrichArticle({
               ...incoming,
               read: !!prev.read,
               bookmarked: !!prev.bookmarked,
               readUpdatedAt: prev.readUpdatedAt || 0,
               updatedAt: prev.updatedAt || incoming.updatedAt || 0
-            }));
+            });
+            if (prev.pmPoint !== merged.pmPoint || prev.titleKo !== merged.titleKo || JSON.stringify(prev.paragraphsKo || []) !== JSON.stringify(merged.paragraphsKo || [])) {
+              updatedCount += 1;
+            }
+            existingMap.set(incoming.id, merged);
           }
         }
-        if (addedCount > 0) {
+        if (addedCount > 0 || updatedCount > 0) {
           appState.articles = Array.from(existingMap.values());
           saveAppState(false);
           const active = document.activeElement;
           const isTyping = active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA');
           if (!isTyping) renderApp();
-          if (!silent) showToast(`새 기사 ${addedCount}건을 불러왔습니다.`);
+          if (!silent && addedCount > 0) showToast(`새 기사 ${addedCount}건을 불러왔습니다.`);
         }
-        return addedCount;
+        return addedCount + updatedCount;
       } catch (e) {
         return 0;
       }
