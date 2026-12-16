@@ -1,5 +1,274 @@
 {
-  "updatedAt": "2026-12-16T00:00:00.000Z",
-  "date": "2026-12-16",
-  "articles": []
+  "updatedAt": "2026-12-16T15:36:42.125Z",
+  "date": "2026-12-17",
+  "articles": [
+    {
+      "id": "mk-20261217-01",
+      "tab": "mk",
+      "section": "종합",
+      "source": "매일경제",
+      "date": "2026-12-17",
+      "url": "https://www.mk.co.kr/news/society/12236131",
+      "title": "CXMT로 이직한 韓엔지니어 … 中 구금 3년 만에 징역 8년형",
+      "summary": "중국에서 반간첩법 위반 혐의로 구금됐던 한국인 반도체 엔지니어가 체포된 지 약 3년 만에 실형을 선고받았다. 로이터통신에 따르면 중국 안후이성 허페이시 중급인민법원은 16일 삼성전..",
+      "paragraphs": [
+        "중국에서 반간첩법 위반 혐의로 구금됐던 한국인 반도체 엔지니어가 체포된 지 약 3년 만에 실형을 선고받았다.",
+        "로이터통신에 따르면 중국 안후이성 허페이시 중급인민법원은 16일 삼성전.."
+      ],
+      "pmPoint": "이 이슈가 우리 제품의 사용자 행동, 수익 모델 또는 리스크 관리에 어떤 영향을 미치는지 검토해 보세요."
+    },
+    {
+      "id": "mk-20261217-02",
+      "tab": "mk",
+      "section": "종합",
+      "source": "매일경제",
+      "date": "2026-12-17",
+      "url": "https://www.mk.co.kr/news/world/12236109",
+      "title": "러트닉 \"내가 삼성 지분 15% 요구? … 가짜뉴스 보도한 FT는 사과하라\"",
+      "summary": "하워드 러트닉 미국 상무장관이 지난해 8월 한미 정상회담을 앞두고 이재명 대통령에게 삼성 지분 15%를 미국 정부가 확보할 수 있도록 해달라고 요구한 것으로 전해졌다. 이 대통령이..",
+      "paragraphs": [
+        "하워드 러트닉 미국 상무장관이 지난해 8월 한미 정상회담을 앞두고 이재명 대통령에게 삼성 지분 15%를 미국 정부가 확보할 수 있도록 해달라고 요구한 것으로 전해졌다.",
+        "이 대통령이.."
+      ],
+      "pmPoint": "이 이슈가 우리 제품의 사용자 행동, 수익 모델 또는 리스크 관리에 어떤 영향을 미치는지 검토해 보세요."
+    },
+    {
+      "id": "mk-20261217-03",
+      "tab": "mk",
+      "section": "종합",
+      "source": "매일경제",
+      "date": "2026-12-17",
+      "url": "https://www.mk.co.kr/news/business/12236105",
+      "title": "EU서 테슬라 자율주행 길 열렸지만…국토부 “중국산은 아직 검증 더 필요”",
+      "summary": "유럽연합이 테슬라의 자율주행 시스템 도입을 승인한 반면, 국토교통부는 중국산 테슬라 차량의 국내 도입에 대해 철저한 안전 검증이 필요하다는 신중한 입장을 고수하고 있다.",
+      "paragraphs": [
+        "최근 유럽연합(EU) 27개 회원국에서 테슬라의 감독형 자율주행 시스템을 사용할 수 있는 규제적 길이 열리며 글로벌 자율주행 상용화가 속도를 내고 있다. 그러나 국내 시장에서는 상하이 공장에서 생산된 중국산 테슬라 차량의 도입을 두고 안전성 검증 문제가 화두로 떠올랐다.",
+        "국토교통부는 중국산 차량의 특성과 자율주행 소프트웨어의 국내 도로 적합성에 대해 추가적인 검증이 필요하다는 입장을 분명히 했다. 이는 해외 규제 승인이 곧바로 국내 시장 진입으로 이어지지 않으며, 지역별 규제와 인증 절차가 제품 출시의 핵심 병목임을 보여준다.",
+        "완 완성차 및 모빌리티 업계는 각국 정부의 규제 기조에 발맞춰 국가별 인증 요건을 충족하는 로컬라이징 전략을 수립해야 한다. 특히 자율주행 기능을 탑재한 제품의 경우, 각국 교통당국의 안전 기준과 데이터 보안 규제를 선제적으로 파악하는 것이 중요하다."
+      ],
+      "pmPoint": "글로벌 시장을 타겟으로 하는 하드웨어 및 소프트웨어 제품은 국가별 규제 승인 타임라인이 상이하므로, 국가별 출시 로드맵을 유연하게 조정하고 현지 인증 요건에 맞춘 컴플라이언스 전략을 수립해야 합니다.",
+      "pmCategory": "신뢰·안전·규제"
+    },
+    {
+      "id": "mk-20261217-04",
+      "tab": "mk",
+      "section": "종합",
+      "source": "매일경제",
+      "date": "2026-12-17",
+      "url": "https://www.mk.co.kr/news/world/12236084",
+      "title": "과일·채소·우유 공급 다 꼬였다?…호주 국민마트 ‘연말 악몽’ 이유가",
+      "summary": "호주 최대 슈퍼마켓 체인 울워스가 사이버 공격 여파로 온라인 쇼핑 서비스를 올해 연말까지 중단한다. 개인정보 유출에 이어 오프라인 매장과 물류망까지 차질이 빚어지면서 식료품 공급망..",
+      "paragraphs": [
+        "호주 최대 슈퍼마켓 체인 울워스가 사이버 공격 여파로 온라인 쇼핑 서비스를 올해 연말까지 중단한다.",
+        "개인정보 유출에 이어 오프라인 매장과 물류망까지 차질이 빚어지면서 식료품 공급망.."
+      ],
+      "pmPoint": "이 이슈가 우리 제품의 사용자 행동, 수익 모델 또는 리스크 관리에 어떤 영향을 미치는지 검토해 보세요."
+    },
+    {
+      "id": "mk-20261217-05",
+      "tab": "mk",
+      "section": "경제·AI",
+      "source": "매일경제",
+      "date": "2026-12-17",
+      "url": "https://www.mk.co.kr/news/economy/12235993",
+      "title": "“북한도 아닌데, 고향 못갑니다”…시군구 56% 인구소멸위험",
+      "summary": "산업연구원의 'K-지방소멸지수' 발표에 따르면 전국 시군구의 절반 이상이 인구소멸 위험에 처했으며, 지난 15년간 위험 단계를 벗어난 곳은 단 2곳에 불과했습니다.",
+      "paragraphs": [
+        "산업연구원이 발표한 K-지방소멸지수에 따르면, 전국 시군구의 56%가 인구소멸 위험 지역으로 분류되어 지방 인구 감소 문제가 심각한 수준에 이르렀습니다.",
+        "특히 15년 전에 이미 소멸위험 지역으로 지정되었던 75개 시군구 중 대다수가 여전히 위기 상태를 벗어나지 못하고 있으며, 탈출에 성공한 곳은 단 2곳에 그쳤습니다.",
+        "이는 단순한 인구 감소를 넘어 지역 경제의 기반 약화와 인프라 붕괴로 이어져 국가 전반의 지속 가능성에 큰 위협이 되고 있습니다."
+      ],
+      "pmPoint": "지방 소멸 위기는 타겟 유저의 인구 통계학적 변화를 직시하게 만들며, 로컬 기반 서비스나 공공 연계 플랫폼은 수도권 중심의 성장 전략에서 벗어나 지역 맞춤형 가치 제안과 UX를 재설계해야 합니다.",
+      "pmCategory": "플랫폼·생태계"
+    },
+    {
+      "id": "mk-20261217-06",
+      "tab": "mk",
+      "section": "경제·AI",
+      "source": "매일경제",
+      "date": "2026-12-17",
+      "url": "https://www.mk.co.kr/news/economy/12235944",
+      "title": "돈 주고도 석유 못 사는 날 온다…日 40%·韓 10% 이 숫자가 위험한 이유 [딥 머니 토크]",
+      "summary": "‘석유 없는 지구’ 저자 양수영 전 한국석유공사 대표 인터뷰“유전에서 석유를 뽑아 올리는 건 지구상에서 가장 위험한 일이다. 우리가 좋아서 하는 게 아니라, 달리 방법이 없어서 하..",
+      "paragraphs": [
+        "‘석유 없는 지구’ 저자 양수영 전 한국석유공사 대표 인터뷰“유전에서 석유를 뽑아 올리는 건 지구상에서 가장 위험한 일이다.",
+        "우리가 좋아서 하는 게 아니라, 달리 방법이 없어서 하.."
+      ],
+      "pmPoint": "이 이슈가 우리 제품의 사용자 행동, 수익 모델 또는 리스크 관리에 어떤 영향을 미치는지 검토해 보세요."
+    },
+    {
+      "id": "mk-20261217-07",
+      "tab": "mk",
+      "section": "경제·AI",
+      "source": "매일경제",
+      "date": "2026-12-17",
+      "url": "https://www.mk.co.kr/news/economy/12235917",
+      "title": "\"한은 지방이전땐 국가 대외신인도 악영향\"",
+      "summary": "신현송 한국은행 총재가 한은 본점이 지방으로 이전하면 중앙은행 제도의 신뢰가 훼손되고, 대외신인도에 부정적 영향을 미칠 수 있다는 의견을 밝혔다. 정부의 2차 공공기관 이전 발표를..",
+      "paragraphs": [
+        "신현송 한국은행 총재가 한은 본점이 지방으로 이전하면 중앙은행 제도의 신뢰가 훼손되고, 대외신인도에 부정적 영향을 미칠 수 있다는 의견을 밝혔다.",
+        "정부의 2차 공공기관 이전 발표를.."
+      ],
+      "pmPoint": "이 이슈가 우리 제품의 사용자 행동, 수익 모델 또는 리스크 관리에 어떤 영향을 미치는지 검토해 보세요."
+    },
+    {
+      "id": "mk-20261217-08",
+      "tab": "mk",
+      "section": "경제·AI",
+      "source": "매일경제",
+      "date": "2026-12-17",
+      "url": "https://www.mk.co.kr/news/economy/12235913",
+      "title": "유럽서 인정받은 '중국산 모델Y'… 韓시장도 테슬라 쓰나미 덮칠라",
+      "summary": "유럽연합이 테슬라의 FSD를 전역에서 허용하면서 가격 경쟁력을 갖춘 중국산 모델Y 등 수입차의 한국 시장 공세가 더욱 거세질 전망이다.",
+      "paragraphs": [
+        "유럽연합(EU)은 최근 테슬라의 감독형 완전자율주행(FSD) 기능을 27개 회원국 전역에서 공식 허용하기로 결정했다. 이로 인해 글로벌 시장에서 테슬라의 소프트웨어 경쟁력과 자율주행 기술 상용화 속도가 한층 더 가속화될 것으로 보인다.",
+        "특히 가격 경쟁력이 높은 중국산 테슬라 모델Y 등이 전 세계 시장을 빠르게 공략하고 있으며, 이는 국내 자동차 시장에도 상당한 수입차 공세로 이어질 가능성이 높다. 국산 전기차 중심이었던 국내 시장 생태계에 큰 변화의 바람이 불어닥치고 있다.",
+        "완 완성차 업계와 관련 서비스 제공자들은 소프트웨어 중심의 자율주행 기능 고도화와 가격 경쟁력 확보라는 이중 과제를 마주하게 되었다. 급변하는 글로벌 모빌리티 규제와 시장 환경 속에서 차별화된 대응 전략 수립이 시급하다."
+      ],
+      "pmPoint": "글로벌 규제 완화와 가격 경쟁력을 갖춘 해외 제품의 유입은 자국 서비스의 생태계 전략과 가치 제안(Value Proposition)을 재점검하게 만드는 핵심 요인이다.",
+      "pmCategory": "신뢰·안전·규제"
+    },
+    {
+      "id": "tech-20261217-01",
+      "tab": "tech",
+      "section": "AI & Startups",
+      "source": "TechCrunch",
+      "date": "2026-12-17",
+      "url": "https://techcrunch.com/2026/12/16/meta-adds-teen-safety-features-including-15-minute-break-reminders-after-18b-settlement/",
+      "title": "Meta adds teen safety features, including 15-minute break reminders, after $18B settlement",
+      "titleKo": "",
+      "cefr": "B2",
+      "summaryEn": "Meta will also limit teens to two hours of usage across Instagram and Facebook starting next year.",
+      "summaryKo": "Meta will also limit teens to two hours of usage across Instagram and Facebook starting next year.",
+      "paragraphsEn": [
+        "Meta will also limit teens to two hours of usage across Instagram and Facebook starting next year."
+      ],
+      "paragraphsKo": [
+        "Meta will also limit teens to two hours of usage across Instagram and Facebook starting next year."
+      ],
+      "pmPoint": "글로벌 테크 트렌드를 우리 제품 로드맵과 UX에 어떻게 적용할 수 있을지 검토해 보세요."
+    },
+    {
+      "id": "tech-20261217-02",
+      "tab": "tech",
+      "section": "AI & Startups",
+      "source": "TechCrunch",
+      "date": "2026-12-17",
+      "url": "https://techcrunch.com/2026/12/16/orange-collective-has-a-new-playbook-for-ai-native-venture-capital/",
+      "title": "Orange Collective has a new playbook for AI-native venture capital",
+      "titleKo": "오렌지 콜렉티브, AI 네이티브 벤처 캐피털을 위한 새로운 플레이북 공개",
+      "cefr": "B2",
+      "summaryEn": "Orange Collective has secured a new $56 million fund to pioneer an AI-native venture capital model. The firm relies on proactive due diligence and continuous AI-driven research to identify and invest in early-stage startups.",
+      "summaryKo": "오렌지 콜렉티브가 AI 네이티브 벤처 캐피털 모델을 개척하기 위해 5,600만 달러 규모의 신규 펀드를 조성했습니다. 이 회사는 사전 실사와 지속적인 AI 기반 조사를 통해 초기 스타트업을 발굴하고 투자합니다.",
+      "paragraphsEn": [
+        "Orange Collective is transforming the traditional venture capital landscape by adopting an AI-native approach. The firm has successfully raised a new $56 million fund dedicated to this innovative strategy. By integrating technology into its core operations, the company aims to move faster and smarter than conventional funds.",
+        "The core of their new playbook involves proactive due diligence and continuous AI-powered research. Instead of waiting for pitch decks to arrive, the firm actively scans the market using advanced tools. This allows them to spot emerging trends and high-potential founders much earlier in the cycle.",
+        "This shift highlights how artificial intelligence is reshaping not just consumer software, but the investment industry itself. As more funds adopt data-driven sourcing, early-stage investing is becoming increasingly competitive. Orange Collective's new fund proves that operational efficiency through AI is now a key differentiator in venture capital."
+      ],
+      "paragraphsKo": [
+        "오렌지 콜렉티브는 AI 네이티브 방식을 도입하여 전통적인 벤처 캐피털 생태계를 혁신하고 있습니다. 이 회사는 이러한 혁신 전략에 전념하기 위해 5,600만 달러 규모의 신규 펀드 조성에 성공했습니다. 핵심 업무에 기술을 통합함으로써 기존 펀드보다 더 빠르고 현명하게 움직이는 것을 목표로 합니다.",
+        "새로운 플레이북의 핵심은 사전 실사와 지속적인 AI 기반 조사입니다. 피치 덱이 도착하기를 기다리는 대신, 첨단 도구를 사용하여 시장을 능동적으로 스캔합니다. 이를 통해 트렌드와 잠재력 있는 창업자를 훨씬 더 일찍 찾아낼 수 있습니다.",
+        "이번 변화는 인공지능이 소비자용 소프트웨어뿐만 아니라 투자 산업 자체를 어떻게 재편하고 있는지 보여줍니다. 더 많은 펀드가 데이터 기반 소싱을 채택함에 따라 초기 투자 경쟁이 더욱 치열해지고 있습니다. 오렌지 콜렉티브의 신규 펀드는 AI를 통한 운영 효율성이 이제 벤처 캐피털의 핵심 차별화 요소임을 증명합니다."
+      ],
+      "pmPoint": "AI를 활용한 선제적 데이터 분석과 자동화된 리서치는 이제 투자 영역뿐만 아니라 다양한 비즈니스 의사결정 프로세스의 핵심 경쟁력이 되고 있습니다.",
+      "pmCategory": "성장·지표"
+    },
+    {
+      "id": "tech-20261217-03",
+      "tab": "tech",
+      "section": "AI & Startups",
+      "source": "TechCrunch",
+      "date": "2026-12-17",
+      "url": "https://techcrunch.com/2026/12/16/adobe-will-let-photoshop-and-lightroom-users-turn-off-generative-ai/",
+      "title": "Adobe will let Photoshop and Lightroom users turn off generative AI",
+      "titleKo": "어도비, 포토샵 및 라이트룸 사용자가 생성형 AI를 끌 수 있도록 허용할 예정",
+      "cefr": "B2",
+      "summaryEn": "Adobe is introducing a new setting that allows Photoshop and Lightroom users to disable generative AI features like Generative Fill. This update addresses photographers' complaints about AI editing tools and growing concerns regarding image authenticity.",
+      "summaryKo": "어도비는 포토샵 및 라이트룸 사용자가 생성형 채우기와 같은 생성형 AI 기능을 비활성화할 수 있는 새로운 설정을 도입합니다. 이번 업데이트는 AI 편집 도구에 대한 사진 작가들의 불만과 이미지 진위 여부에 대한 우려를 해결하기 위한 것입니다.",
+      "paragraphsEn": [
+        "Adobe is responding to user feedback by implementing a control that lets creatives opt out of generative AI features. Tools such as Generative Fill and Generative Expand will have dedicated toggles to disable them within professional workflows.",
+        "The decision comes after considerable backlash from professional photographers who raised concerns about the impact of automated editing on traditional craftsmanship. Many creators also worried about maintaining the authentic provenance and credibility of their visual work.",
+        "This feature empowers users to maintain strict control over their creative process and digital assets. It highlights the importance of user agency and trust when integrating disruptive technologies into established software ecosystems."
+      ],
+      "paragraphsKo": [
+        "어도비는 크리에이터들이 생성형 AI 기능을 선택적으로 배제할 수 있는 제어 장치를 구현함으로써 사용자 피드백에 대응하고 있습니다. 생성형 채우기 및 생성형 확장과 같은 도구는 전문적인 작업 흐름 내에서 이를 비활성화할 수 있는 전용 토글을 갖추게 됩니다.",
+        "이번 결정은 전통적인 장인 정신에 미치는 자동 편집의 영향에 대해 우려를 제기한 전문 사진작가들의 상당한 반발 이후에 나왔습니다. 또한 많은 창작자들이 시각적 작업의 진정한 출처와 신뢰성을 유지하는 것에 대해서도 우려했습니다.",
+        "이 기능은 사용자가 창작 과정과 디지털 자산에 대한 엄격한 통제권을 유지할 수 있도록 지원합니다. 이는 기존 소프트웨어 생태계에 파괴적인 기술을 통합할 때 사용자 주도권과 신뢰의 중요성을 잘 보여줍니다."
+      ],
+      "pmPoint": "파괴적인 신기술을 도입할 때는 사용자 선택권(Opt-out)을 보장하여 기존 핵심 고객의 신뢰를 유지하고 반발을 최소화하는 UX 설계가 필수적입니다.",
+      "pmCategory": "사용자·UX"
+    },
+    {
+      "id": "tech-20261217-04",
+      "tab": "tech",
+      "section": "AI & Startups",
+      "source": "TechCrunch",
+      "date": "2026-12-17",
+      "url": "https://techcrunch.com/2026/12/15/vanta-lays-off-%16-of-staff-ceo-says-company-got-more-sluggish-as-it-grew/",
+      "title": "Vanta lays off 16% of staff, CEO says company got more sluggish as it grew",
+      "titleKo": "반타, 전체 직원의 16% 감원... CEO \"성장할수록 조직이 느려졌다\"",
+      "cefr": "B2",
+      "summaryEn": "Compliance automation startup Vanta has laid off 16% of its staff after failing to see expected revenue growth despite doubling its headcount. CEO Christina Cacioppo acknowledged that the company had become too slow and bureaucratic as it scaled.",
+      "summaryKo": "컴플라이언스 자동화 스타트업 반타가 인력을 두 배로 늘렸음에도 기대했던 매출 성장을 이루지 못해 전체 직원의 16%를 해고했습니다. 크리스티나 카시오포 CEO는 회사가 규모가 커짐에 따라 지나치게 느려지고 관료화되었다고 시인했습니다.",
+      "paragraphsEn": [
+        "Compliance automation platform Vanta announced a 16% reduction in its workforce, affecting dozens of employees. CEO Christina Cacioppo shared the difficult news in a blog post, attributing the decision to misaligned scaling and slower-than-expected revenue growth.",
+        "Cacioppo candidly explained that as the company rapidly doubled its headcount, internal processes became sluggish. Instead of improving output, the increased organizational size created bureaucracy and diminished operational agility.",
+        "The restructuring aims to realign Vanta's cost structure with its current market realities and restore the nimbleness of its early days. Leadership hopes this leaner operational model will help the company refocus on core product innovation and sustainable growth."
+      ],
+      "paragraphsKo": [
+        "컴플라이언스 자동화 플랫폼 반타가 수십 명의 직원에게 영향을 미치는 16%의 감원 계획을 발표했습니다. 크리스티나 카시오포 CEO는 블로그 게시물을 통해 이 어려운 소식을 전하며, 이번 결정이 기대에 미치지 못한 매출 성장과 잘못된 규모 확장 때문이라고 밝혔습니다.",
+        "카시오포 CEO는 회사가 급격히 인력을 두 배로 늘리는 과정에서 내부 프로세스가 둔화되었다고 솔직하게 설명했습니다. 조직 규모의 확장이 생산성 향상으로 이어지지 않고 오히려 관료주의를 낳고 운영 민첩성을 떨어뜨렸다는 것입니다.",
+        "이번 구조조정은 반타의 비용 구조를 현재의 시장 현실에 맞추고 초기 시절의 기민함을 되찾기 위한 조치입니다. 경영진은 더 날렵해진 운영 모델이 회사가 핵심 제품 혁신과 지속 가능한 성장에 다시 집중하는 데 도움이 되기를 기대하고 있습니다."
+      ],
+      "pmPoint": "조직 규모의 급격한 확장이 곧바로 매출 성장이나 생산성으로 이어지지 않음을 인지하고, 비대해진 조직 속에서도 제품 민첩성과 실행력을 유지하는 운영 효율성 관리가 필수적입니다.",
+      "pmCategory": "조직·협업"
+    },
+    {
+      "id": "tech-20261217-05",
+      "tab": "tech",
+      "section": "Frontend & UX",
+      "source": "Smashing Magazine",
+      "date": "2026-12-17",
+      "url": "https://smashingmagazine.com/2026/12/debugging-mobile-applications-real-devices/",
+      "title": "Debugging Mobile Applications On Real Devices",
+      "titleKo": "실제 기기에서의 모바일 앱 디버깅",
+      "cefr": "B2",
+      "summaryEn": "Mobile apps often behave unpredictably due to varying hardware, OS versions, and network conditions. This guide outlines common debugging challenges and best practices for testing on real Android and iOS devices.",
+      "summaryKo": "모바일 앱은 하드웨어, 운영체제 버전, 네트워크 환경의 차이로 인해 예측 불가능한 동작을 보일 수 있습니다. 본 가이드는 실제 안드로이드 및 iOS 기기에서의 테스트를 위한 일반적인 디버깅 과제와 모범 사례를 다룹니다.",
+      "paragraphsEn": [
+        "Mobile applications present unique debugging hurdles because they operate across a fragmented landscape of devices, screen sizes, and operating system iterations. Issues that never appear in a controlled emulator environment often surface in the hands of real users due to hardware-specific quirks. Identifying these root causes requires a structured approach that goes beyond standard simulator testing.",
+        "Network variability and performance bottlenecks are among the most persistent challenges developers face in the mobile ecosystem. Poor connectivity, latency spikes, and sudden offline transitions can easily break app logic if not properly anticipated. Simulating these harsh conditions on physical hardware ensures that error handling and data synchronization remain robust.",
+        "Leveraging the right set of diagnostic tools and establishing a device lab are crucial steps for pre-release quality assurance. By monitoring CPU, memory usage, and system logs in real time, engineering teams can isolate defects early. Ultimately, proactive debugging on actual hardware protects user retention and brand reputation."
+      ],
+      "paragraphsKo": [
+        "모바일 애플리케이션은 다양한 기기, 화면 크기, 운영체제 버전에 걸쳐 작동하기 때문에 독특한 디버깅 어려움을 야기합니다. 통제된 에뮬레이터 환경에서는 나타나지 않던 문제가 하드웨어 고유의 특성으로 인해 실제 사용자에게서 종종 발생합니다. 이러한 근본 원인을 파악하려면 표준 시뮬레이터 테스트를 넘어선 체계적인 접근이 필요합니다.",
+        "네트워크 가변성과 성능 병목현상은 모바일 생태계에서 개발자들이 직면하는 가장 지속적인 과제 중 하나입니다. 연결 불량, 지연 시간 급증, 갑작스러운 오프라인 전환은 제대로 대비하지 않으면 앱 로직을 쉽게 깨뜨릴 수 있습니다. 실제 하드웨어에서 이러한 가혹한 조건을 시뮬레이션함으로써 오류 처리와 데이터 동기화의 안정성을 유지할 수 있습니다.",
+        "적절한 진단 도구를 활용하고 디바이스 랩을 구축하는 것은 출시 전 품질 보증을 위한 핵심 단계입니다. 엔지니어링 팀은 CPU, 메모리 사용량, 시스템 로그를 실시간으로 모니터링하여 결함을 조기에 격리할 수 있습니다. 궁극적으로 실제 하드웨어에서의 사전 예방적 디버깅은 사용자 유지율과 브랜드 평판을 보호합니다."
+      ],
+      "pmPoint": "실제 기기 테스트를 통해 파편화된 환경에서 발생하는 치명적인 결함을 사전에 차단하고, 제품의 안정성과 사용자 경험을 지속적으로 개선해야 합니다.",
+      "pmCategory": "AI 모델·인프라"
+    },
+    {
+      "id": "tech-20261217-06",
+      "tab": "tech",
+      "section": "Frontend & UX",
+      "source": "Smashing Magazine",
+      "date": "2026-12-17",
+      "url": "https://smashingmagazine.com/2026/12/moving-beyond-flat-design-interactive-experiences/",
+      "title": "The Secret Of Tomorrow: Moving Beyond Flat Design To Interactive Experiences",
+      "titleKo": "",
+      "cefr": "B2",
+      "summaryEn": "UI design keeps evolving, and each new trend changes how interfaces look, feel, and behave. From skeuomorphism and flat design to neumorphism, glassmorphism, and Apple’s Liquid Glass, explore where di",
+      "summaryKo": "UI design keeps evolving, and each new trend changes how interfaces look, feel, and behave. From skeuomorphism and flat design to neumorphism, glassmorphism, and Apple’s Liquid Glass, explore where di",
+      "paragraphsEn": [
+        "UI design keeps evolving, and each new trend changes how interfaces look, feel, and behave.",
+        "From skeuomorphism and flat design to neumorphism, glassmorphism, and Apple’s Liquid Glass, explore where different styles work best and how to combine their strengths to make interfaces more engaging and accessible."
+      ],
+      "paragraphsKo": [
+        "UI design keeps evolving, and each new trend changes how interfaces look, feel, and behave.",
+        "From skeuomorphism and flat design to neumorphism, glassmorphism, and Apple’s Liquid Glass, explore where different styles work best and how to combine their strengths to make interfaces more engaging and accessible."
+      ],
+      "pmPoint": "글로벌 테크 트렌드를 우리 제품 로드맵과 UX에 어떻게 적용할 수 있을지 검토해 보세요."
+    }
+  ]
 }
