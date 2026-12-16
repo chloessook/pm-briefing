@@ -1030,6 +1030,97 @@ create policy "Allow anon all" on public.news_app_state
       };
     }
 
+    function isGenericPmPointText(txt) {
+      const s = String(txt || '');
+      return !s.trim() ||
+        s.includes('어떤 영향을 미치는지 검토해 보세요') ||
+        s.includes('어떻게 적용할 수 있을지 검토해 보세요') ||
+        s.includes('이슈와 관련해 타겟 고객의 의사결정 병목') ||
+        s.includes('사례를 참고해 유사 기능의 사용자 마찰 구간을 줄이고');
+    }
+
+    function scoreArticleQuality(art) {
+      if (!art) return -1;
+      let score = 0;
+      if (!isGenericPmPointText(art.pmPoint)) score += 50;
+      if (art.tab === 'tech') {
+        if (art.titleKo && /[가-힣]/.test(art.titleKo)) score += 100;
+        const koParas = Array.isArray(art.paragraphsKo) ? art.paragraphsKo : [];
+        if (koParas.length && koParas.every(p => /[가-힣]/.test(String(p || '')))) score += 100;
+        else if (koParas.some(p => /[가-힣]/.test(String(p || '')))) score += 40;
+      } else {
+        if (Array.isArray(art.paragraphs) && art.paragraphs.length >= 2) score += 20;
+      }
+      return score;
+    }
+
+    function dedupeArticlesInState(state) {
+      if (!state || !Array.isArray(state.articles)) return false;
+      const deleted = state.deletedIds || {};
+      const byKey = new Map();
+      const losers = []; // { fromId, toId }
+
+      for (const art of state.articles) {
+        if (!art || !art.id) continue;
+        if (deleted[art.id] && deleted[art.id] >= (art.updatedAt || 0)) continue;
+        const normTitle = String(art.title || '').trim().toLowerCase();
+        const key = art.url ? `url::${art.tab}::${art.url}` : `title::${art.tab}::${normTitle}`;
+        const prev = byKey.get(key);
+        if (!prev) {
+          byKey.set(key, art);
+        } else {
+          const prevScore = scoreArticleQuality(prev);
+          const curScore = scoreArticleQuality(art);
+          const pickCur = curScore > prevScore || (curScore === prevScore && (art.updatedAt || 0) > (prev.updatedAt || 0));
+          const winner = pickCur ? art : prev;
+          const loser = pickCur ? prev : art;
+          winner.read = !!(winner.read || loser.read);
+          winner.bookmarked = !!(winner.bookmarked || loser.bookmarked);
+          winner.readUpdatedAt = Math.max(winner.readUpdatedAt || 0, loser.readUpdatedAt || 0);
+          byKey.set(key, winner);
+          losers.push({ fromId: loser.id, toId: winner.id });
+        }
+      }
+
+      if (!losers.length) {
+        const filtered = state.articles.filter(a => a && a.id && !(deleted[a.id] && deleted[a.id] >= (a.updatedAt || 0)));
+        if (filtered.length !== state.articles.length) {
+          state.articles = filtered;
+          return true;
+        }
+        return false;
+      }
+
+      const redirectMap = new Map(losers.map(x => [x.fromId, x.toId]));
+      const now = Date.now();
+      if (!state.deletedIds) state.deletedIds = {};
+      for (const { fromId } of losers) {
+        state.deletedIds[fromId] = now;
+      }
+      // 중복 기사에 남아있던 형광펜·메모·토론·번역을 완성본 기사로 자동 이관
+      if (Array.isArray(state.annotations)) {
+        state.annotations.forEach(ann => {
+          if (redirectMap.has(ann.articleId)) ann.articleId = redirectMap.get(ann.articleId);
+        });
+      }
+      if (Array.isArray(state.discussions)) {
+        state.discussions.forEach(d => {
+          if (redirectMap.has(d.articleId)) d.articleId = redirectMap.get(d.articleId);
+        });
+      }
+      if (state.translations && typeof state.translations === 'object') {
+        for (const [fromId, toId] of redirectMap.entries()) {
+          if (state.translations[fromId] && !state.translations[toId]) {
+            state.translations[toId] = state.translations[fromId];
+          }
+          delete state.translations[fromId];
+        }
+      }
+
+      state.articles = Array.from(byKey.values());
+      return true;
+    }
+
     function loadAppState() {
       try {
         const raw = SafeStore.get(APP_STORAGE_KEY);
@@ -1054,7 +1145,7 @@ create policy "Allow anon all" on public.news_app_state
           });
         }
 
-        return {
+        const loaded = {
           articles: Array.from(map.values()).map(enrichArticle),
           annotations: Array.isArray(parsed.annotations) ? parsed.annotations : [],
           translations: normalizeTranslationsMap(parsed.translations, parsed.updatedAt || Date.now()),
@@ -1062,6 +1153,8 @@ create policy "Allow anon all" on public.news_app_state
           deletedIds: parsed.deletedIds && typeof parsed.deletedIds === 'object' ? parsed.deletedIds : {},
           updatedAt: parsed.updatedAt || Date.now()
         };
+        dedupeArticlesInState(loaded);
+        return loaded;
       } catch (e) {
         return getDefaultAppState();
       }
@@ -1613,12 +1706,15 @@ create policy "Allow anon all" on public.news_app_state
             <button id="backToListBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs sm:text-sm font-medium text-slate-700 transition">
               <span>← 목록으로</span>
             </button>
-            <div class="flex items-center gap-2">
-              <button type="button" data-toggle-read="${article.id}" class="px-3 py-1.5 rounded-lg border text-xs font-semibold transition ${article.read ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">
+            <div class="flex items-center gap-1.5 sm:gap-2">
+              <button type="button" data-toggle-read="${article.id}" class="px-2.5 sm:px-3 py-1.5 rounded-lg border text-xs font-semibold transition ${article.read ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">
                 ${article.read ? '✓ 읽음' : '읽음 표시'}
               </button>
-              <button type="button" data-toggle-bookmark="${article.id}" class="px-3 py-1.5 rounded-lg border text-xs font-semibold transition ${article.bookmarked ? 'bg-amber-50 text-amber-700 border-amber-300' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">
+              <button type="button" data-toggle-bookmark="${article.id}" class="px-2.5 sm:px-3 py-1.5 rounded-lg border text-xs font-semibold transition ${article.bookmarked ? 'bg-amber-50 text-amber-700 border-amber-300' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">
                 ${article.bookmarked ? '★ 북마크됨' : '☆ 북마크'}
+              </button>
+              <button type="button" data-delete-article="${article.id}" class="px-2.5 py-1.5 rounded-lg border border-rose-200 bg-white hover:bg-rose-50 text-xs font-semibold text-rose-600 transition" title="기사 삭제">
+                삭제
               </button>
             </div>
           </div>
@@ -2821,7 +2917,7 @@ create policy "Allow anon all" on public.news_app_state
       mergeTransSource(appState.translations);
       mergeTransSource(remote.translations);
 
-      return {
+      const mergedState = {
         articles: Array.from(artMap.values()),
         annotations: Array.from(annMap.values()),
         translations: mergedTrans,
@@ -2829,6 +2925,8 @@ create policy "Allow anon all" on public.news_app_state
         deletedIds: mergedDeleted,
         updatedAt: Date.now()
       };
+      dedupeArticlesInState(mergedState);
+      return mergedState;
     }
 
     async function pushStateToSupabase(silent = false) {
@@ -3082,10 +3180,12 @@ create policy "Allow anon all" on public.news_app_state
         if (!data || !Array.isArray(data.articles) || !data.articles.length) return 0;
 
         const existingMap = new Map(appState.articles.map(a => [a.id, a]));
+        const deleted = appState.deletedIds || {};
         let addedCount = 0;
         let updatedCount = 0;
         for (const incoming of data.articles) {
           if (!incoming || !incoming.id) continue;
+          if (deleted[incoming.id] && deleted[incoming.id] >= (incoming.updatedAt || 0)) continue;
           const prev = existingMap.get(incoming.id);
           if (!prev) {
             existingMap.set(incoming.id, enrichArticle(incoming));
@@ -3105,9 +3205,10 @@ create policy "Allow anon all" on public.news_app_state
             existingMap.set(incoming.id, merged);
           }
         }
-        if (addedCount > 0 || updatedCount > 0) {
-          appState.articles = Array.from(existingMap.values());
-          saveAppState(updatedCount > 0);
+        appState.articles = Array.from(existingMap.values());
+        const deduped = dedupeArticlesInState(appState);
+        if (addedCount > 0 || updatedCount > 0 || deduped) {
+          saveAppState(updatedCount > 0 || deduped);
           const active = document.activeElement;
           const isTyping = active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA');
           if (!isTyping) renderApp();
@@ -3179,6 +3280,21 @@ create policy "Allow anon all" on public.news_app_state
         uiState.selectedArticleId = null;
         renderApp();
         requestAnimationFrame(() => window.scrollTo({ top: prevScroll, behavior: 'instant' }));
+        return;
+      }
+
+      // 기사 삭제
+      const delArtBtn = e.target.closest('[data-delete-article]');
+      if (delArtBtn) {
+        const artId = delArtBtn.dataset.deleteArticle;
+        if (!window.confirm('이 기사를 정말 삭제하시겠습니까?')) return;
+        if (!appState.deletedIds) appState.deletedIds = {};
+        appState.deletedIds[artId] = Date.now();
+        appState.articles = appState.articles.filter(a => a.id !== artId);
+        if (uiState.selectedArticleId === artId) uiState.selectedArticleId = null;
+        saveAppState(true);
+        renderApp();
+        showToast('기사를 삭제했습니다.');
         return;
       }
 
