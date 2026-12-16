@@ -36,5 +36,6 @@ jobs:
             echo "No new articles to commit."
           else
             git commit -m "chore: daily news update ($(TZ=Asia/Seoul date +%Y-%m-%d))"
+            git pull --rebase origin main
             git push
           fi
