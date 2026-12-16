@@ -1865,13 +1865,17 @@ create policy "Allow anon all" on public.news_app_state
 
       const pw = palette.offsetWidth || 288;
       const ph = palette.offsetHeight || 165;
+      const gap = 28;
       let left = rect.left + rect.width / 2 - pw / 2;
-      let top = rect.bottom + 10;
+      // 아래 줄 글자를 가리지 않도록 위쪽 공간이 충분하면 위쪽(28px 간격)에 우선 배치
+      let top = (rect.top - ph - gap >= 12)
+        ? (rect.top - ph - gap)
+        : (rect.bottom + gap);
 
       if (left < 12) left = 12;
       if (left + pw > window.innerWidth - 12) left = window.innerWidth - pw - 12;
       if (top + ph > window.innerHeight - 12) {
-        top = Math.max(12, rect.top - ph - 10);
+        top = Math.max(12, window.innerHeight - ph - 12);
       }
 
       palette.style.left = `${left}px`;
