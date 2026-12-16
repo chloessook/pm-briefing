@@ -221,7 +221,7 @@
   </div>
 
   <!-- 경량 모아보기 모달 (내부 개수 배지 없음, 최근 변경 기사 순) -->
-  <div id="collectModal" class="fixed inset-0 z-40 hidden bg-slate-900/45 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="collectModal" role="dialog" aria-modal="true" aria-label="모아보기" class="fixed inset-0 z-40 hidden bg-slate-900/45 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-2xl max-h-[84vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
         <div>
@@ -238,7 +238,7 @@
   </div>
 
   <!-- 클라우드 동기화 설정 모달 (Supabase REST + JSON 백업/복원) -->
-  <div id="cloudModal" class="fixed inset-0 z-40 hidden bg-slate-900/45 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="cloudModal" role="dialog" aria-modal="true" aria-label="클라우드 동기화 설정" class="fixed inset-0 z-40 hidden bg-slate-900/45 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-lg max-h-[88vh] overflow-y-auto p-5 sm:p-6 shadow-2xl">
       <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
         <div>
@@ -309,7 +309,7 @@ create policy "Allow anon all" on public.news_app_state
   </div>
 
   <!-- AI 토론 ('이 항목으로 대화') 모달 -->
-  <div id="discussModal" class="fixed inset-0 z-40 hidden bg-slate-900/45 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="discussModal" role="dialog" aria-modal="true" aria-label="이 항목으로 대화" class="fixed inset-0 z-40 hidden bg-slate-900/45 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-2xl max-h-[86vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
         <div class="min-w-0 pr-3">
@@ -344,7 +344,7 @@ create policy "Allow anon all" on public.news_app_state
   </div>
 
   <!-- 새 기사 추가 모달 -->
-  <div id="addArticleModal" class="fixed inset-0 z-40 hidden bg-slate-900/45 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="addArticleModal" role="dialog" aria-modal="true" aria-label="새 기사 추가" class="fixed inset-0 z-40 hidden bg-slate-900/45 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-lg max-h-[88vh] overflow-y-auto p-5 sm:p-6 shadow-2xl">
       <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
         <h2 class="text-base font-bold text-slate-900">+ 새 기사 추가</h2>
@@ -932,8 +932,33 @@ create policy "Allow anon all" on public.news_app_state
       notesSearch: '',
       scrollPositions: {},
       discussArticleId: null,
-      discussDraftMessages: []
+      discussDraftMessages: [],
+      discussSessionSeq: 0
     };
+
+    function getLocalDateStr(d = new Date()) {
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    }
+
+    function makeUniqueId(prefix) {
+      return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
+    }
+
+    function normalizeTranslationsMap(rawTranslations, fallbackTs = Date.now()) {
+      const out = {};
+      if (!rawTranslations || typeof rawTranslations !== 'object') return out;
+      Object.entries(rawTranslations).forEach(([artId, val]) => {
+        if (typeof val === 'string') {
+          if (val.trim()) {
+            out[artId] = { 0: { text: val, updatedAt: fallbackTs } };
+          }
+        } else if (val && typeof val === 'object') {
+          out[artId] = val;
+        }
+      });
+      return out;
+    }
 
     function getDefaultAppState() {
       return {
@@ -944,7 +969,7 @@ create policy "Allow anon all" on public.news_app_state
             articleId: 'mk-101',
             blockKey: 'pmPoint',
             start: 0,
-            end: 39,
+            end: 40,
             quote: 'B2B AI 제품의 재계약(NDR) 방어를 위해서는 전사 일괄 온보딩보다',
             color: '#fef08a',
             wavy: false,
@@ -956,7 +981,7 @@ create policy "Allow anon all" on public.news_app_state
             articleId: 'tech-201',
             blockKey: 'pmPoint',
             start: 33,
-            end: 78,
+            end: 79,
             quote: '현재 화면의 데이터를 자동 컨텍스트로 주입하고, 사용자가 클릭으로 선택하는 액션 칩',
             color: '#bbf7d0',
             wavy: true,
@@ -977,7 +1002,7 @@ create policy "Allow anon all" on public.news_app_state
         if (!raw) return getDefaultAppState();
         const parsed = JSON.parse(raw);
 
-        // 내장 기사 16건은 항상 유지하면서 사용자 추가 기사를 병합
+        // 내장 기사 22건은 항상 유지하면서 사용자 추가 기사 및 읽음/북마크 상태를 병합
         const map = new Map();
         BUILTIN_ARTICLES.forEach(a => map.set(a.id, JSON.parse(JSON.stringify(a))));
         if (Array.isArray(parsed.articles)) {
@@ -987,6 +1012,7 @@ create policy "Allow anon all" on public.news_app_state
               const base = map.get(a.id);
               base.bookmarked = !!a.bookmarked;
               base.read = !!a.read;
+              if (a.readUpdatedAt) base.readUpdatedAt = a.readUpdatedAt;
               if (a.updatedAt) base.updatedAt = Math.max(base.updatedAt || 0, a.updatedAt);
             } else {
               map.set(a.id, a);
@@ -997,7 +1023,7 @@ create policy "Allow anon all" on public.news_app_state
         return {
           articles: Array.from(map.values()).map(enrichArticle),
           annotations: Array.isArray(parsed.annotations) ? parsed.annotations : [],
-          translations: parsed.translations && typeof parsed.translations === 'object' ? parsed.translations : {},
+          translations: normalizeTranslationsMap(parsed.translations, parsed.updatedAt || Date.now()),
           discussions: Array.isArray(parsed.discussions) ? parsed.discussions : [],
           deletedIds: parsed.deletedIds && typeof parsed.deletedIds === 'object' ? parsed.deletedIds : {},
           updatedAt: parsed.updatedAt || Date.now()
@@ -1160,14 +1186,15 @@ create policy "Allow anon all" on public.news_app_state
         }
         const topAnn = covering[covering.length - 1];
         const coloredAnns = covering.filter(a => a.color && a.color !== 'transparent');
-        const bgColor = coloredAnns.length ? coloredAnns[coloredAnns.length - 1].color : 'transparent';
+        const rawBg = coloredAnns.length ? coloredAnns[coloredAnns.length - 1].color : 'transparent';
+        const bgColor = /^(#[0-9a-fA-F]{3,8}|transparent)$/.test(String(rawBg)) ? rawBg : '#fef08a';
         const hasWavy = covering.some(a => a.wavy);
         const hasMemo = covering.some(a => a.memo && a.memo.trim());
         const classes = ['hl-mark'];
         if (hasWavy) classes.push('wavy-underline');
         if (hasMemo) classes.push('hl-has-memo');
         const bgStyle = bgColor !== 'transparent' ? `background-color:${bgColor};` : 'background-color:transparent;';
-        html += `<mark class="${classes.join(' ')}" data-ann-id="${topAnn.id}" style="${bgStyle}">${segment}</mark>`;
+        html += `<mark class="${classes.join(' ')}" data-ann-id="${escapeHtml(topAnn.id)}" style="${bgStyle}">${segment}</mark>`;
       }
       return html;
     }
@@ -1180,7 +1207,7 @@ create policy "Allow anon all" on public.news_app_state
       const m = d.match(/^\d{4}-(\d{2})-(\d{2})$/);
       if (!m) return d;
       const short = `${Number(m[1])}/${Number(m[2])}`;
-      return d === '2026-12-16' ? `${short} 오늘` : short;
+      return d === getLocalDateStr() ? `${short} 오늘` : short;
     }
 
     function renderHeaderDateSelect() {
@@ -1243,13 +1270,6 @@ create policy "Allow anon all" on public.news_app_state
     function getArticleSortTime(art) {
       const baseDate = art.date ? (Date.parse(art.date) || 0) : 0;
       return Math.max(art.updatedAt || 0, baseDate);
-    }
-
-    function hasArticleUserActivity(artId) {
-      const annCount = appState.annotations.filter(a => a.articleId === artId).length;
-      const rawT = appState.translations[artId];
-      const hasTrans = typeof rawT === 'string' ? rawT.trim().length > 0 : (rawT && typeof rawT === 'object' && Object.values(rawT).some(v => String(v || '').trim().length > 0));
-      return { annCount, hasTrans };
     }
 
     function renderArticleRowHtml(art, tab) {
@@ -1472,8 +1492,17 @@ create policy "Allow anon all" on public.news_app_state
         const enParas = article.paragraphsEn || article.paragraphs || [];
         const koParas = article.paragraphsKo || [];
         const mode = uiState.techLangMode;
+        const techSummaryText = article.summaryKo || article.summaryEn || article.summary || '';
+        const techSummaryKey = article.summaryKo ? 'summaryKo' : 'summary';
+        const techSummaryHtml = techSummaryText ? `
+          <div class="bg-slate-50 border border-slate-200/80 rounded-xl p-4 mb-5">
+            <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-1.5">핵심 요약</div>
+            <p data-annotatable="true" data-article-id="${article.id}" data-block-key="${techSummaryKey}" class="text-sm sm:text-[15px] text-slate-800 leading-relaxed">${renderAnnotatedText(techSummaryText, article.id, techSummaryKey)}</p>
+          </div>
+        ` : '';
 
         const langSwitchHtml = `
+          ${techSummaryHtml}
           <div class="flex items-center justify-between flex-wrap gap-2 mb-5 pb-3 border-b border-slate-100">
             <div class="inline-flex rounded-xl bg-slate-100 p-1" role="group">
               <button type="button" data-tech-lang="en" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${mode === 'en' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'}">영문만</button>
@@ -1489,7 +1518,8 @@ create policy "Allow anon all" on public.news_app_state
             ${langSwitchHtml}
             <div class="space-y-6">
               ${enParas.map((p, idx) => {
-                const rawEntry = paraTransMap[idx]; const pVal = (rawEntry && typeof rawEntry === 'object') ? (rawEntry.text || '') : (rawEntry || '');
+                const rawEntry = paraTransMap[idx];
+                const pVal = (rawEntry && typeof rawEntry === 'object') ? (rawEntry.text || '') : (rawEntry || (idx === 0 ? legacyUserTrans : ''));
                 return `
                   <div class="space-y-2 pb-4 border-b border-slate-100 last:border-b-0" data-para-wrap="${article.id}::${idx}">
                     <p data-annotatable="true" data-article-id="${article.id}" data-block-key="en_${idx}" class="text-[15px] sm:text-base text-slate-900 leading-[1.8]">${renderAnnotatedText(p, article.id, `en_${idx}`)}</p>
@@ -2088,6 +2118,7 @@ create policy "Allow anon all" on public.news_app_state
             touchArticleUpdatedAt(activePaletteTarget.articleId, appState.annotations[idx].updatedAt);
             saveAppState(true);
             renderApp();
+            if (!document.getElementById('discussModal').classList.contains('hidden')) renderDiscussMessages();
           }
         } else if (val.trim().length > 0) {
           applyPaletteTarget();
@@ -2099,6 +2130,32 @@ create policy "Allow anon all" on public.news_app_state
       if (!activePaletteTarget) return;
       const memoVal = document.getElementById('paletteMemoInput').value.trim();
       activePaletteTarget.memo = memoVal;
+
+      const isEmptyVisual = (!activePaletteTarget.color || activePaletteTarget.color === 'transparent') && !activePaletteTarget.wavy;
+      if (isEmptyVisual && !memoVal) {
+        if (activePaletteTarget.mode === 'edit') {
+          if (!appState.deletedIds) appState.deletedIds = {};
+          appState.deletedIds[activePaletteTarget.annId] = Date.now();
+          appState.annotations = appState.annotations.filter(a => a.id !== activePaletteTarget.annId);
+          saveAppState(true);
+          hideSelectionPalette();
+          renderApp();
+          if (!document.getElementById('discussModal').classList.contains('hidden')) renderDiscussMessages();
+          showToast('표시를 삭제했습니다.');
+        } else {
+          showToast('색상, 밑줄, 또는 메모 중 하나 이상을 적용해 주세요.');
+        }
+        return;
+      }
+
+      // 미저장(draft) 토론 메시지에 하이라이트를 적용하면 먼저 토론을 저장하고 실제 discId로 연결
+      if (activePaletteTarget.blockKey && activePaletteTarget.blockKey.startsWith('disc_draft_') && uiState.discussArticleId) {
+        const savedRecord = persistCurrentDiscussion(false);
+        if (savedRecord) {
+          const msgIdx = activePaletteTarget.blockKey.slice('disc_draft_'.length);
+          activePaletteTarget.blockKey = `disc_${savedRecord.id}_${msgIdx}`;
+        }
+      }
 
       if (activePaletteTarget.mode === 'edit') {
         const idx = appState.annotations.findIndex(a => a.id === activePaletteTarget.annId);
@@ -2119,7 +2176,7 @@ create policy "Allow anon all" on public.news_app_state
           if (exactSame) appState.deletedIds[a.id] = Date.now();
           return !exactSame;
         });
-        const newId = 'ann-' + Date.now();
+        const newId = makeUniqueId('ann');
         appState.annotations.push({
           id: newId,
           articleId: activePaletteTarget.articleId,
@@ -2223,14 +2280,24 @@ create policy "Allow anon all" on public.news_app_state
       if (targetAnn && targetAnn.blockKey && targetAnn.blockKey.startsWith('disc_')) {
         uiState.activeTab = 'notes';
         uiState.selectedArticleId = null;
+        if (uiState.notesFilter !== 'all' && uiState.notesFilter !== 'discussion') {
+          uiState.notesFilter = 'all';
+        }
+        uiState.notesSearch = '';
+        const art = appState.articles.find(a => a.id === articleId);
+        if (uiState.selectedDate !== 'all' && art && art.date !== uiState.selectedDate) {
+          uiState.selectedDate = 'all';
+        }
         renderApp();
         setTimeout(() => {
           const parts = targetAnn.blockKey.split('_');
-          if (parts.length >= 3) {
+          if (parts.length >= 3 && parts[1] !== 'pm') {
             const discId = parts.slice(1, -1).join('_');
             const moreEl = document.getElementById(`discMore_${discId}`);
             if (moreEl && moreEl.classList.contains('hidden')) {
               moreEl.classList.remove('hidden');
+              const toggleBtn = document.querySelector(`[data-toggle-disc-more="discMore_${discId}"]`);
+              if (toggleBtn) toggleBtn.textContent = '대화 접기 ▴';
             }
           }
           const el = document.querySelector(`[data-ann-id="${annId}"]`);
@@ -2269,6 +2336,7 @@ create policy "Allow anon all" on public.news_app_state
       const article = appState.articles.find(a => a.id === articleId);
       if (!article) return;
 
+      uiState.discussSessionSeq += 1;
       uiState.discussArticleId = articleId;
       const cat = article.pmCategory || classifyPmCategory(article.pmPoint, article.title);
       const starterSentence = `[${cat}] ${article.pmPoint} — (${article.title}, ${article.source}, ${article.date}${article.url ? ', ' + article.url : ''})`;
@@ -2381,16 +2449,27 @@ create policy "Allow anon all" on public.news_app_state
         const prev = artMap.get(a.id);
         if (!prev) {
           artMap.set(a.id, enrichArticle(a));
-        } else if ((a.updatedAt || 0) >= (prev.updatedAt || 0)) {
-          if (builtinIds.has(a.id)) {
-            artMap.set(a.id, enrichArticle({
-              ...prev,
-              bookmarked: !!a.bookmarked,
-              read: !!a.read,
-              updatedAt: a.updatedAt || prev.updatedAt || 0
-            }));
+        } else {
+          const nextUpdated = a.updatedAt || 0;
+          const prevUpdated = prev.updatedAt || 0;
+          const nextReadTs = Math.max(a.readUpdatedAt || 0, nextUpdated);
+          const prevReadTs = Math.max(prev.readUpdatedAt || 0, prevUpdated);
+          const resolvedRead = nextReadTs >= prevReadTs ? !!a.read : !!prev.read;
+          const resolvedReadTs = Math.max(nextReadTs, prevReadTs);
+          if (nextUpdated >= prevUpdated) {
+            if (builtinIds.has(a.id)) {
+              artMap.set(a.id, enrichArticle({
+                ...prev,
+                bookmarked: !!a.bookmarked,
+                read: resolvedRead,
+                readUpdatedAt: resolvedReadTs,
+                updatedAt: nextUpdated || prevUpdated
+              }));
+            } else {
+              artMap.set(a.id, enrichArticle({ ...prev, ...a, read: resolvedRead, readUpdatedAt: resolvedReadTs }));
+            }
           } else {
-            artMap.set(a.id, enrichArticle({ ...prev, ...a }));
+            artMap.set(a.id, enrichArticle({ ...prev, read: resolvedRead, readUpdatedAt: resolvedReadTs }));
           }
         }
       };
@@ -2749,6 +2828,7 @@ create policy "Allow anon all" on public.news_app_state
         const artObj = appState.articles.find(a => a.id === artId);
         if (artObj && !artObj.read) {
           artObj.read = true;
+          artObj.readUpdatedAt = Date.now();
           saveAppState(true);
         }
         uiState.selectedArticleId = artId;
@@ -2766,28 +2846,15 @@ create policy "Allow anon all" on public.news_app_state
         return;
       }
 
-      // 읽음 / 북마크 토글
+      // 읽음 토글
       const readBtn = e.target.closest('[data-toggle-read]');
       if (readBtn) {
         const artObj = appState.articles.find(a => a.id === readBtn.dataset.toggleRead);
         if (artObj) {
           artObj.read = !artObj.read;
-          artObj.updatedAt = Date.now();
+          artObj.readUpdatedAt = Date.now();
           saveAppState(true);
           renderApp();
-        }
-        return;
-      }
-      const bmBtn = e.target.closest('[data-toggle-bookmark]');
-      if (bmBtn) {
-        e.stopPropagation();
-        const artObj = appState.articles.find(a => a.id === bmBtn.dataset.toggleBookmark);
-        if (artObj) {
-          artObj.bookmarked = !artObj.bookmarked;
-          artObj.updatedAt = Date.now();
-          saveAppState(true);
-          renderApp();
-          showToast(artObj.bookmarked ? '북마크에 추가했습니다.' : '북마크를 해제했습니다.');
         }
         return;
       }
@@ -2800,13 +2867,14 @@ create policy "Allow anon all" on public.news_app_state
         return;
       }
 
-      // 문단별 내 번역 ✕ 지우기
+      // 문단별 내 번역 ✕ 지우기 (클라우드 병합 시 부활하지 않도록 tombstone 타임스탬프 유지)
       const clearParaBtn = e.target.closest('[data-clear-para-trans]');
       if (clearParaBtn) {
         const [aId, idx] = clearParaBtn.dataset.clearParaTrans.split('::');
-        if (appState.translations[aId] && typeof appState.translations[aId] === 'object') {
-          delete appState.translations[aId][idx];
-        }
+        const prev = appState.translations[aId];
+        const mapObj = (prev && typeof prev === 'object') ? { ...prev } : {};
+        mapObj[idx] = { text: '', updatedAt: Date.now() };
+        appState.translations[aId] = mapObj;
         const ta = document.querySelector(`[data-para-trans="${aId}::${idx}"]`);
         if (ta) ta.value = '';
         clearParaBtn.classList.add('hidden');
@@ -2817,9 +2885,11 @@ create policy "Allow anon all" on public.news_app_state
         return;
       }
 
-      // 내 기록 -> 내 번역 문단으로 바로 이동
+      // 내 기록 -> 내 번역 문단으로 바로 이동 (텍스트 드래그 중에는 형광펜 우선)
       const jumpParaBtn = e.target.closest('[data-jump-para]');
       if (jumpParaBtn) {
+        const sel = window.getSelection();
+        if (sel && !sel.isCollapsed && sel.toString().trim().length > 0) return;
         const [aId, idx] = jumpParaBtn.dataset.jumpPara.split('::');
         uiState.scrollPositions[uiState.activeTab] = window.scrollY;
         uiState.selectedArticleId = aId;
@@ -2852,24 +2922,6 @@ create policy "Allow anon all" on public.news_app_state
         return;
       }
 
-      // 내 번역 저장 (문단별 인풋 수집 저장)
-      if (e.target.closest('#saveMyTranslationBtn')) {
-        if (uiState.selectedArticleId) {
-          const prev = appState.translations[uiState.selectedArticleId];
-          const mapObj = (prev && typeof prev === 'object') ? { ...prev } : {};
-          document.querySelectorAll('[data-para-trans]').forEach(el => {
-            const [aId, idx] = el.dataset.paraTrans.split('::');
-            if (aId === uiState.selectedArticleId) {
-              mapObj[idx] = el.value;
-            }
-          });
-          appState.translations[uiState.selectedArticleId] = mapObj;
-          saveAppState(true);
-          showToast('문단별 번역이 저장되었습니다.');
-        }
-        return;
-      }
-
       // 이 항목으로 대화 열기
       const discussBtn = e.target.closest('[data-discuss-article]');
       if (discussBtn) {
@@ -2898,14 +2950,21 @@ create policy "Allow anon all" on public.news_app_state
         return;
       }
 
-      // 내 노트 탭에서 메모 삭제
+      // 내 노트 탭에서 메모 삭제 (색·밑줄이 없는 순수 메모였다면 유령 표시 방지 위해 함께 삭제)
       const delMemoBtn = e.target.closest('[data-delete-note-memo]');
       if (delMemoBtn) {
         const annId = delMemoBtn.dataset.deleteNoteMemo;
         const target = appState.annotations.find(a => a.id === annId);
         if (target) {
-          target.memo = '';
-          target.updatedAt = Date.now();
+          const isColorless = !target.color || target.color === 'transparent';
+          if (isColorless && !target.wavy) {
+            if (!appState.deletedIds) appState.deletedIds = {};
+            appState.deletedIds[annId] = Date.now();
+            appState.annotations = appState.annotations.filter(a => a.id !== annId);
+          } else {
+            target.memo = '';
+            target.updatedAt = Date.now();
+          }
           saveAppState(true);
           renderApp();
           showToast('메모를 삭제했습니다.');
@@ -2982,7 +3041,10 @@ create policy "Allow anon all" on public.news_app_state
         renderPmPointsTab(temp);
         const fresh = temp.querySelector('#pmListContainer');
         const cur = document.getElementById('pmListContainer');
-        if (fresh && cur) cur.innerHTML = fresh.innerHTML;
+        if (fresh && cur) {
+          cur.className = fresh.className;
+          cur.innerHTML = fresh.innerHTML;
+        }
         return;
       }
       if (e.target.dataset && e.target.dataset.paraTrans) {
@@ -3051,6 +3113,7 @@ create policy "Allow anon all" on public.news_app_state
       }
       if (e.target.closest('#clearDiscussBtn')) {
         if (!uiState.discussArticleId) return;
+        uiState.discussSessionSeq += 1;
         const art = appState.articles.find(a => a.id === uiState.discussArticleId);
         uiState.discussDraftMessages = art ? [{
           role: 'ai',
@@ -3127,8 +3190,9 @@ create policy "Allow anon all" on public.news_app_state
       const payload = { url: cfg.url, key: cfg.key, userKey: cfg.userKey || 'default-user' };
       const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))))
         .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-      const base = `${window.location.origin}${window.location.pathname}${window.location.search}`;
+      const base = window.location.href.split('#')[0];
       const shareUrl = `${base}#cloud=${encoded}`;
+      const isLocalFile = window.location.protocol === 'file:';
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(shareUrl)
           .then(() => showToast('모바일 연결 링크를 복사했습니다.'))
@@ -3136,7 +3200,9 @@ create policy "Allow anon all" on public.news_app_state
       } else {
         fallbackCopy(shareUrl, '모바일 연결 링크를 복사했습니다.');
       }
-      setCloudStatus('📱 <strong>모바일 연결 링크가 복사되었습니다!</strong><br><span class="text-[11px]">카카오톡 나에게 보내기 등으로 링크를 전송해 모바일에서 열면 별도 입력 없이 바로 동기화됩니다.</span>');
+      setCloudStatus(isLocalFile
+        ? '⚠️ <strong>로컬 파일(file://) 링크가 복사되었습니다.</strong><br><span class="text-[11px]">모바일에서 열려면 이 HTML을 웹(GitHub Pages, Netlify 등)에 호스팅한 주소에서 링크를 복사해 주세요.</span>'
+        : '📱 <strong>모바일 연결 링크가 복사되었습니다!</strong><br><span class="text-[11px]">카카오톡 나에게 보내기 등으로 링크를 전송해 모바일에서 열면 별도 입력 없이 바로 동기화됩니다.</span>');
     });
 
     document.getElementById('saveAndSyncCloudBtn').addEventListener('click', async () => {
@@ -3158,7 +3224,7 @@ create policy "Allow anon all" on public.news_app_state
       const url = URL.createObjectURL(blob);
       const a = document.createElement('a');
       a.href = url;
-      a.download = `daily-briefing-backup-${new Date().toISOString().slice(0, 10)}.json`;
+      a.download = `daily-briefing-backup-${getLocalDateStr()}.json`;
       a.click();
       URL.revokeObjectURL(url);
       showToast('JSON 백업 파일을 다운로드했습니다.');
@@ -3177,12 +3243,21 @@ create policy "Allow anon all" on public.news_app_state
           const artMap = new Map();
           BUILTIN_ARTICLES.forEach(a => artMap.set(a.id, JSON.parse(JSON.stringify(a))));
           imported.articles.forEach(a => {
-            if (a && a.id && !artMap.has(a.id)) artMap.set(a.id, a);
+            if (!a || !a.id) return;
+            if (artMap.has(a.id)) {
+              const base = artMap.get(a.id);
+              base.bookmarked = !!a.bookmarked;
+              base.read = !!a.read;
+              if (a.readUpdatedAt) base.readUpdatedAt = a.readUpdatedAt;
+              if (a.updatedAt) base.updatedAt = Math.max(base.updatedAt || 0, a.updatedAt);
+            } else {
+              artMap.set(a.id, a);
+            }
           });
           appState = {
-            articles: Array.from(artMap.values()),
+            articles: Array.from(artMap.values()).map(enrichArticle),
             annotations: Array.isArray(imported.annotations) ? imported.annotations : [],
-            translations: imported.translations && typeof imported.translations === 'object' ? imported.translations : {},
+            translations: normalizeTranslationsMap(imported.translations, imported.updatedAt || Date.now()),
             discussions: Array.isArray(imported.discussions) ? imported.discussions : [],
             deletedIds: imported.deletedIds && typeof imported.deletedIds === 'object' ? imported.deletedIds : {},
             updatedAt: Date.now()
@@ -3201,6 +3276,7 @@ create policy "Allow anon all" on public.news_app_state
 
     // AI 토론 모달 이벤트
     document.getElementById('closeDiscussModalBtn').addEventListener('click', () => {
+      uiState.discussSessionSeq += 1;
       document.getElementById('discussModal').classList.add('hidden');
     });
     document.querySelectorAll('.prompt-chip').forEach(chip => {
@@ -3211,13 +3287,13 @@ create policy "Allow anon all" on public.news_app_state
       });
     });
     function persistCurrentDiscussion(showNotice = false) {
-      if (!uiState.discussArticleId) return;
+      if (!uiState.discussArticleId) return null;
       const article = appState.articles.find(a => a.id === uiState.discussArticleId);
-      if (!article) return;
+      if (!article) return null;
 
       const existingIdx = appState.discussions.findIndex(d => d.articleId === article.id);
       const record = {
-        id: existingIdx >= 0 ? appState.discussions[existingIdx].id : 'disc-' + Date.now(),
+        id: existingIdx >= 0 ? appState.discussions[existingIdx].id : makeUniqueId('disc'),
         articleId: article.id,
         articleTitle: article.title,
         pmPoint: article.pmPoint,
@@ -3232,6 +3308,7 @@ create policy "Allow anon all" on public.news_app_state
       saveAppState(true);
       renderApp();
       if (showNotice) showToast('토론 내용을 내 기록에 저장했습니다.');
+      return record;
     }
 
     document.getElementById('discussForm').addEventListener('submit', (e) => {
@@ -3243,12 +3320,16 @@ create policy "Allow anon all" on public.news_app_state
       const article = appState.articles.find(a => a.id === uiState.discussArticleId);
       if (!article) return;
 
+      const seqAtSend = uiState.discussSessionSeq;
+      const targetArtId = article.id;
+
       uiState.discussDraftMessages.push({ role: 'user', text });
       input.value = '';
       renderDiscussMessages();
       persistCurrentDiscussion(false);
 
       setTimeout(() => {
+        if (uiState.discussSessionSeq !== seqAtSend || uiState.discussArticleId !== targetArtId) return;
         const reply = generatePmPeerReply(article, text);
         uiState.discussDraftMessages.push({ role: 'ai', text: reply });
         renderDiscussMessages();
@@ -3264,7 +3345,7 @@ create policy "Allow anon all" on public.news_app_state
     document.getElementById('openAddModalBtn').addEventListener('click', () => {
       const dateInput = document.getElementById('newArtDate');
       if (dateInput && !dateInput.value) {
-        dateInput.value = new Date().toISOString().slice(0, 10);
+        dateInput.value = getLocalDateStr();
       }
       document.getElementById('addArticleModal').classList.remove('hidden');
     });
@@ -3274,7 +3355,7 @@ create policy "Allow anon all" on public.news_app_state
     document.getElementById('addArticleForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const tab = document.getElementById('newArtTab').value;
-      const artDate = document.getElementById('newArtDate').value || new Date().toISOString().slice(0, 10);
+      const artDate = document.getElementById('newArtDate').value || getLocalDateStr();
       const section = document.getElementById('newArtSection').value.trim() || (tab === 'mk' ? '직접 추가' : 'Custom Tech');
       const source = document.getElementById('newArtSource').value.trim();
       const title = document.getElementById('newArtTitle').value.trim();
@@ -3287,8 +3368,8 @@ create policy "Allow anon all" on public.news_app_state
         showToast('모든 항목을 공백 없이 입력해 주세요.');
         return;
       }
-      const newArt = {
-        id: `${tab}-custom-${Date.now()}`,
+      const newArt = enrichArticle({
+        id: makeUniqueId(`${tab}-custom`),
         tab,
         section,
         source,
@@ -3302,7 +3383,7 @@ create policy "Allow anon all" on public.news_app_state
         paragraphsKo: paras,
         pmPoint,
         updatedAt: Date.now()
-      };
+      });
 
       appState.articles.unshift(newArt);
       saveAppState(true);
@@ -3319,12 +3400,18 @@ create policy "Allow anon all" on public.news_app_state
       const modalEl = document.getElementById(modalId);
       if (modalEl) {
         modalEl.addEventListener('click', (e) => {
-          if (e.target === modalEl) modalEl.classList.add('hidden');
+          if (e.target === modalEl) {
+            if (modalId === 'discussModal') uiState.discussSessionSeq += 1;
+            modalEl.classList.add('hidden');
+          }
         });
       }
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
+        if (!document.getElementById('discussModal').classList.contains('hidden')) {
+          uiState.discussSessionSeq += 1;
+        }
         ['collectModal', 'cloudModal', 'discussModal', 'addArticleModal'].forEach(modalId => {
           const modalEl = document.getElementById(modalId);
           if (modalEl) modalEl.classList.add('hidden');
