@@ -59,8 +59,9 @@ function isIncompleteArticle(art) {
   if (!art) return true;
   if (isGenericPmPoint(art.pmPoint)) return true;
   if (art.tab === 'tech') {
-    const koJoined = Array.isArray(art.paragraphsKo) ? art.paragraphsKo.join(' ') : '';
-    if (!art.titleKo || !/[가-힣]/.test(koJoined)) return true;
+    const koParas = Array.isArray(art.paragraphsKo) ? art.paragraphsKo : [];
+    const allKoHaveHangul = koParas.length > 0 && koParas.every(p => /[가-힣]/.test(String(p || '')));
+    if (!art.titleKo || !/[가-힣]/.test(art.titleKo) || !allKoHaveHangul) return true;
   }
   return false;
 }
@@ -263,7 +264,8 @@ ${JSON.stringify(inputItems, null, 2)}
       pmPoint: (ai?.pmPoint && !isGenericPmPoint(ai.pmPoint))
         ? ai.pmPoint
         : `[${section}] "${item.title}" 이슈와 관련해 타겟 고객의 의사결정 병목·비용 민감도 변화를 제품 온보딩 및 핵심 지표(전환율·리텐션) 가설로 연결해 우선순위를 점검하세요.`,
-      pmCategory: PM_CATEGORIES.includes(ai?.pmCategory) ? ai.pmCategory : undefined
+      pmCategory: PM_CATEGORIES.includes(ai?.pmCategory) ? ai.pmCategory : undefined,
+      updatedAt: Date.now()
     };
   });
 }
@@ -295,7 +297,7 @@ Each element in the JSON array must include:
 - "summaryEn": 1-2 sentence concise English summary
 - "summaryKo": Natural Korean translation of summaryEn
 - "paragraphsEn": Array of 3 clean English paragraphs (2-3 sentences each)
-- "paragraphsKo": Array of 3 Korean paragraphs matching paragraphsEn one-by-one
+- "paragraphsKo": Array of 3 natural Korean paragraphs matching paragraphsEn one-by-one (MUST be strictly in Korean; NEVER leave untranslated English)
 - "pmPoint": Concrete, actionable PM takeaway in Korean following the rules above
 - "pmCategory": Pick exactly one from ${JSON.stringify(PM_CATEGORIES)}
 
@@ -333,7 +335,8 @@ ${JSON.stringify(inputItems, null, 2)}
       pmPoint: (ai?.pmPoint && !isGenericPmPoint(ai.pmPoint))
         ? ai.pmPoint
         : `[${source}] "${item.title}" 사례를 참고해 유사 기능의 사용자 마찰 구간을 줄이고, 핵심 전환 지표와 가드레일(지연·오류율)을 함께 측정하는 작은 MVP 실험으로 검증하세요.`,
-      pmCategory: PM_CATEGORIES.includes(ai?.pmCategory) ? ai.pmCategory : undefined
+      pmCategory: PM_CATEGORIES.includes(ai?.pmCategory) ? ai.pmCategory : undefined,
+      updatedAt: Date.now()
     };
   });
 }
