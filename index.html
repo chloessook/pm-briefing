@@ -1009,6 +1009,7 @@ create policy "Allow anon all" on public.news_app_state
         if (cfg.url && cfg.key) {
           clearTimeout(syncDebounceTimer);
           syncDebounceTimer = setTimeout(() => {
+            syncDebounceTimer = null;
             pushStateToSupabase(true);
           }, 1200);
         }
@@ -2335,9 +2336,18 @@ create policy "Allow anon all" on public.news_app_state
       const mergedDeleted = { ...(appState.deletedIds || {}), ...(remote.deletedIds || {}) };
 
       const artMap = new Map();
-      BUILTIN_ARTICLES.forEach(a => artMap.set(a.id, a));
-      (appState.articles || []).forEach(a => artMap.set(a.id, a));
-      (remote.articles || []).forEach(a => artMap.set(a.id, a));
+      BUILTIN_ARTICLES.forEach(a => artMap.set(a.id, enrichArticle(JSON.parse(JSON.stringify(a)))));
+      const mergeArticleIntoMap = (a) => {
+        if (!a || !a.id) return;
+        const prev = artMap.get(a.id);
+        if (!prev) {
+          artMap.set(a.id, enrichArticle(a));
+        } else if ((a.updatedAt || 0) >= (prev.updatedAt || 0)) {
+          artMap.set(a.id, enrichArticle({ ...prev, ...a }));
+        }
+      };
+      (appState.articles || []).forEach(mergeArticleIntoMap);
+      (remote.articles || []).forEach(mergeArticleIntoMap);
 
       const annMap = new Map();
       (appState.annotations || []).forEach(a => annMap.set(a.id, a));
@@ -2369,10 +2379,36 @@ create policy "Allow anon all" on public.news_app_state
         }
       }
 
+      const mergedTrans = {};
+      const mergeTransSource = (src) => {
+        if (!src || typeof src !== 'object') return;
+        Object.entries(src).forEach(([artId, val]) => {
+          if (typeof val === 'string') {
+            if (!mergedTrans[artId]) mergedTrans[artId] = val;
+            return;
+          }
+          if (val && typeof val === 'object') {
+            const cur = (mergedTrans[artId] && typeof mergedTrans[artId] === 'object') ? mergedTrans[artId] : {};
+            Object.entries(val).forEach(([k, v]) => {
+              if (k === '_ts') {
+                cur._ts = Math.max(cur._ts || 0, Number(v) || 0);
+                return;
+              }
+              const prevTs = (cur[k] && typeof cur[k] === 'object') ? (cur[k].updatedAt || 0) : 0;
+              const nextTs = (v && typeof v === 'object') ? (v.updatedAt || 0) : 0;
+              if (!(k in cur) || nextTs >= prevTs) cur[k] = v;
+            });
+            mergedTrans[artId] = cur;
+          }
+        });
+      };
+      mergeTransSource(appState.translations);
+      mergeTransSource(remote.translations);
+
       return {
         articles: Array.from(artMap.values()),
         annotations: Array.from(annMap.values()),
-        translations: { ...(appState.translations || {}), ...(remote.translations || {}) },
+        translations: mergedTrans,
         discussions: Array.from(discMap.values()),
         deletedIds: mergedDeleted,
         updatedAt: Date.now()
@@ -2381,6 +2417,7 @@ create policy "Allow anon all" on public.news_app_state
 
     async function pushStateToSupabase(silent = false) {
       clearTimeout(syncDebounceTimer);
+      syncDebounceTimer = null;
       const cfg = getCloudConfig();
       if (!cfg.url || !cfg.key) {
         if (!silent) {
@@ -2981,12 +3018,13 @@ create policy "Allow anon all" on public.news_app_state
       document.body.removeChild(ta);
     }
 
-    document.getElementById('copyMobileLinkBtn').addEventListener('click', () => {
+    document.getElementById('copyMobileLinkBtn').addEventListener('click', async () => {
       const cfg = readCloudInputsAndSave();
       if (!cfg.url || !cfg.key) {
         setCloudStatus('먼저 Project URL과 Publishable Key를 입력해 주세요.', true);
         return;
       }
+      pushStateToSupabase(true);
       const payload = { url: cfg.url, key: cfg.key, userKey: cfg.userKey || 'default-user' };
       const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))))
         .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
