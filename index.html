@@ -266,6 +266,7 @@
           <button id="saveAndSyncCloudBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition">저장 및 동기화</button>
           <button id="pullFromCloudBtn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs sm:text-sm font-medium text-slate-700 transition">클라우드 불러오기</button>
           <button id="testCloudBtn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs sm:text-sm font-medium text-slate-700 transition">연결 테스트</button>
+          <button id="copyMobileLinkBtn" type="button" class="px-3.5 py-2 rounded-xl border border-blue-200 bg-blue-50 hover:bg-blue-100 text-xs sm:text-sm font-semibold text-blue-700 transition">📱 모바일 연결 링크 복사</button>
         </div>
 
         <!-- 즉시 피드백 상태 박스 -->
@@ -2480,9 +2481,13 @@ create policy "Allow anon all" on public.news_app_state
           return true;
         }
 
+        const prevScrollY = window.scrollY;
         appState = mergeRemoteState(rows[0].payload);
         saveAppState(false);
         renderApp();
+        if (silent && prevScrollY > 0) {
+          requestAnimationFrame(() => window.scrollTo(0, prevScrollY));
+        }
 
         cloudSyncState = 'ok';
         updateCloudIndicator();
@@ -2960,7 +2965,7 @@ create policy "Allow anon all" on public.news_app_state
       }
     });
 
-    function fallbackCopy(text) {
+    function fallbackCopy(text, msg = '복사했습니다.') {
       const ta = document.createElement('textarea');
       ta.value = text;
       ta.style.position = 'fixed';
@@ -2969,12 +2974,33 @@ create policy "Allow anon all" on public.news_app_state
       ta.select();
       try {
         document.execCommand('copy');
-        showToast('SQL을 복사했습니다.');
+        showToast(msg);
       } catch (e) {
         showToast('복사에 실패했습니다. 직접 드래그해 복사해 주세요.');
       }
       document.body.removeChild(ta);
     }
+
+    document.getElementById('copyMobileLinkBtn').addEventListener('click', () => {
+      const cfg = readCloudInputsAndSave();
+      if (!cfg.url || !cfg.key) {
+        setCloudStatus('먼저 Project URL과 Publishable Key를 입력해 주세요.', true);
+        return;
+      }
+      const payload = { url: cfg.url, key: cfg.key, userKey: cfg.userKey || 'default-user' };
+      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))))
+        .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
+      const base = `${window.location.origin}${window.location.pathname}${window.location.search}`;
+      const shareUrl = `${base}#cloud=${encoded}`;
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(shareUrl)
+          .then(() => showToast('모바일 연결 링크를 복사했습니다.'))
+          .catch(() => fallbackCopy(shareUrl, '모바일 연결 링크를 복사했습니다.'));
+      } else {
+        fallbackCopy(shareUrl, '모바일 연결 링크를 복사했습니다.');
+      }
+      setCloudStatus('📱 <strong>모바일 연결 링크가 복사되었습니다!</strong><br><span class="text-[11px]">카카오톡 나에게 보내기 등으로 링크를 전송해 모바일에서 열면 별도 입력 없이 바로 동기화됩니다.</span>');
+    });
 
     document.getElementById('saveAndSyncCloudBtn').addEventListener('click', async () => {
       readCloudInputsAndSave();
@@ -3170,11 +3196,56 @@ create policy "Allow anon all" on public.news_app_state
       }
     });
 
+    // URL 해시(#cloud=...)로 전달된 클라우드 설정 자동 적용 (모바일 원클릭 연결용)
+    (function applyCloudHashIfPresent() {
+      try {
+        const hash = window.location.hash || '';
+        if (!hash.startsWith('#cloud=')) return;
+        const b64 = hash.slice(7).replace(/-/g, '+').replace(/_/g, '/');
+        const pad = b64 + '='.repeat((4 - b64.length % 4) % 4);
+        const parsed = JSON.parse(decodeURIComponent(escape(atob(pad))));
+        if (parsed && parsed.url && parsed.key) {
+          saveCloudConfig({
+            url: normalizeSupabaseUrl(parsed.url),
+            key: String(parsed.key).trim(),
+            userKey: String(parsed.userKey || '').trim() || 'default-user'
+          });
+          if (window.history && window.history.replaceState) {
+            window.history.replaceState(null, '', window.location.pathname + window.location.search);
+          }
+          setTimeout(() => showToast('모바일 클라우드가 자동 연결되었습니다!'), 300);
+        }
+      } catch (e) {}
+    })();
+
     // 초기 렌더링 및 클라우드 설정 시 자동 동기화
     renderApp();
-    if (getCloudConfig().url && getCloudConfig().key) {
+    let lastAutoPullAt = 0;
+    function triggerAutoPullIfReady() {
+      const cfg = getCloudConfig();
+      if (!cfg.url || !cfg.key) return;
+      if (syncDebounceTimer) return;
+      const active = document.activeElement;
+      if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA')) return;
+      const now = Date.now();
+      if (now - lastAutoPullAt < 4000) return;
+      lastAutoPullAt = now;
       pullStateFromSupabase(true);
     }
+
+    if (getCloudConfig().url && getCloudConfig().key) {
+      lastAutoPullAt = Date.now();
+      pullStateFromSupabase(true);
+    }
+
+    document.addEventListener('visibilitychange', () => {
+      if (document.visibilityState === 'visible') {
+        triggerAutoPullIfReady();
+      }
+    });
+    window.addEventListener('focus', () => {
+      triggerAutoPullIfReady();
+    });
   </script>
 </body>
 </html>
