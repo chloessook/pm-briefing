@@ -238,7 +238,7 @@
   </div>
 
   <!-- 클라우드 동기화 설정 모달 (Supabase REST + JSON 백업/복원) -->
-  <div id="cloudModal" role="dialog" aria-modal="true" aria-label="클라우드 동기화 설정" class="fixed inset-0 z-40 hidden bg-slate-900/45 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="cloudModal" role="dialog" aria-modal="true" aria-label="클라우드 동기화 설정" class="fixed inset-0 z-50 hidden bg-slate-900/45 backdrop-blur-sm flex items-center justify-center p-4">
     <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-lg max-h-[88vh] overflow-y-auto p-5 sm:p-6 shadow-2xl">
       <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
         <div>
@@ -293,6 +293,33 @@ create policy "Allow anon all" on public.news_app_state
           </div>
         </details>
 
+        <!-- AI 토론 설정 (Gemini API) -->
+        <div class="pt-3 border-t border-slate-100 space-y-2.5">
+          <div>
+            <h3 class="text-xs font-bold text-slate-800">🤖 AI 토론 설정 (Gemini API)</h3>
+            <p class="text-[11px] text-slate-500 mt-0.5">Google AI Studio에서 발급한 무료 API 키를 입력하면 토론 시 실제 Gemini AI가 기사와 대화 맥락을 읽고 답변합니다.</p>
+          </div>
+          <div>
+            <label for="geminiKeyInput" class="block text-xs font-semibold text-slate-700 mb-1">Gemini API Key</label>
+            <input id="geminiKeyInput" type="password" autocomplete="off" placeholder="AIza..." class="w-full text-sm border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-slate-900" />
+          </div>
+          <div>
+            <label for="geminiModelSelect" class="block text-xs font-semibold text-slate-700 mb-1">AI 모델</label>
+            <select id="geminiModelSelect" class="w-full text-sm border border-slate-200 rounded-xl px-3 py-2 bg-white focus:outline-none focus:border-slate-900">
+              <option value="gemini-2.5-flash">gemini-2.5-flash (추천 · 빠름)</option>
+              <option value="gemini-2.5-pro">gemini-2.5-pro (심층 분석)</option>
+              <option value="gemini-2.0-flash">gemini-2.0-flash (경량)</option>
+            </select>
+          </div>
+          <div class="flex flex-wrap items-center gap-2">
+            <button id="saveGeminiBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">AI 키 저장</button>
+            <button id="testGeminiBtn" type="button" class="px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-medium text-slate-700 transition">AI 연결 테스트</button>
+          </div>
+          <div id="geminiStatusBox" class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-[11px] text-slate-600 leading-relaxed">
+            미설정 · 키를 입력하지 않으면 기본 PM 템플릿으로 답변합니다.
+          </div>
+        </div>
+
         <!-- JSON 수동 백업/복원 -->
         <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 flex-wrap">
           <span class="text-xs font-semibold text-slate-600">로컬 백업 · 복원</span>
@@ -308,36 +335,36 @@ create policy "Allow anon all" on public.news_app_state
     </div>
   </div>
 
-  <!-- AI 토론 ('이 항목으로 대화') 모달 -->
-  <div id="discussModal" role="dialog" aria-modal="true" aria-label="이 항목으로 대화" class="fixed inset-0 z-40 hidden bg-slate-900/45 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-2xl max-h-[86vh] flex flex-col shadow-2xl overflow-hidden">
-      <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
-        <div class="min-w-0 pr-3">
-          <span class="inline-block text-[11px] font-bold uppercase tracking-wider text-indigo-600 mb-0.5">PM Peer Discussion</span>
+  <!-- AI 토론 ('이 항목으로 대화') 팝업 (모바일: 전체 화면 팝업 / 데스크톱: 모달) -->
+  <div id="discussModal" role="dialog" aria-modal="true" aria-label="이 항목으로 대화" class="fixed inset-0 z-40 hidden bg-slate-900/45 sm:backdrop-blur-sm flex items-stretch sm:items-center justify-center p-0 sm:p-4">
+    <div class="bg-white border-0 sm:border sm:border-slate-200 rounded-none sm:rounded-2xl w-full max-w-2xl h-[100dvh] sm:h-auto sm:max-h-[86vh] flex flex-col shadow-2xl overflow-hidden">
+      <div class="flex items-center justify-between gap-2 px-4 py-3 sm:px-5 sm:py-4 border-b border-slate-100 shrink-0">
+        <div class="min-w-0 flex-1 pr-2">
+          <span class="inline-block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-indigo-600 mb-0.5">PM Peer Discussion</span>
           <h2 id="discussModalTitle" class="text-sm sm:text-base font-bold text-slate-900 truncate">이 항목으로 대화</h2>
         </div>
-        <div class="flex items-center gap-2 shrink-0">
-          <button id="saveDiscussToNotesBtn" type="button" class="px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold transition">내 노트에 저장</button>
-          <button id="closeDiscussModalBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50">닫기</button>
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
+          <button id="saveDiscussToNotesBtn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold transition whitespace-nowrap">내 노트에 저장</button>
+          <button id="closeDiscussModalBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50 whitespace-nowrap">닫기</button>
         </div>
       </div>
 
-      <!-- 기사 PM 포인트 컨텍스트 & 토론 시작 문장 복사 -->
-      <div id="discussContextBox" class="px-5 py-3 bg-slate-50 border-b border-slate-100 text-xs text-slate-700 leading-relaxed space-y-2"></div>
+      <!-- 기사 PM 포인트 컨텍스트 & 토론 시작 문장 복사 (접기/펼치기 지원) -->
+      <div id="discussContextBox" class="px-4 py-2.5 sm:px-5 sm:py-3 bg-slate-50 border-b border-slate-100 text-xs text-slate-700 leading-relaxed space-y-2 shrink-0"></div>
 
       <!-- 대화 로그 -->
-      <div id="discussMessages" class="p-5 overflow-y-auto space-y-3.5 flex-1 bg-white"></div>
+      <div id="discussMessages" class="p-4 sm:p-5 overflow-y-auto space-y-3.5 flex-1 min-h-0 bg-white"></div>
 
       <!-- 빠른 질문 칩 & 입력창 -->
-      <div class="p-4 border-t border-slate-100 bg-slate-50/70 space-y-2.5">
+      <div class="p-3 sm:p-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] border-t border-slate-100 bg-slate-50/70 space-y-2 shrink-0">
         <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
           <button type="button" data-prompt-chip="우리 제품 로드맵에 적용할 때 가장 먼저 검증할 핵심 지표(KPI)와 가드레일 지표는?" class="prompt-chip shrink-0 px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-slate-400 text-[11px] font-medium text-slate-700">핵심 KPI·가드레일 설계</button>
           <button type="button" data-prompt-chip="이 전략을 도입할 때 예상되는 UX 마찰과 반론(리스크)을 짚어줘." class="prompt-chip shrink-0 px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-slate-400 text-[11px] font-medium text-slate-700">UX 마찰·리스크 점검</button>
           <button type="button" data-prompt-chip="2주짜리 MVP 실험으로 작게 검증한다면 어떤 스펙으로 자를까?" class="prompt-chip shrink-0 px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-slate-400 text-[11px] font-medium text-slate-700">2주 MVP 실험 스펙</button>
         </div>
-        <form id="discussForm" class="flex items-center gap-2">
-          <input id="discussInput" type="text" placeholder="PM 관점의 질문이나 내 의견을 입력하세요..." class="flex-1 text-sm bg-white border border-slate-200 rounded-xl px-3.5 py-2.5 focus:outline-none focus:border-slate-900" />
-          <button type="submit" class="px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold shrink-0">전송</button>
+        <form id="discussForm" class="flex items-center gap-2 w-full">
+          <input id="discussInput" type="text" placeholder="PM 관점의 질문이나 내 의견을 입력하세요..." class="flex-1 min-w-0 w-full text-sm bg-white border border-slate-200 rounded-xl px-3 sm:px-3.5 py-2.5 focus:outline-none focus:border-slate-900" />
+          <button id="discussSubmitBtn" type="submit" class="px-3.5 sm:px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-50 text-white text-sm font-semibold shrink-0 whitespace-nowrap">전송</button>
         </form>
       </div>
     </div>
@@ -933,7 +960,8 @@ create policy "Allow anon all" on public.news_app_state
       scrollPositions: {},
       discussArticleId: null,
       discussDraftMessages: [],
-      discussSessionSeq: 0
+      discussSessionSeq: 0,
+      discussLoading: false
     };
 
     function getLocalDateStr(d = new Date()) {
@@ -1800,8 +1828,16 @@ create policy "Allow anon all" on public.news_app_state
                               <button type="button" data-delete-discussion="${d.id}" class="text-rose-500 hover:underline text-xs">삭제</button>
                             </div>
                             ${(d.pmPoint || g.pmPoint) ? `
-                              <div data-annotatable="true" data-article-id="${g.articleId}" data-block-key="disc_pm_${d.id}" class="rounded-xl bg-blue-50 border border-blue-100 p-3.5 text-xs sm:text-sm text-slate-800 leading-relaxed">
-                                ${renderAnnotatedText(d.pmPoint || g.pmPoint, g.articleId, `disc_pm_${d.id}`)}
+                              <div class="rounded-xl bg-blue-50 border border-blue-100 px-3.5 py-2.5">
+                                <div class="flex items-center justify-between gap-2">
+                                  <span class="text-[11px] font-bold text-teal-800">💡 PM 포인트</span>
+                                  <button type="button" data-toggle-note-pm="notePm_${d.id}" class="text-[11px] font-semibold text-blue-700 hover:underline px-1.5 py-0.5 rounded">
+                                    ${window.innerWidth < 640 ? '펼치기 ▾' : '접기 ▴'}
+                                  </button>
+                                </div>
+                                <div id="notePm_${d.id}" data-annotatable="true" data-article-id="${g.articleId}" data-block-key="disc_pm_${d.id}" class="${window.innerWidth < 640 ? 'hidden ' : ''}mt-1.5 text-xs sm:text-sm text-slate-800 leading-relaxed">
+                                  ${renderAnnotatedText(d.pmPoint || g.pmPoint, g.articleId, `disc_pm_${d.id}`)}
+                                </div>
                               </div>
                             ` : ''}
                             <div class="space-y-3">
@@ -2291,7 +2327,15 @@ create policy "Allow anon all" on public.news_app_state
         renderApp();
         setTimeout(() => {
           const parts = targetAnn.blockKey.split('_');
-          if (parts.length >= 3 && parts[1] !== 'pm') {
+          if (parts.length >= 3 && parts[1] === 'pm') {
+            const discId = parts.slice(2).join('_');
+            const pmEl = document.getElementById(`notePm_${discId}`);
+            if (pmEl && pmEl.classList.contains('hidden')) {
+              pmEl.classList.remove('hidden');
+              const pmToggleBtn = document.querySelector(`[data-toggle-note-pm="notePm_${discId}"]`);
+              if (pmToggleBtn) pmToggleBtn.textContent = '접기 ▴';
+            }
+          } else if (parts.length >= 3) {
             const discId = parts.slice(1, -1).join('_');
             const moreEl = document.getElementById(`discMore_${discId}`);
             if (moreEl && moreEl.classList.contains('hidden')) {
@@ -2337,21 +2381,37 @@ create policy "Allow anon all" on public.news_app_state
       if (!article) return;
 
       uiState.discussSessionSeq += 1;
+      uiState.discussLoading = false;
       uiState.discussArticleId = articleId;
       const cat = article.pmCategory || classifyPmCategory(article.pmPoint, article.title);
       const starterSentence = `[${cat}] ${article.pmPoint} — (${article.title}, ${article.source}, ${article.date}${article.url ? ', ' + article.url : ''})`;
+      const isMobileView = window.innerWidth < 640;
+      const cfg = getCloudConfig();
+      const hasAiKey = !!(cfg.geminiKey && cfg.geminiKey.trim());
       document.getElementById('discussModalTitle').textContent = article.title;
       document.getElementById('discussContextBox').innerHTML = `
-        <div class="flex items-center gap-2 text-[11px] text-slate-500 flex-wrap">
-          <span class="px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 font-semibold">${escapeHtml(cat)}</span>
-          <span>${escapeHtml(article.date)}</span>
-          <span>·</span>
-          <span>${escapeHtml(article.source)}</span>
+        <div class="flex items-center justify-between gap-2 text-[11px] text-slate-500">
+          <div class="flex items-center gap-1.5 flex-wrap min-w-0">
+            <span class="px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 font-semibold">${escapeHtml(cat)}</span>
+            <span>${escapeHtml(article.date)}</span>
+            <span>·</span>
+            <span class="truncate">${escapeHtml(article.source)}</span>
+          </div>
+          <div class="flex items-center gap-1.5 shrink-0">
+            <button id="openAiSettingFromDiscussBtn" type="button" class="px-2 py-0.5 rounded-md border text-[11px] font-semibold transition ${hasAiKey ? 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100' : 'border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100'}">
+              ${hasAiKey ? '🤖 Gemini' : '⚙️ AI 키 설정'}
+            </button>
+            <button id="toggleDiscussPmBtn" type="button" class="px-2 py-0.5 rounded-md border border-slate-200 bg-white hover:bg-slate-100 text-[11px] font-semibold text-slate-700">
+              ${isMobileView ? 'PM 포인트 ▾' : 'PM 포인트 ▴'}
+            </button>
+          </div>
         </div>
-        <div><strong class="text-teal-800">PM 포인트:</strong> ${escapeHtml(article.pmPoint)}</div>
-        <div class="flex items-center justify-between gap-2 pt-1">
-          <button id="copyStarterBtn" type="button" data-starter="${escapeHtml(starterSentence)}" class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-[11px] font-semibold text-slate-700">문장 복사</button>
-          <button id="clearDiscussBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-medium text-rose-600 hover:bg-rose-50">대화 지우기</button>
+        <div id="discussPmBody" class="${isMobileView ? 'hidden ' : ''}space-y-2">
+          <div><strong class="text-teal-800">PM 포인트:</strong> ${escapeHtml(article.pmPoint)}</div>
+          <div class="flex items-center justify-between gap-2 pt-0.5">
+            <button id="copyStarterBtn" type="button" data-starter="${escapeHtml(starterSentence)}" class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-[11px] font-semibold text-slate-700">문장 복사</button>
+            <button id="clearDiscussBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-medium text-rose-600 hover:bg-rose-50">대화 지우기</button>
+          </div>
         </div>
       `;
 
@@ -2377,7 +2437,7 @@ create policy "Allow anon all" on public.news_app_state
       const artId = uiState.discussArticleId || '';
       const existingDisc = appState.discussions.find(d => d.articleId === artId);
       const discId = existingDisc ? existingDisc.id : 'draft';
-      box.innerHTML = uiState.discussDraftMessages.map((m, idx) => {
+      const htmlParts = uiState.discussDraftMessages.map((m, idx) => {
         const bKey = `disc_${discId}_${idx}`;
         const msgHtml = existingDisc ? renderAnnotatedText(m.text, artId, bKey) : escapeHtml(m.text);
         if (m.role === 'user') {
@@ -2392,8 +2452,135 @@ create policy "Allow anon all" on public.news_app_state
             <div data-annotatable="true" data-article-id="${artId}" data-block-key="${bKey}" class="max-w-[86%] rounded-2xl rounded-bl-sm bg-slate-100 text-slate-800 px-4 py-3 text-sm leading-relaxed whitespace-pre-line">${msgHtml}</div>
           </div>
         `;
-      }).join('');
+      });
+      if (uiState.discussLoading) {
+        htmlParts.push(`
+          <div class="flex justify-start">
+            <div class="rounded-2xl rounded-bl-sm bg-slate-100 text-slate-500 px-4 py-3 text-xs sm:text-sm animate-pulse">AI PM이 답변을 작성하는 중...</div>
+          </div>
+        `);
+      }
+      box.innerHTML = htmlParts.join('');
       box.scrollTop = box.scrollHeight;
+      const submitBtn = document.getElementById('discussSubmitBtn');
+      if (submitBtn) submitBtn.disabled = !!uiState.discussLoading;
+    }
+
+    async function callGeminiDiscussionApi(article, messages) {
+      const cfg = getCloudConfig();
+      const apiKey = (cfg.geminiKey || '').trim();
+      const model = (cfg.geminiModel || 'gemini-2.5-flash').trim();
+      if (!apiKey) {
+        return { usedApi: false, text: generatePmPeerReply(article, messages[messages.length - 1]?.text || '') };
+      }
+
+      const bodyParas = (article.paragraphsKo && article.paragraphsKo.length)
+        ? article.paragraphsKo
+        : (article.paragraphs || article.paragraphsEn || []);
+      const articleContext = [
+        `제목: ${article.title}${article.titleKo ? ' (' + article.titleKo + ')' : ''}`,
+        `매체/날짜: ${article.source} · ${article.date}`,
+        `PM 포인트: ${article.pmPoint}`,
+        article.summaryKo || article.summary ? `요약: ${article.summaryKo || article.summary}` : '',
+        bodyParas.length ? `본문 발췌:\n${bodyParas.slice(0, 4).join('\n')}` : ''
+      ].filter(Boolean).join('\n');
+
+      const systemText = [
+        '당신은 경험 많은 시니어 프로덕트 매니저(PM) 동료입니다.',
+        '사용자와 아래 뉴스 기사의 PM 시사점에 대해 실무적이고 구체적인 토론을 진행하세요.',
+        '답변은 한국어로 작성하고, 핵심을 구조화(불릿/번호)하되 너무 장황하지 않게 3~6단락 이내로 명확하게 답하세요.',
+        '필요하면 사용자 제품 맥락을 되묻는 짧은 후속 질문 1개로 마무리하세요.',
+        '',
+        '[기사 정보]',
+        articleContext
+      ].join('\n');
+
+      // Gemini contents는 첫 메시지가 user여야 하며 동일 role 연속 시 병합
+      const firstUserIdx = messages.findIndex(m => m.role === 'user');
+      const slice = firstUserIdx >= 0 ? messages.slice(firstUserIdx) : messages;
+      const contents = [];
+      for (const m of slice) {
+        const role = m.role === 'user' ? 'user' : 'model';
+        const txt = String(m.text || '').trim();
+        if (!txt) continue;
+        if (contents.length && contents[contents.length - 1].role === role) {
+          contents[contents.length - 1].parts[0].text += '\n\n' + txt;
+        } else {
+          contents.push({ role, parts: [{ text: txt }] });
+        }
+      }
+
+      const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(apiKey)}`;
+      const res = await fetch(url, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          systemInstruction: { parts: [{ text: systemText }] },
+          contents,
+          generationConfig: {
+            temperature: 0.7,
+            maxOutputTokens: 1024
+          }
+        })
+      });
+
+      if (!res.ok) {
+        let errMsg = `HTTP ${res.status}`;
+        try {
+          const errJson = await res.json();
+          if (errJson?.error?.message) errMsg = errJson.error.message;
+        } catch (e) {}
+        throw new Error(errMsg);
+      }
+
+      const data = await res.json();
+      const replyText = data?.candidates?.[0]?.content?.parts?.map(p => p.text || '').join('').trim();
+      if (!replyText) {
+        throw new Error('AI 응답이 비어 있습니다. 다시 시도해 주세요.');
+      }
+      return { usedApi: true, text: replyText };
+    }
+
+    function setGeminiStatus(html, isError = false) {
+      const box = document.getElementById('geminiStatusBox');
+      if (!box) return;
+      box.className = isError
+        ? 'rounded-xl bg-rose-50 border border-rose-200 px-3 py-2 text-[11px] text-rose-700 leading-relaxed'
+        : 'rounded-xl bg-emerald-50 border border-emerald-200 px-3 py-2 text-[11px] text-emerald-800 leading-relaxed';
+      box.innerHTML = html;
+    }
+
+    async function testGeminiConnection() {
+      const cfg = readCloudInputsAndSave();
+      if (!cfg.geminiKey) {
+        setGeminiStatus('Gemini API Key를 먼저 입력해 주세요.', true);
+        return;
+      }
+      setGeminiStatus('⏳ Gemini API 연결을 확인하는 중입니다...');
+      try {
+        const model = cfg.geminiModel || 'gemini-2.5-flash';
+        const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(cfg.geminiKey)}`;
+        const res = await fetch(url, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({
+            contents: [{ role: 'user', parts: [{ text: '연결 테스트입니다. "연결 성공"이라고만 답해 주세요.' }] }],
+            generationConfig: { maxOutputTokens: 32 }
+          })
+        });
+        if (!res.ok) {
+          let errMsg = `HTTP ${res.status}`;
+          try {
+            const errJson = await res.json();
+            if (errJson?.error?.message) errMsg = errJson.error.message;
+          } catch (e) {}
+          throw new Error(errMsg);
+        }
+        setGeminiStatus(`✅ <strong>Gemini 연결 성공!</strong> (<code>${escapeHtml(model)}</code>) 이제 토론에서 실제 AI가 답변합니다.`);
+        showToast('Gemini AI 연결 성공!');
+      } catch (err) {
+        setGeminiStatus(`❌ <strong>연결 실패:</strong> ${escapeHtml(err.message)}`, true);
+      }
     }
 
     function generatePmPeerReply(article, userQuestion) {
@@ -2985,6 +3172,17 @@ create policy "Allow anon all" on public.news_app_state
         return;
       }
 
+      // 내 기록 탭에서 PM 포인트 접기/펼치기
+      const toggleNotePmBtn = e.target.closest('[data-toggle-note-pm]');
+      if (toggleNotePmBtn) {
+        const targetEl = document.getElementById(toggleNotePmBtn.dataset.toggleNotePm);
+        if (targetEl) {
+          const isHidden = targetEl.classList.toggle('hidden');
+          toggleNotePmBtn.textContent = isHidden ? '펼치기 ▾' : '접기 ▴';
+        }
+        return;
+      }
+
       // 내 기록 탭에서 나머지 대화 펼치기/접기
       const toggleMoreBtn = e.target.closest('[data-toggle-disc-more]');
       if (toggleMoreBtn) {
@@ -3099,6 +3297,19 @@ create policy "Allow anon all" on public.news_app_state
     });
 
     document.getElementById('discussContextBox').addEventListener('click', (e) => {
+      if (e.target.closest('#openAiSettingFromDiscussBtn')) {
+        openCloudModal(true);
+        return;
+      }
+      const togglePmBtn = e.target.closest('#toggleDiscussPmBtn');
+      if (togglePmBtn) {
+        const pmBody = document.getElementById('discussPmBody');
+        if (pmBody) {
+          const isHidden = pmBody.classList.toggle('hidden');
+          togglePmBtn.textContent = isHidden ? 'PM 포인트 ▾' : 'PM 포인트 ▴';
+        }
+        return;
+      }
       const copyBtn = e.target.closest('#copyStarterBtn');
       if (copyBtn) {
         const txt = copyBtn.dataset.starter || '';
@@ -3113,7 +3324,9 @@ create policy "Allow anon all" on public.news_app_state
       }
       if (e.target.closest('#clearDiscussBtn')) {
         if (!uiState.discussArticleId) return;
+        if (!window.confirm('대화 내용을 정말 지우시겠습니까? 지운 대화는 복구할 수 없습니다.')) return;
         uiState.discussSessionSeq += 1;
+        uiState.discussLoading = false;
         const art = appState.articles.find(a => a.id === uiState.discussArticleId);
         uiState.discussDraftMessages = art ? [{
           role: 'ai',
@@ -3132,28 +3345,84 @@ create policy "Allow anon all" on public.news_app_state
       }
     });
 
-    // 클라우드 설정 모달 이벤트
-    document.getElementById('openCloudModalBtn').addEventListener('click', () => {
+    // 클라우드 & AI 설정 모달 이벤트
+    function openCloudModal(focusGemini = false) {
       const cfg = getCloudConfig();
       document.getElementById('sbUrlInput').value = cfg.url || '';
       document.getElementById('sbKeyInput').value = cfg.key || '';
       document.getElementById('sbUserKeyInput').value = cfg.userKey || '';
+      document.getElementById('geminiKeyInput').value = cfg.geminiKey || '';
+      document.getElementById('geminiModelSelect').value = cfg.geminiModel || 'gemini-2.5-flash';
+      if (cfg.geminiKey) {
+        setGeminiStatus(`✅ Gemini API 키가 저장되어 있습니다. (<code>${escapeHtml(cfg.geminiModel || 'gemini-2.5-flash')}</code>)`);
+      } else {
+        const gBox = document.getElementById('geminiStatusBox');
+        if (gBox) {
+          gBox.className = 'rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-[11px] text-slate-600 leading-relaxed';
+          gBox.textContent = '미설정 · 키를 입력하지 않으면 기본 PM 템플릿으로 답변합니다.';
+        }
+      }
       document.getElementById('cloudModal').classList.remove('hidden');
+      if (focusGemini) {
+        setTimeout(() => {
+          const gInput = document.getElementById('geminiKeyInput');
+          if (gInput) {
+            gInput.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            gInput.focus();
+          }
+        }, 60);
+      }
+    }
+
+    document.getElementById('openCloudModalBtn').addEventListener('click', () => {
+      openCloudModal(false);
     });
     document.getElementById('closeCloudModalBtn').addEventListener('click', () => {
       document.getElementById('cloudModal').classList.add('hidden');
+      // 토론 팝업이 열려 있으면 AI 상태 배지 즉시 갱신
+      const aiBtn = document.getElementById('openAiSettingFromDiscussBtn');
+      if (aiBtn) {
+        const hasAiKey = !!(getCloudConfig().geminiKey || '').trim();
+        aiBtn.textContent = hasAiKey ? '🤖 Gemini' : '⚙️ AI 키 설정';
+        aiBtn.className = `px-2 py-0.5 rounded-md border text-[11px] font-semibold transition ${hasAiKey ? 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100' : 'border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100'}`;
+      }
     });
 
     function readCloudInputsAndSave() {
+      const prev = getCloudConfig();
       const cfg = {
+        ...prev,
         url: normalizeSupabaseUrl(document.getElementById('sbUrlInput').value),
         key: document.getElementById('sbKeyInput').value.trim(),
-        userKey: document.getElementById('sbUserKeyInput').value.trim() || 'default-user'
+        userKey: document.getElementById('sbUserKeyInput').value.trim() || 'default-user',
+        geminiKey: (document.getElementById('geminiKeyInput')?.value || '').trim(),
+        geminiModel: (document.getElementById('geminiModelSelect')?.value || 'gemini-2.5-flash').trim()
       };
       document.getElementById('sbUrlInput').value = cfg.url;
       saveCloudConfig(cfg);
       return cfg;
     }
+
+    document.getElementById('saveGeminiBtn').addEventListener('click', () => {
+      const cfg = readCloudInputsAndSave();
+      if (cfg.geminiKey) {
+        setGeminiStatus(`✅ <strong>저장 완료!</strong> (<code>${escapeHtml(cfg.geminiModel)}</code>) 이제 토론에서 실제 Gemini AI가 답변합니다.`);
+        showToast('Gemini AI 키를 저장했습니다.');
+      } else {
+        setGeminiStatus('Gemini API 키가 비워졌습니다. 기본 PM 템플릿으로 동작합니다.');
+        showToast('Gemini AI 키를 해제했습니다.');
+      }
+      const aiBtn = document.getElementById('openAiSettingFromDiscussBtn');
+      if (aiBtn) {
+        const hasAiKey = !!cfg.geminiKey;
+        aiBtn.textContent = hasAiKey ? '🤖 Gemini' : '⚙️ AI 키 설정';
+        aiBtn.className = `px-2 py-0.5 rounded-md border text-[11px] font-semibold transition ${hasAiKey ? 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100' : 'border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100'}`;
+      }
+    });
+
+    document.getElementById('testGeminiBtn').addEventListener('click', async () => {
+      await testGeminiConnection();
+    });
 
     document.getElementById('copySqlBtn').addEventListener('click', () => {
       const sql = document.getElementById('supabaseSqlCode').textContent;
@@ -3187,7 +3456,13 @@ create policy "Allow anon all" on public.news_app_state
         return;
       }
       pushStateToSupabase(true);
-      const payload = { url: cfg.url, key: cfg.key, userKey: cfg.userKey || 'default-user' };
+      const payload = {
+        url: cfg.url,
+        key: cfg.key,
+        userKey: cfg.userKey || 'default-user',
+        geminiKey: cfg.geminiKey || '',
+        geminiModel: cfg.geminiModel || 'gemini-2.5-flash'
+      };
       const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))))
         .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
       const base = window.location.href.split('#')[0];
@@ -3277,6 +3552,7 @@ create policy "Allow anon all" on public.news_app_state
     // AI 토론 모달 이벤트
     document.getElementById('closeDiscussModalBtn').addEventListener('click', () => {
       uiState.discussSessionSeq += 1;
+      uiState.discussLoading = false;
       document.getElementById('discussModal').classList.add('hidden');
     });
     document.querySelectorAll('.prompt-chip').forEach(chip => {
@@ -3311,8 +3587,9 @@ create policy "Allow anon all" on public.news_app_state
       return record;
     }
 
-    document.getElementById('discussForm').addEventListener('submit', (e) => {
+    document.getElementById('discussForm').addEventListener('submit', async (e) => {
       e.preventDefault();
+      if (uiState.discussLoading) return;
       const input = document.getElementById('discussInput');
       const text = input.value.trim();
       if (!text || !uiState.discussArticleId) return;
@@ -3325,16 +3602,30 @@ create policy "Allow anon all" on public.news_app_state
 
       uiState.discussDraftMessages.push({ role: 'user', text });
       input.value = '';
+      uiState.discussLoading = true;
       renderDiscussMessages();
       persistCurrentDiscussion(false);
 
-      setTimeout(() => {
+      try {
+        const result = await callGeminiDiscussionApi(article, uiState.discussDraftMessages);
         if (uiState.discussSessionSeq !== seqAtSend || uiState.discussArticleId !== targetArtId) return;
-        const reply = generatePmPeerReply(article, text);
-        uiState.discussDraftMessages.push({ role: 'ai', text: reply });
+        uiState.discussLoading = false;
+        const replyText = result.usedApi
+          ? result.text
+          : `${result.text}\n\n(※ 실제 AI 답변을 받으려면 상단 "⚙️ AI 키 설정"에서 Gemini API 키를 입력해 주세요.)`;
+        uiState.discussDraftMessages.push({ role: 'ai', text: replyText });
         renderDiscussMessages();
         persistCurrentDiscussion(false);
-      }, 250);
+      } catch (err) {
+        if (uiState.discussSessionSeq !== seqAtSend || uiState.discussArticleId !== targetArtId) return;
+        uiState.discussLoading = false;
+        uiState.discussDraftMessages.push({
+          role: 'ai',
+          text: `⚠️ Gemini AI 호출에 실패했습니다: ${err.message}\n\n상단 "⚙️ AI 키 설정"에서 API 키와 모델을 확인해 주세요.`
+        });
+        renderDiscussMessages();
+        showToast('AI 호출 오류가 발생했습니다.');
+      }
     });
 
     document.getElementById('saveDiscussToNotesBtn').addEventListener('click', () => {
@@ -3428,14 +3719,18 @@ create policy "Allow anon all" on public.news_app_state
         const b64 = hash.slice(7).replace(/-/g, '+').replace(/_/g, '/');
         const pad = b64 + '='.repeat((4 - b64.length % 4) % 4);
         const parsed = JSON.parse(decodeURIComponent(escape(atob(pad))));
-        if (parsed && parsed.url && parsed.key) {
+        if (parsed && ((parsed.url && parsed.key) || parsed.geminiKey)) {
+          const prev = getCloudConfig();
           saveCloudConfig({
-            url: normalizeSupabaseUrl(parsed.url),
-            key: String(parsed.key).trim(),
-            userKey: String(parsed.userKey || '').trim() || 'default-user'
+            ...prev,
+            url: parsed.url ? normalizeSupabaseUrl(parsed.url) : (prev.url || ''),
+            key: parsed.key ? String(parsed.key).trim() : (prev.key || ''),
+            userKey: String(parsed.userKey || prev.userKey || '').trim() || 'default-user',
+            geminiKey: parsed.geminiKey ? String(parsed.geminiKey).trim() : (prev.geminiKey || ''),
+            geminiModel: parsed.geminiModel ? String(parsed.geminiModel).trim() : (prev.geminiModel || 'gemini-2.5-flash')
           });
           // 다른 브라우저로 열기(예: 카카오톡 -> 크롬) 시에도 설정이 유지되도록 #cloud= 해시를 유지함
-          setTimeout(() => showToast('모바일 클라우드가 자동 연결되었습니다!'), 300);
+          setTimeout(() => showToast('모바일 클라우드·AI 설정이 자동 연결되었습니다!'), 300);
         }
       } catch (e) {}
     })();
