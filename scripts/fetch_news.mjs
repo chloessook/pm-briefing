@@ -45,7 +45,9 @@ const PM_CATEGORIES = [
 
 const GENERIC_FALLBACK_PATTERNS = [
   '어떤 영향을 미치는지 검토해 보세요',
-  '어떻게 적용할 수 있을지 검토해 보세요'
+  '어떻게 적용할 수 있을지 검토해 보세요',
+  '이슈와 관련해 타겟 고객의 의사결정 병목',
+  '사례를 참고해 유사 기능의 사용자 마찰 구간을 줄이고'
 ];
 
 function isGenericPmPoint(text) {
@@ -129,7 +131,7 @@ async function callGeminiJson(prompt, maxTokens = 8192) {
     return null;
   }
 
-  const modelsToTry = [GEMINI_MODEL, 'gemini-2.0-flash'].filter((v, i, a) => v && a.indexOf(v) === i);
+  const modelsToTry = [GEMINI_MODEL, 'gemini-2.5-flash-lite'].filter((v, i, a) => v && a.indexOf(v) === i);
 
   for (const model of modelsToTry) {
     const url = `https://generativelanguage.googleapis.com/v1beta/models/${encodeURIComponent(model)}:generateContent?key=${encodeURIComponent(GEMINI_API_KEY)}`;
@@ -141,13 +143,13 @@ async function callGeminiJson(prompt, maxTokens = 8192) {
         responseMimeType: 'application/json'
       }
     };
-    if (model === 'gemini-2.5-flash') {
+    if (model === 'gemini-2.5-flash' || model === 'gemini-2.5-flash-lite') {
       body.generationConfig.thinkingConfig = { thinkingBudget: 0 };
     }
 
-    for (let attempt = 0; attempt < 2; attempt++) {
+    for (let attempt = 0; attempt < 3; attempt++) {
       const controller = new AbortController();
-      const timer = setTimeout(() => controller.abort(), 60000);
+      const timer = setTimeout(() => controller.abort(), 75000);
       try {
         const res = await fetch(url, {
           method: 'POST',
@@ -164,8 +166,8 @@ async function callGeminiJson(prompt, maxTokens = 8192) {
             if (j?.error?.message) detail += ` - ${j.error.message}`;
           } catch (e) {}
           console.warn(`[Gemini ${model} attempt ${attempt + 1}] ${detail}`);
-          if ((res.status === 429 || res.status === 500 || res.status === 503) && attempt === 0) {
-            await new Promise(r => setTimeout(r, 4000));
+          if ((res.status === 429 || res.status === 500 || res.status === 503) && attempt < 2) {
+            await new Promise(r => setTimeout(r, 5000));
             continue;
           }
           break; // try next fallback model
@@ -206,7 +208,7 @@ function splitSentencesToParas(text, targetCount = 3) {
   return paras.slice(0, 4);
 }
 
-async function enrichMkBatch(pickedMk, todayStr) {
+async function enrichMkBatch(pickedMk, todayStr, idOffset = 0) {
   if (!pickedMk.length) return [];
 
   const inputItems = pickedMk.map(({ item, section }, idx) => ({
@@ -247,7 +249,7 @@ ${JSON.stringify(inputItems, null, 2)}
   return pickedMk.map(({ item, section }, idx) => {
     const ai = aiByIdx.get(idx) || (Array.isArray(aiList) ? aiList[idx] : null);
     const snippet = (item.description || '').slice(0, 1000);
-    const baseId = `mk-${todayStr.replace(/-/g, '')}-${String(idx + 1).padStart(2, '0')}`;
+    const baseId = `mk-${todayStr.replace(/-/g, '')}-${String(idOffset + idx + 1).padStart(2, '0')}`;
     return {
       id: baseId,
       tab: 'mk',
@@ -266,7 +268,7 @@ ${JSON.stringify(inputItems, null, 2)}
   });
 }
 
-async function enrichTechBatch(pickedTech, todayStr) {
+async function enrichTechBatch(pickedTech, todayStr, idOffset = 0) {
   if (!pickedTech.length) return [];
 
   const inputItems = pickedTech.map(({ item, source, section }, idx) => ({
@@ -313,7 +315,7 @@ ${JSON.stringify(inputItems, null, 2)}
     const ai = aiByIdx.get(idx) || (Array.isArray(aiList) ? aiList[idx] : null);
     const snippet = (item.description || '').slice(0, 1200);
     const fallbackEn = splitSentencesToParas(snippet || item.title, 3);
-    const baseId = `tech-${todayStr.replace(/-/g, '')}-${String(idx + 1).padStart(2, '0')}`;
+    const baseId = `tech-${todayStr.replace(/-/g, '')}-${String(idOffset + idx + 1).padStart(2, '0')}`;
     return {
       id: baseId,
       tab: 'tech',
@@ -398,12 +400,24 @@ async function main() {
   const pickedTech = techCandidates.slice(0, MAX_TECH);
   console.log(`Found new candidates -> MK: ${pickedMk.length}, Tech: ${pickedTech.length}`);
 
-  // 2 batched Gemini calls total (1 for MK, 1 for Tech) -> avoids free-tier RPM limits
-  const mkArticles = await enrichMkBatch(pickedMk, todayStr);
+  // 4건씩 소배치 분할 호출 (타임아웃 방지 + 무료 티어 RPM 준수)
+  const mkArticles = [];
+  for (let i = 0; i < pickedMk.length; i += 4) {
+    const chunk = pickedMk.slice(i, i + 4);
+    const part = await enrichMkBatch(chunk, todayStr, i);
+    mkArticles.push(...part);
+    if (GEMINI_API_KEY && i + 4 < pickedMk.length) await new Promise(r => setTimeout(r, 2000));
+  }
   if (GEMINI_API_KEY && pickedMk.length && pickedTech.length) {
     await new Promise(r => setTimeout(r, 2000));
   }
-  const techArticles = await enrichTechBatch(pickedTech, todayStr);
+  const techArticles = [];
+  for (let i = 0; i < pickedTech.length; i += 3) {
+    const chunk = pickedTech.slice(i, i + 3);
+    const part = await enrichTechBatch(chunk, todayStr, i);
+    techArticles.push(...part);
+    if (GEMINI_API_KEY && i + 3 < pickedTech.length) await new Promise(r => setTimeout(r, 2000));
+  }
   const newArticles = [...mkArticles, ...techArticles];
 
   // Merge and prune older than KEEP_DAYS
