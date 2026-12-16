@@ -147,7 +147,7 @@
             <span>★ 북마크만</span>
           </button>
           <button id="updateNowBtn" type="button" class="ed-btn-blue">
-            <span>지금 업데이트</span>
+            <span>동기화</span>
           </button>
           <button id="openAddModalBtn" type="button" class="ed-btn-pill">
             <span>+ 추가</span>
@@ -1624,11 +1624,12 @@ create policy "Allow anon all" on public.news_app_state
           </div>
 
           <article class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
-            <div class="flex items-center gap-2 text-xs text-slate-500 mb-2.5">
+            <div class="flex items-center gap-2 text-xs text-slate-500 mb-2.5 flex-wrap">
               <span class="font-bold text-slate-800">${escapeHtml(article.source)}</span>
               ${article.section ? `<span>·</span><span>${escapeHtml(article.section)}</span>` : ''}
               <span>·</span>
               <span>${escapeHtml(article.date)}</span>
+              ${article.url && /^https?:\/\//i.test(article.url) ? `<span>·</span><a href="${escapeHtml(article.url)}" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-semibold hover:underline">원문 보기 ↗</a>` : ''}
             </div>
 
             <h1 data-annotatable="true" data-article-id="${article.id}" data-block-key="title" class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug ${article.tab === 'tech' && article.titleKo ? 'mb-1.5' : 'mb-5'}">${renderAnnotatedText(article.title, article.id, 'title')}</h1>
@@ -3067,14 +3068,55 @@ create policy "Allow anon all" on public.news_app_state
       renderApp();
     });
 
+    async function loadDailyFeedArticles(silent = true) {
+      if (window.location.protocol === 'file:') return 0;
+      try {
+        const res = await fetch(`./data/articles.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return 0;
+        const data = await res.json();
+        if (!data || !Array.isArray(data.articles) || !data.articles.length) return 0;
+
+        const existingMap = new Map(appState.articles.map(a => [a.id, a]));
+        let addedCount = 0;
+        for (const incoming of data.articles) {
+          if (!incoming || !incoming.id) continue;
+          const prev = existingMap.get(incoming.id);
+          if (!prev) {
+            existingMap.set(incoming.id, enrichArticle(incoming));
+            addedCount += 1;
+          } else {
+            existingMap.set(incoming.id, enrichArticle({
+              ...incoming,
+              read: !!prev.read,
+              bookmarked: !!prev.bookmarked,
+              readUpdatedAt: prev.readUpdatedAt || 0,
+              updatedAt: prev.updatedAt || incoming.updatedAt || 0
+            }));
+          }
+        }
+        if (addedCount > 0) {
+          appState.articles = Array.from(existingMap.values());
+          saveAppState(false);
+          const active = document.activeElement;
+          const isTyping = active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA');
+          if (!isTyping) renderApp();
+          if (!silent) showToast(`새 기사 ${addedCount}건을 불러왔습니다.`);
+        }
+        return addedCount;
+      } catch (e) {
+        return 0;
+      }
+    }
+
     document.getElementById('updateNowBtn').addEventListener('click', async () => {
+      const added = await loadDailyFeedArticles(true);
       const cfg = getCloudConfig();
       if (cfg.url && cfg.key) {
-        showToast('클라우드에서 최신 데이터를 확인 중...');
+        showToast(added > 0 ? `새 기사 ${added}건 반영 · 클라우드 동기화 중...` : '클라우드와 동기화 중...');
         await pullStateFromSupabase(false);
       } else {
         renderApp();
-        showToast('최신 브리핑 상태를 확인했습니다.');
+        showToast(added > 0 ? `새 기사 ${added}건을 불러왔습니다.` : '최신 기사 및 브리핑 상태입니다.');
       }
     });
 
@@ -3860,8 +3902,9 @@ create policy "Allow anon all" on public.news_app_state
       } catch (e) {}
     })();
 
-    // 초기 렌더링 및 클라우드 설정 시 자동 동기화
+    // 초기 렌더링, 일일 자동 기사 피드 로드 및 클라우드 동기화
     renderApp();
+    loadDailyFeedArticles(true);
     let lastAutoPullAt = 0;
     function triggerAutoPullIfReady() {
       const cfg = getCloudConfig();
