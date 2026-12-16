@@ -1011,7 +1011,7 @@ create policy "Allow anon all" on public.news_app_state
           syncDebounceTimer = setTimeout(() => {
             syncDebounceTimer = null;
             pushStateToSupabase(true);
-          }, 1200);
+          }, 500);
         }
       }
     }
@@ -1045,9 +1045,12 @@ create policy "Allow anon all" on public.news_app_state
       } else if (cloudSyncState === 'error') {
         dot.className = 'w-2 h-2 rounded-full bg-rose-500';
         dot.title = '클라우드 연결 오류';
-      } else {
+      } else if (cloudSyncState === 'ok') {
         dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
-        dot.title = cloudSyncState === 'ok' ? '클라우드 동기화 완료' : '클라우드 설정됨';
+        dot.title = '클라우드 동기화 완료';
+      } else {
+        dot.className = 'w-2 h-2 rounded-full bg-blue-400';
+        dot.title = '클라우드 설정됨 (동기화 대기)';
       }
     }
 
@@ -2442,6 +2445,27 @@ create policy "Allow anon all" on public.news_app_state
       }
 
       try {
+        // 1) 먼저 원격 최신 데이터를 받아와 로컬과 병합(다른 기기 데이터 덮어쓰기 방지)
+        const getRes = await fetch(`${cleanUrl}/rest/v1/news_app_state?user_key=eq.${encodeURIComponent(userKey)}&select=payload,updated_at`, {
+          headers: buildSupabaseHeaders(cfg.key)
+        });
+        if (getRes.ok) {
+          const rows = await getRes.json();
+          if (Array.isArray(rows) && rows.length > 0 && rows[0].payload) {
+            const prevScrollY = window.scrollY;
+            appState = mergeRemoteState(rows[0].payload);
+            SafeStore.set(APP_STORAGE_KEY, JSON.stringify(appState));
+            updateFloatingCollectCount();
+            const active = document.activeElement;
+            const isTyping = active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA');
+            if (!isTyping) {
+              renderApp();
+              if (silent && prevScrollY > 0) requestAnimationFrame(() => window.scrollTo(0, prevScrollY));
+            }
+          }
+        }
+
+        // 2) 병합된 최신 상태를 Supabase에 저장
         const res = await fetch(`${cleanUrl}/rest/v1/news_app_state?on_conflict=user_key`, {
           method: 'POST',
           headers: buildSupabaseHeaders(cfg.key, {
@@ -2463,17 +2487,18 @@ create policy "Allow anon all" on public.news_app_state
         cloudSyncState = 'ok';
         updateCloudIndicator();
         const nowStr = new Date().toLocaleTimeString('ko-KR');
+        const annCnt = (appState.annotations || []).length;
+        const memoCnt = (appState.annotations || []).filter(a => a.memo && a.memo.trim()).length;
+        const discCnt = (appState.discussions || []).length;
+        setCloudStatus(`✅ <strong>클라우드 동기화 완료</strong> (${nowStr})<br><span class="text-[11px]">동기화 키: <code>${escapeHtml(userKey)}</code> · 형광펜 ${annCnt}개 · 메모 ${memoCnt}개 · 토론 ${discCnt}개</span>`);
         if (!silent) {
-          setCloudStatus(`✅ <strong>클라우드 동기화 완료</strong> (${nowStr}) · 동기화 키: <code>${escapeHtml(userKey)}</code>`);
           showToast('클라우드에 동기화되었습니다.');
         }
         return true;
       } catch (err) {
         cloudSyncState = 'error';
         updateCloudIndicator();
-        if (!silent) {
-          setCloudStatus(`❌ <strong>동기화 실패:</strong> ${escapeHtml(err.message)}<br><span class="text-[11px]">Supabase에 <code>news_app_state</code> 테이블이 생성되었는지, RLS 정책이 허용되어 있는지 확인해 주세요.</span>`, true);
-        }
+        setCloudStatus(`❌ <strong>동기화 실패:</strong> ${escapeHtml(err.message)}<br><span class="text-[11px]">Supabase에 <code>news_app_state</code> 테이블이 생성되었는지, RLS 정책이 허용되어 있는지 확인해 주세요.</span>`, true);
         return false;
       }
     }
@@ -2518,18 +2543,44 @@ create policy "Allow anon all" on public.news_app_state
           return true;
         }
 
+        const remotePayload = rows[0].payload;
         const prevScrollY = window.scrollY;
-        appState = mergeRemoteState(rows[0].payload);
+        const localAnnCount = (appState.annotations || []).length;
+        const remoteAnnCount = (remotePayload.annotations || []).length;
+        appState = mergeRemoteState(remotePayload);
         saveAppState(false);
-        renderApp();
-        if (silent && prevScrollY > 0) {
-          requestAnimationFrame(() => window.scrollTo(0, prevScrollY));
+        const active = document.activeElement;
+        const isTyping = active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA');
+        if (!isTyping) {
+          renderApp();
+          if (silent && prevScrollY > 0) {
+            requestAnimationFrame(() => window.scrollTo(0, prevScrollY));
+          }
+        }
+
+        // 로컬에만 있던 항목이 병합으로 추가됐으면 원격에도 올려줌
+        if (appState.annotations.length > remoteAnnCount || localAnnCount > remoteAnnCount) {
+          fetch(`${cleanUrl}/rest/v1/news_app_state?on_conflict=user_key`, {
+            method: 'POST',
+            headers: buildSupabaseHeaders(cfg.key, {
+              'Content-Type': 'application/json',
+              'Prefer': 'resolution=merge-duplicates'
+            }),
+            body: JSON.stringify([{
+              user_key: userKey,
+              payload: appState,
+              updated_at: new Date().toISOString()
+            }])
+          }).catch(() => {});
         }
 
         cloudSyncState = 'ok';
         updateCloudIndicator();
+        const annCnt = (appState.annotations || []).length;
+        const memoCnt = (appState.annotations || []).filter(a => a.memo && a.memo.trim()).length;
+        const discCnt = (appState.discussions || []).length;
+        setCloudStatus(`✅ <strong>클라우드 데이터 동기화 완료</strong> (${new Date().toLocaleTimeString('ko-KR')})<br><span class="text-[11px]">동기화 키: <code>${escapeHtml(userKey)}</code> · 형광펜 ${annCnt}개 · 메모 ${memoCnt}개 · 토론 ${discCnt}개</span>`);
         if (!silent) {
-          setCloudStatus(`✅ <strong>클라우드 데이터 불러오기 및 병합 완료</strong> (${new Date().toLocaleTimeString('ko-KR')})`);
           showToast('클라우드에서 최신 데이터를 불러왔습니다.');
         }
         return true;
@@ -3284,6 +3335,11 @@ create policy "Allow anon all" on public.news_app_state
     window.addEventListener('focus', () => {
       triggerAutoPullIfReady();
     });
+    setInterval(() => {
+      if (document.visibilityState === 'visible') {
+        triggerAutoPullIfReady();
+      }
+    }, 15000);
   </script>
 </body>
 </html>
