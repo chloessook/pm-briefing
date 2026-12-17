@@ -1,78 +1,78 @@
 {
-  "updatedAt": "2026-12-17T02:02:25.858Z",
+  "updatedAt": "2026-12-17T03:53:18.640Z",
   "date": "2026-12-17",
   "articles": [
     {
       "id": "mk-20261217-01",
       "tab": "mk",
-      "section": "경제·AI",
+      "section": "종합",
       "source": "매일경제",
       "date": "2026-12-17",
-      "url": "https://www.mk.co.kr/news/economy/12236480",
-      "title": "트럼프 “中에 더 많은 반도체 수출 용의”ㅣ국내 첫 무인택시, 서울에서 운행ㅣ홍성용의 매일, 경제읽기",
-      "summary": "삼성·SK하이닉스 레버리지 ETF 투자자 전원이 손실을 기록한 가운데, 트럼프의 중국 반도체 수출 가능성 시사와 서울 최초 무인택시 운행 개시 등 주요 경제 및 모빌리티 이슈가 교차하고 있습니다.",
+      "url": "https://www.mk.co.kr/news/realestate/12236573",
+      "title": "한강변 자양7구역 최고 45층 1065가구로 변신",
+      "summary": "서울 광진구 자양7구역이 도시계획위원회 심의를 통과하며 최고 45층, 1065가구 규모의 한강변 주거단지로 재건축된다.",
       "paragraphs": [
-        "국내 상장된 삼성전자와 SK하이닉스 단일종목 레버리지 ETF 투자자 전원이 최근 주가 변동성으로 인해 손실 구간에 진입했습니다. 고위험 파생상품의 특성상 시장 변동에 따른 개인 투자자의 피해가 가중되는 양상을 보이고 있습니다.",
-        "도널드 트럼프 미국 대통령 당선인이 중국에 대한 더 많은 반도체 수출 용의를 밝히면서 글로벌 반도체 공급망과 대미·대중 수출 전략에 중대한 변화가 예고되고 있습니다. 이러한 거시경제적 불확실성은 국내 반도체 관련 산업 전반의 투자 심리에 직접적인 영향을 미치고 있습니다.",
-        "한편 서울에서는 국내 최초로 무인택시가 본격적인 운행을 시작하며 자율주행 모빌리티 상용화 시대가 성큼 다가왔습니다. 기술 규제 완화와 실증 사업 확대가 도심 교통 인프라의 패러다임을 빠르게 바꾸고 있습니다."
+        "서울 광진구 자양7구역은 이번 재건축 계획 변경을 통해 기존보다 148가구가 늘어난 1065가구 규모의 한강변 대단지로 탈바꿈하게 된다. 서울시는 제18차 도시계획위원회를 열어 이 같은 정비계획 변경안을 가결했다.",
+        "이번 계획에는 한강변 입지 특성을 살린 주거 환경 개선과 함께 공공기여 방안 등이 포함되어 지역 주거 안정을 도모한다. 아울러 고덕강일1역세권 등 주요 거점 지역에도 주택 공급이 확대될 예정이다.",
+        "서울시의 정비사업 가속화 기조에 발맞춰 대규모 주거단지 개발 사업들이 속도를 내고 있으며, 이는 지역 부동산 시장과 주거 인프라에 큰 변화를 가져올 것으로 전망된다."
       ],
-      "pmPoint": "자율주행 무인택시 서비스의 서울 도심 운행 개시에 맞춰, 모빌리티 앱의 온보딩 프로세스에 안전 인증 및 비상 호출 기능을 최우선으로 배치하고 실시간 주행 상태를 직관적으로 확인할 수 있는 라이브 UX를 설계해야 합니다.",
+      "pmPoint": "대규모 정비사업 분양 및 입주민 플랫폼을 기획할 때, 가구수 증가와 45층 높이 특성에 따른 조망권 시뮬레이션 기능과 동별/층별 커뮤니티 예약 시스템을 온보딩 프로세스에 최우선으로 반영해야 합니다.",
       "pmCategory": "사용자·UX",
-      "updatedAt": 1797472921261
+      "updatedAt": 1797479568484
     },
     {
       "id": "mk-20261217-02",
       "tab": "mk",
-      "section": "경제·AI",
+      "section": "종합",
       "source": "매일경제",
       "date": "2026-12-17",
-      "url": "https://www.mk.co.kr/news/it/12236472",
-      "title": "하나금융 ESG 스타트업 펀드, 후속투자 1000억 유치",
-      "summary": "하나금융의 ESG 스타트업 투자 펀드가 후속 투자 1000억 원을 유치하며, AI 기반 고령자 고독사 예방 등 혁신 기술 스타트업 성장을 견인하고 있습니다.",
+      "url": "https://www.mk.co.kr/news/realestate/12236572",
+      "title": "서울 중구, ‘한양의 수도성곽’ 세계유산 등재 신청 철회 요청",
+      "summary": "서울 중구가 주민 5800여 명의 요구를 수용해 '한양의 수도성곽' 유네스코 세계유산 등재 신청 철회를 공식 요청했다.",
       "paragraphs": [
-        "하나금융그룹의 ESG 분야 스타트업 투자 프로젝트인 'ESG 더블임팩트 매칭펀드'가 총 1000억 원 규모의 후속 투자를 유치하는 데 성공했습니다. 초기 투자에 그치지 않고 대규모 민관 자본이 유입되면서 소셜벤처의 스케일업 기반이 마련됐습니다.",
-        "이번 펀드는 2022년 이후 고령자 고독사를 AI 기술로 예방하는 기업을 비롯한 총 63곳의 ESG 스타트업을 발굴하고 지원해 왔습니다. 기술 혁신과 사회적 가치 창출을 동시에 달성하는 비즈니스 모델이 시장에서 유효성을 증명하고 있습니다.",
-        "금융권의 적극적인 ESG 벤처 투자 확대는 단순한 사회공헌을 넘어 유망 기술 발굴과 오픈이노베이션 생태계 조성으로 이어지고 있습니다. 향후 시중은행과 핀테크 스타트업 간의 전략적 제휴가 더욱 활발해질 것으로 전망됩니다."
+        "서울 중구는 지역 주민 5800여 명이 세계유산 등재로 인한 재산권 침해와 규제를 우려하며 등재 중단과 재검토를 요구한 민원을 반영했다.",
+        "이에 따라 중구는 문화재청 등 관계 기관에 세계유산영향평가 및 심의 기준의 실질적인 개선을 건의하며 등재 신청 철회를 공식적으로 요청하고 나섰다.",
+        "주민들의 거센 반발과 권리 침해 우려가 커지면서, 대규모 문화재 지정 및 세계유산 등재 과정에서 이해관계자 소통과 제도적 보완의 필요성이 대두되고 있다."
       ],
-      "pmPoint": "AI 기반 고령자 고독사 예방 서비스의 B2B/B2G 확장성을 높이기 위해, 지자체 관리자용 대시보드에 이상 징후 감지 정확도와 대응 소요 시간을 핵심 KPI 지표로 시각화하여 제품 제안 경쟁력을 강화해야 합니다.",
-      "pmCategory": "AI 제품·에이전트",
-      "updatedAt": 1797472921261
+      "pmPoint": "공공 행정 및 민원 플랫폼 서비스를 설계할 때, 대규모 규제 관련 이해관계자들의 반발 데이터를 수집하는 피드백 루프를 구축하고, 대시보드 내 영향도 평가 시뮬레이터 기능을 도입해야 합니다.",
+      "pmCategory": "신뢰·안전·규제",
+      "updatedAt": 1797479568484
     },
     {
       "id": "mk-20261217-03",
       "tab": "mk",
-      "section": "경제·AI",
+      "section": "종합",
       "source": "매일경제",
       "date": "2026-12-17",
-      "url": "https://www.mk.co.kr/news/society/12236468",
-      "title": "BNK금융, ESG ‘AAA’…세계 은행 상위 14%",
-      "summary": "BNK금융그룹이 글로벌 ESG 평가에서 상위 14%인 'AAA' 등급을 획득했으며, 특히 철저한 개인정보 보호와 포용금융 실천이 등급 상승을 견인했습니다.",
+      "url": "https://www.mk.co.kr/news/business/12236571",
+      "title": "한국인터넷전문가협회, 국내 디지털 서비스 결산… ‘아이어워즈 2026’ 수상작 발표",
+      "summary": "한국인터넷전문가협회가 주관하는 '아이어워즈 2026'에서 웹, 스마트앱, AI서비스 등 각 부문별 올해의 혁신 디지털 서비스 수상작이 발표됐다.",
       "paragraphs": [
-        "BNK금융그룹이 글로벌 투자자들이 가장 신뢰하는 ESG 평가에서 'AAA' 등급을 획득하며 전 세계 은행 중 상위 14% 반열에 올랐습니다. 이는 지역 금융지주로서는 이례적인 글로벌 수준의 지속가능경영 성과를 입증한 것입니다.",
-        "이번 등급 상향의 주요 동력은 철저한 개인정보 보호 체계 구축과 리스크 관리 역량이었으며, 산업금융 및 포용금융 부문에서도 우수한 평가를 받았습니다. 고객 데이터 보안과 사회적 책임 투자가 기업의 글로벌 신인도를 좌우하는 핵심 요인으로 작용했습니다.",
-        "엄격해진 글로벌 ESG 기준을 충족하기 위해 국내 금융사들은 데이터 거버넌스와 보안 인프라 투자를 지속적으로 확대하고 있습니다. 이는 단순 규제 준수를 넘어 글로벌 투자 유치와 브랜드 가치 제고의 필수 조건이 되고 있습니다."
+        "한국인터넷전문가협회는 국내 디지털 서비스의 발전과 혁신을 결산하기 위해 '아이어워즈 2026'의 부문별 수상작을 공식 웹사이트를 통해 전격 공개했다.",
+        "이번 평가는 웹, 스마트앱, AI서비스 등 3대 핵심 부문에서 엄정한 심사를 거쳐 기술력과 UX 완성도가 높은 우수 서비스들을 선정했다.",
+        "공식 웹사이트를 통해 상세한 수상 내역과 부문별 평가 결과가 공개되어, 향후 국내 디지털 프로덕트 업계의 트렌드와 벤치마킹 지표로 활용될 예정이다."
       ],
-      "pmPoint": "글로벌 기준의 개인정보 보호 등급 상향 기조에 발맞추어, 모바일 뱅킹 앱 내에 고객 데이터 이용 동의 및 프라이버시 설정 현황을 한눈에 관리할 수 있는 '개인정보 안심 센터' 메뉴를 신설해야 합니다.",
-      "pmCategory": "신뢰·안전·규제",
-      "updatedAt": 1797472921261
+      "pmPoint": "디지털 서비스 경쟁력 분석 및 벤치마킹을 위해 아이어워즈 2026의 AI 서비스 및 앱 부문 수상작 UI/UX 패턴을 크롤링하여, 자사 제품의 디자인 시스템과 온보딩 전환율(CR) 개선 로드맵에 즉시 반영해야 합니다.",
+      "pmCategory": "성장·지표",
+      "updatedAt": 1797479568484
     },
     {
       "id": "mk-20261217-04",
       "tab": "mk",
-      "section": "경제·AI",
+      "section": "종합",
       "source": "매일경제",
       "date": "2026-12-17",
-      "url": "https://www.mk.co.kr/news/economy/12236404",
-      "title": "[속보] ‘지방 이전 반대’ 한은 노조 “파업 찬반 총투표 추진”",
-      "summary": "정부의 한국은행 본부 지방 이전 검토에 반발하여 한은 노조가 파업 찬반 총투표를 추진하며 노사 갈등이 고조되고 있습니다.",
+      "url": "https://www.mk.co.kr/news/society/12236569",
+      "title": "시비 5억5000만원에 발목 잡힌 UN 국제포럼…성남시, 18년 만의 국내 개최 무산 위기",
+      "summary": "성남시의 5억5000만원 시비 분담금 미확정으로 인해 18년 만에 국내에서 유치한 UN 국제교통포럼이 무산될 위기에 처했다.",
       "paragraphs": [
-        "한국은행 노동조합이 정부와 정치권에서 거론되는 한국은행 본부의 지방 이전 검토 움직임에 강력 반발하고 나섰습니다. 본부 이전이 국가 통화신인도와 중앙은행의 독립성에 부정적인 영향을 미친다는 입장입니다.",
-        "강영대 한은 노조위원장은 신관 로비에서 열린 집회에서 정부의 일방적인 이전 추진을 규탄하며 즉각적인 철회를 촉구했습니다. 노조는 향후 대응 수위 1단계로 파업 찬반 투표를 강행하기로 결정했습니다.",
-        "중앙은행 본부 이전이라는 국가적 이슈가 내부 조직의 실력 행사로 이어지면서 업무 공백 및 내부 통제 우려가 제기되고 있습니다. 향후 정치권과 한은 임원진, 노조 간의 협상 결과에 따라 금융 시장 전반의 비상한 관심이 집중되고 있습니다."
+        "유엔의 공식 요청으로 성남시가 야심 차게 유치한 대규모 국제교통포럼이 지자체 예산 편성 난항으로 좌초될 위기에 직면했다.",
+        "유엔 측이 전체 행사 비용의 65%가량을 부담하기로 약속했으나, 성남시가 부담해야 할 매칭펀드 성격의 시비 5억5000만원 확보가 불투명해진 상황이다.",
+        "국제적 행사의 국내 개최가 지자체 예산 승인 문제로 차질을 빚으면서, 공공 기관 간 협업 프로젝트 관리와 예산 리스크 대응 체계의 개선이 시급하다는 지적이 나온다."
       ],
-      "pmPoint": "지방 이전 이슈로 인한 내부 조직의 업무 분산 및 커뮤니케이션 병목을 해결하기 위해, 내부 포털에 비동기 협업 툴과 부서별 안건 승인 리드타임을 추적하는 실시간 업무 대시보드를 구축하여 조직 생산성 저하를 방어해야 합니다.",
+      "pmPoint": "B2G 및 지자체 연계형 프로젝트 관리 SaaS를 개발할 때, 매칭펀드 예산 승인 여부와 지자체 의회 심의 일정을 추적하는 '예산 리스크 게이트웨이' 알림 및 대시보드 승인 단계를 필수 기능으로 구현해야 합니다.",
       "pmCategory": "조직·협업",
-      "updatedAt": 1797472921261
+      "updatedAt": 1797479568484
     },
     {
       "id": "mk-20261217-05",
@@ -80,17 +80,17 @@
       "section": "IT·테크",
       "source": "매일경제",
       "date": "2026-12-17",
-      "url": "https://www.mk.co.kr/news/realestate/12236508",
-      "title": "70대 부부, 수도권 집 세놓고 지방가면…연금·임대수익 月463만원",
-      "summary": "내년 1월부터 수도권 담보주택 소유자가 지방으로 이전할 경우 안심신탁과 주택기금을 연계해 연금과 임대수익으로 월 463만 원을 확보할 수 있는 제도가 시행된다. 8억 원대 수도권 아파트를 보유한 70대 부부 사례에서 보듯, 지방 주거비를 고려해도 연 1,600만 원의 추가 이익이 발생해 안심신탁 접수가 998건에 달하는 등 높은 관심을 받고 있다.",
+      "url": "https://www.mk.co.kr/news/realestate/12236561",
+      "title": "전세 씨 마르자 월세도 ‘껑충’…서울 84㎡ 보증금 1억 뛰었다",
+      "summary": "서울 아파트 시장에서 전세 계약이 급감하고 월세 보증금이 대폭 상승하는 등 임대차 시장의 구조적 변화가 나타나고 있습니다. 전세 매물이 마르면서 월세 선호 현상과 함께 주거비 부담이 가중되는 추세입니다.",
       "paragraphs": [
-        "정부는 내년 1월부터 수도권에 2년 이상 거주한 주택 소유자가 지방으로 이주할 경우 안심신탁과 주택기금을 연계하여 안정적인 연금과 임대수익을 창출할 수 있는 제도를 도입한다. 해당 제도를 통해 70대 부부가 수도권 집을 세 놓고 지방으로 이동 시 월 463만 원 수준의 수익을 얻을 수 있다.",
-        "지방으로 이전할 때 발생하는 추가 주거비를 감안하더라도 연간 약 1,600만 원의 실질 소득 증대 효과가 있는 것으로 분석된다. 실제로 제도의 안정성이 부각되면서 안심신탁 접수가 이미 998건을 기록했고, 오는 17일 첫 계약 체결을 앞두고 있다.",
-        "이번 제도는 수도권 주택 소유 고령층의 지방 이전 수요를 자극하며 주거 및 자산 운용 방식에 큰 변화를 예고하고 있다. 정부와 금융권은 이를 통해 수도권 주택 집중 현상을 완화하고 지방 경제 활성화를 동시에 도모하려는 복안을 가지고 있다."
+        "서울 아파트 임대차 시장에서 전세의 입지가 좁아지며 전세 계약이 1년 만에 25% 이상 급감했습니다. 반면 84㎡ 기준 월세 보증금은 50% 이상 치솟는 등 임차인의 주거비 부담이 가중되고 있습니다.",
+        "전세난의 여파로 노도강(노원·도봉·강북) 지역 등에서는 매매 거래가 48% 증가하는 등 실수요자의 주거 이동 패턴이 급격히 재편되고 있습니다.",
+        "금리 인상과 대출 규제 여파로 전세 자금 조달이 어려워지면서 월세 전환이 가속화되고 있으며, 이는 전체 부동산 시장의 거래 지형을 바꾸고 있습니다."
       ],
-      "pmPoint": "시니어 대상 자산관리 및 은퇴 설계 플랫폼은 내년 1월 도입되는 안심신탁·주택기금 연계 시뮬레이터 기능을 온보딩 프로세스에 즉시 추가하여, 수도권 주택 보유자의 지방 이전 시 예상 월수익(월 463만 원)과 연간 추가 이익(1,600만 원)을 맞춤형으로 계산해 주는 리텐션 지표 개선 툴로 활용해야 합니다.",
-      "pmCategory": "결제·커머스",
-      "updatedAt": 1797472929303
+      "pmPoint": "전세 계약 급감과 월세 보증금 50% 상승 데이터를 반영하여, 프롭테크 플랫폼의 월세 매물 필터링 UX에 '보증금별 월세 환산액 자동 계산' 기능을 추가하고 보증금 대출 상품 연계 온보딩을 개편해야 합니다.",
+      "pmCategory": "사용자·UX",
+      "updatedAt": 1797479574640
     },
     {
       "id": "mk-20261217-06",
@@ -98,209 +98,209 @@
       "section": "IT·테크",
       "source": "매일경제",
       "date": "2026-12-17",
-      "url": "https://www.mk.co.kr/news/realestate/12236506",
-      "title": "우오현 SM그룹 회장 “AI시대, 건설업계 원도급사·협력사 상호신뢰 다져야”",
-      "summary": "우오현 SM그룹 회장은 건설부문 우수협력사 시상식에서 AI와 로봇 기술 확산에 대응하기 위해 원도급사와 협력사 간 상호 신뢰와 기술 협력이 필수적이라고 강조했다. 이날 행사에는 60여 개의 협력사가 참석해 우수업체 포상을 받으며 상생 경영의 의지를 다졌다.",
+      "url": "https://www.mk.co.kr/news/realestate/12236542",
+      "title": "IPARK현산, 청년 건설기술 인재 27명 배출…희망드림빌더 4기 수료",
+      "summary": "HDC현대산업개발이 청년 건설기술 인재를 양성하는 '희망드림빌더' 4기 수료식을 개최하고 총 27명을 배출했습니다. 기술 교육뿐만 아니라 심리 상담과 창업 지원 차량 전달 등 실질적인 자립 지원을 강화하고 있습니다.",
       "paragraphs": [
-        "SM그룹은 최근 건설부문 우수협력사 시상식을 개최하고 협력사들과의 동반 성장 및 기술 협력 강화 방안을 논의했다. 이날 행사에는 60여 개의 협력사 관계자들이 참석해 자리를 빛냈으며 우수 협력업체들에 대한 포상도 함께 진행되었다.",
-        "우오현 SM그룹 회장은 인사말을 통해 인공지능(AI)과 로봇 기술이 급속도로 확산되는 건설 환경 속에서 원도급사와 협력사 간의 긴밀한 상호 신뢰 구축이 무엇보다 중요하다고 역설했다. 급변하는 기술 트렌드에 발맞추어 하도급 구조의 디지털 전환과 협업 체계 고도화가 시급하다는 진단이다.",
-        "이번 행사는 건설 현장의 스마트 시공 도입 과정에서 발생할 수 있는 기술적 격차를 줄이고, 협력사와의 데이터 및 공정 관리 투명성을 높이기 위한 전략적 행보로 해석된다."
+        "HDC현대산업개발은 청년들의 건설기술 역량 강화를 돕는 사회공헌 프로그램 '희망드림빌더' 4기 수료식을 열어 누적 105명의 수료생을 배출했습니다.",
+        "이번 기수에서는 단순한 기술 교육을 넘어 심리 및 진로 상담을 병행하고, 최우수 수료생에게 창업 지원 차량을 전달하는 등 실효성 있는 지원을 펼쳤습니다.",
+        "건설 현장의 인력난 해소와 청년 실업 문제를 동시에 해결하는 ESG 경영의 일환으로 기업의 사회적 책임을 다하고 있습니다."
       ],
-      "pmPoint": "B2B 건설 협업 SaaS 프로덕트는 원도급사와 60여 개 협력사 간의 AI·로봇 기반 공정 데이터 공유 및 실시간 이슈 리포팅 기능을 대시보드에 탑재하고, 주간 협업 완결률을 핵심 KPI로 설정하여 상호 신뢰도와 플랫폼 체류 시간을 높여야 합니다.",
+      "pmPoint": "청년 건설 인재 양성 및 창업 지원 105명 달성 데이터를 바탕으로, 사내 구인구직 및 협력사 매칭 플랫폼의 '주니어 기술자 온보딩 프로세스'에 포트폴리오 인증 배지와 심리 상담 연계 이력 관리 탭을 신설해야 합니다.",
       "pmCategory": "조직·협업",
-      "updatedAt": 1797472929303
+      "updatedAt": 1797479574640
     },
     {
       "id": "mk-20261217-07",
       "tab": "mk",
-      "section": "IT·테크",
+      "section": "증권",
       "source": "매일경제",
       "date": "2026-12-17",
-      "url": "https://www.mk.co.kr/news/economy/12236494",
-      "title": "“부모 부동산에 따라 자산 격차 더 확대”…강남3구 상속·증여, 6년 래 최다",
-      "summary": "올해 1~11월 서울 강남3구의 상속·증여 건수가 5,843건으로 전년 동기 대비 15.2% 증가하며 6년 만에 최다 기록을 경신했다. 반면 같은 기간 강남3구의 주택 매매 거래량은 7.1% 감소해, 부모의 부동산 자산에 따른 세대 간 자산 격차가 더욱 심화되는 양상을 보이고 있다.",
+      "url": "https://www.mk.co.kr/news/sports/12236543",
+      "title": "크리에이츠, 상장 후 첫 중장기 배당정책 발표",
+      "summary": "글로벌 골프테크 기업 크리에이츠가 상장 후 첫 중장기 배당정책을 발표하며 주주환원 의지를 다졌습니다. 2026년부터 2028년까지 배당성향 15% 이상을 유지하며 2025년 대비 두 배 수준으로 확대할 계획입니다.",
       "paragraphs": [
-        "올해 1월부터 11월까지 서울 강남3구(강남·서초·송파구)의 상속 및 증여 건수는 총 5,843건으로 집계되어 전년 동기 대비 15.2% 증가했다. 이는 관련 통계 기준 최근 6년 이내 가장 높은 수준으로, 고가 부동산 소유자들의 자산 이전이 가속화되고 있음을 보여준다.",
-        "이와 대조적으로 동일 기간 강남3구의 주택 매매 거래량은 오히려 7.1% 감소하며 관망세를 나타냈다. 이러한 현상은 한강벨트인 마포구와 성동구 등 주요 도심 지역에서도 유사하게 관찰되며 부동산 시장의 양극화 흐름을 뚜렷하게 드러내고 있다.",
-        "전문가들은 부동산 규제와 세 부담 속에서도 자산을 처분하기보다 자녀에게 이전하려는 경향이 강해지면서, 부모의 자산 규모에 따른 청년층의 자산 격차가 앞으로 더욱 벌어질 것으로 전망하고 있다."
+        "글로벌 골프테크 기업 크리에이츠가 기업공개(IPO) 이후 처음으로 중장기 배당정책을 공식 발표했습니다.",
+        "회사는 2026년부터 2028년까지 배당성향을 15% 이상으로 설정하여 2025년 대비 두 배 수준의 주주환원을 약속했습니다.",
+        "이번 정책은 주주 가치를 제고하고 장기 투자자들을 유치하기 위한 경영진의 의도가 반영된 것으로 풀이됩니다."
       ],
-      "pmPoint": "고액 자산가 대상 웰스테크(Wealth-tech) 앱은 강남3구 6년 래 최대 상속·증여 트렌드에 맞춰 증여세 자동 계산기 및 세무사 다이렉트 상담 예약 기능을 프리미엄 구독 플랜의 핵심 유료 락(Lock-in) 혜택으로 배치해야 합니다.",
+      "pmPoint": "배당성향 15% 이상 확대 및 2026~2028년 주주환원 정책 발표에 맞춰, IR 웹사이트 및 주주 전용 대시보드에 '예상 배당금 계산기'와 배당 일정 알림 구독 위젯을 도입하여 투자자 참여 지표(DAU)를 개선해야 합니다.",
       "pmCategory": "성장·지표",
-      "updatedAt": 1797472929303
+      "updatedAt": 1797479574640
     },
     {
       "id": "mk-20261217-08",
       "tab": "mk",
-      "section": "IT·테크",
+      "section": "증권",
       "source": "매일경제",
       "date": "2026-12-17",
-      "url": "https://www.mk.co.kr/news/realestate/12236475",
-      "title": "올해 착공 목표 미달한 국토부…‘총동원’ 외치면서도 ‘재초환 폐지’엔 선 긋기",
-      "summary": "올해 수도권 주택 착공 실적이 정부의 당초 목표치에 크게 미달할 것으로 예상되는 가운데 국토교통부가 민간 공급 총동원을 촉구하고 나섰다. 그러나 정비업계의 최대 숙원 과제인 재건축초과이익환수제(재초환) 폐지 주장에 대해서는 선을 긋고 있어 정책 실효성에 대한 의문이 제기되고 있다.",
+      "url": "https://www.mk.co.kr/news/stock/12236503",
+      "title": "중앙백신연구소, ASF·구제역 백신 상용화·해외 진출 속도",
+      "summary": "중앙백신연구소가 아프리카돼지열병(ASF)과 구제역(FMD) 백신의 상용화 및 해외 시장 진출을 본격화하는 성장 전략을 공개했습니다. 동물용 백신 전문 역량을 바탕으로 글로벌 시장 공략에 속도를 내고 있습니다.",
       "paragraphs": [
-        "국토교통부는 올해 수도권 주택 착공 실적이 당초 설정한 정부 목표치에 한참 미치지 못할 것으로 전망하고 공급 부족 해소를 위한 총력 대응 방침을 밝혔다. 내년에도 민간 부문의 주택 공급을 극대화하기 위해 행정력을 집중하겠다는 계획이다.",
-        "하지만 정부의 이러한 공급 활성화 기조에도 불구하고 정비업계가 강력하게 요구해 온 재건축초과이익환수제(재초환) 폐지 공약에 대해서는 명확하게 선을 긋고 있다. 규제 완화의 핵심 쟁점을 두고 정부와 시장 간의 입장 차이가 여전히 좁혀지지 않는 모습이다.",
-        "결과적으로 민간 주도의 자발적인 착공 물량을 이끌어낼 핵심 유인책이 빠진 상태에서 '총동원' 기조만으로는 실질적인 주택 공급 확대 목표를 달성하기 어려울 것이라는 지적이 이어지고 있다."
+        "동물용 백신 전문기업 중앙백신연구소가 아프리카돼지열병(ASF)과 구제역(FMD) 백신 상용화를 핵심으로 하는 미래 성장 전략을 발표했습니다.",
+        "국내 시장을 넘어 해외 시장 진출을 가속화하며 글로벌 동물용 의약품 기업으로 도약하겠다는 포부를 밝혔습니다.",
+        "방역이 까다로운 주요 질병에 대한 백신 기술력을 확보함으로써 글로벌 바이오 시장 내 입지를 공고히 하고 있습니다."
       ],
-      "pmPoint": "프롭테크 서비스는 국토부의 민간 공급 총동원 기조와 재초환 유지 정책 간의 규제 리스크를 실시간으로 반영하기 위해, 서울·수도권 주요 정비사업 단지별 예상 부담금 시뮬레이션 툴에 규제 시나리오별 민감도 분석 기능을 추가하여 조합원 대상 B2B 구독 전환율을 방어해야 합니다.",
-      "pmCategory": "신뢰·안전·규제",
-      "updatedAt": 1797472929303
+      "pmPoint": "ASF 및 구제역 백신 글로벌 상용화 추진에 발맞추어, 해외 수의사 및 바이어 대상 B2B 포털에 '국가별 규제 승인 현황 트래커'와 '다국어 실시간 콜드체인 배송 조회 API'를 연동해 전환율을 높여야 합니다.",
+      "pmCategory": "플랫폼·생태계",
+      "updatedAt": 1797479574640
     },
     {
       "id": "tech-20261217-01",
       "tab": "tech",
-      "section": "AI & Startups",
-      "source": "TechCrunch",
+      "section": "Frontend & UX",
+      "source": "Smashing Magazine",
       "date": "2026-12-17",
-      "url": "https://techcrunch.com/2026/12/16/apples-vision-pro-feels-like-a-dead-product-to-its-own-retail-staff/",
-      "title": "Apple’s Vision Pro “feels like a dead product” to its own retail staff",
-      "titleKo": "애플의 비전 프로, 자체 리테일 직원들에게 '죽은 제품'처럼 느껴지다",
+      "url": "https://smashingmagazine.com/2026/12/debugging-mobile-applications-real-devices/",
+      "title": "Debugging Mobile Applications On Real Devices",
+      "titleKo": "실제 기기에서 모바일 앱 디버깅하기",
       "cefr": "B1",
-      "summaryEn": "Apple's Vision Pro is struggling with retail adoption, as only a tiny fraction of its stores actively stock the device. High price points and a lack of killer everyday use cases continue to stifle consumer demand.",
-      "summaryKo": "애플의 비전 프로는 리테일 매장 대다수가 기기 재고를 두지 않을 정도로 채택에 어려움을 겪고 있습니다. 높은 가격대와 킬러 일상 사용 사례의 부재가 소비자 수요를 계속 억제하고 있습니다.",
+      "summaryEn": "Mobile applications often exhibit unexpected behavior due to varying hardware, operating systems, and network conditions. This guide outlines common debugging challenges and best practices for identifying issues on real Android and iOS devices.",
+      "summaryKo": "모바일 앱은 다양한 하드웨어, 운영체제, 네트워크 환경으로 인해 예기치 않은 동작을 보일 수 있습니다. 본 가이드는 일반적인 디버깅 과제와 실제 안드로이드 및 iOS 기기에서 문제를 식별하기 위한 모범 사례를 다룹니다.",
       "paragraphsEn": [
-        "Apple's high-end spatial computing headset, the Vision Pro, is facing severe commercial hurdles inside Apple's own retail network. Reports indicate that an overwhelming majority of retail stores have drastically cut down or completely stopped stocking physical inventory on-site.",
-        "Employees cite a combination of steep pricing, cumbersome hardware weight, and an underwhelming library of compelling software applications. Without daily utilitarian value or frequent content updates, the device struggles to justify its substantial investment.",
-        "This retail friction signals a broader positioning challenge for spatial computing technologies as they cross the chasm from early adopters to mainstream consumers. Apple must rethink its hardware ergonomics and software ecosystem strategy to revitalize interest."
+        "Mobile development requires testing across a wide fragmentation of devices and OS versions. Emulators are helpful for initial development, but they often fail to replicate real-world performance bottlenecks.",
+        "Network latency, battery drain, and thermal throttling are nearly impossible to simulate accurately in a virtual environment. Therefore, integrating real-device cloud testing into the CI/CD pipeline is essential.",
+        "Developers should leverage built-in system logs, remote inspection tools, and crash-reporting SDKs. Catching these device-specific anomalies early prevents costly production rollbacks."
       ],
       "paragraphsKo": [
-        "애플의 고가 공간 컴퓨팅 헤드셋인 비전 프로가 애플 자체 리테일 네트워크 내에서 심각한 상업적 난관에 부딪혔다. 보고에 따르면 대다수의 리테일 매장이 현장 물리적 재고를 대폭 줄이거나 완전히 중단했다고 한다.",
-        "직원들은 가파른 가격 책정, 번거로운 하드웨어 무게, 그리고 매력적인 소프트웨어 애플리케이션 라이브러리의 부족을 원인으로 꼽는다. 일상적인 실용 가치나 빈번한 콘텐츠 업데이트가 없다면 이 기기는 상당한 투자를 정당화하기 어렵다.",
-        "이러한 리테일 상의 마찰은 얼리어답터에서 주류 소비자로 넘어가는 공간 컴퓨팅 기술에 더 넓은 포지셔닝 과제가 있음을 시사한다. 애플은 관심을 되살리기 위해 하드웨어 인체공학 및 소프트웨어 생태계 전략을 재고해야 한다."
+        "모바일 개발은 다양한 기기와 OS 버전의 파편화 속에서 테스트를 수행해야 합니다. 에뮬레이터는 초기 개발에는 유용하지만 실제 환경의 성능 병목 현상을 제대로 재현하지 못하는 경우가 많습니다.",
+        "네트워크 지연, 배터리 소모, 발열에 따른 성능 저하(Thermal Throttling)는 가상 환경에서 정확히 시뮬레이션하기 거의 불가능합니다. 따라서 CI/CD 파이프라인에 실제 기기 클라우드 테스트를 통합하는 것이 필수적입니다.",
+        "개발자는 내장된 시스템 로그, 원격 검사 도구, 크래시 리포팅 SDK를 활용해야 합니다. 이러한 기기별 이상 징후를 조기에 발견하면 비용이 많이 드는 프로덕션 롤백을 방지할 수 있습니다."
       ],
-      "pmPoint": "초고가 하드웨어 기획 시, 출시 후 매장 내 재고 회전율과 일일 활성 사용량(DAU) 하락세가 감지되면 즉시 데모 체험 프로그램 개편과 실사용자 락인(Lock-in) 유도 콘텐츠 패키지를 긴급 배포하세요.",
+      "pmPoint": "QA 및 스테이징 단계에서 가상 에뮬레이터 의존도를 낮추고 실제 기기 기반의 크래시율 및 ANR(응답 없음) 지표를 대시보드에 연동하여 리얼 디바이스 버그를 선제적으로 차단하세요.",
       "pmCategory": "사용자·UX",
-      "updatedAt": 1797472937499
+      "updatedAt": 1797479589504
     },
     {
       "id": "tech-20261217-02",
       "tab": "tech",
-      "section": "AI & Startups",
-      "source": "TechCrunch",
+      "section": "Frontend & UX",
+      "source": "Smashing Magazine",
       "date": "2026-12-17",
-      "url": "https://techcrunch.com/2026/12/16/metas-muse-can-now-make-images-and-videos-so-brace-for-holiday-ai-slop/",
-      "title": "Meta’s Muse can now make images and videos, so brace for holiday AI slop",
-      "titleKo": "메타의 뮤즈, 이제 이미지와 영상 제작 가능해져... 연휴 시즌 AI 저품질 콘텐츠 폭탄 주의",
+      "url": "https://smashingmagazine.com/2026/12/moving-beyond-flat-design-interactive-experiences/",
+      "title": "The Secret Of Tomorrow: Moving Beyond Flat Design To Interactive Experiences",
+      "titleKo": "내일의 비밀: 플랫 디자인을 넘어 인터랙티브한 경험으로",
       "cefr": "B2",
-      "summaryEn": "Meta has upgraded its Muse agent to support multimodal image and video generation across its ecosystem. This capability threatens to flood social feeds with synthetic holiday content.",
-      "summaryKo": "메타가 뮤즈 에이전트를 업그레이드하여 자사 생태계 전반에서 멀티모달 이미지 및 비디오 생성을 지원하도록 했습니다. 이 기능은 소셜 피드에 합성 홀리데이 콘텐츠가 넘쳐나게 할 우려가 있습니다.",
+      "summaryEn": "UI design continuously evolves through trends like skeuomorphism, flat design, and glassmorphism. Understanding how to combine the strengths of these visual styles helps product teams create engaging and accessible user interfaces.",
+      "summaryKo": "UI 디자인은 스큐어모피즘, 플랫 디자인, 글래스모피즘 같은 트렌드를 거치며 끊임없이 진화합니다. 이러한 시각적 스타일의 장점을 결합하는 방법을 이해하면 매력적이고 접근성 높은 사용자 인터페이스를 구축할 수 있습니다.",
       "paragraphsEn": [
-        "Meta's multimodal generative AI assistant, Muse, has expanded its capabilities to allow everyday users to create both images and short videos. These tools are being tightly integrated into major social apps, lowering the technical barrier for synthetic media production.",
-        "While this democratization of content creation unlocks new creative potentials for casual users, industry analysts warn of an impending wave of low-quality or deceptive holiday-themed spam. Managing content moderation at this scale presents a formidable challenge.",
-        "Platform product managers must balance creative empowerment with robust automated safety guardrails to protect user experience. Failing to filter out repetitive or harmful synthetic media could quickly degrade trust across social networks."
+        "Interface design has transitioned through multiple eras, from the hyper-realistic skeuomorphism of early smartphones to the minimalist constraints of flat design. Each paradigm shift attempted to solve prevailing usability problems.",
+        "While flat design improved loading speeds and layout clarity, it sometimes lacked intuitive affordances. Modern aesthetics like neumorphism and Apple's Liquid Glass reintroduce depth and feedback.",
+        "Product designers should not blindly follow trends but rather select visual elements that enhance user comprehension. Combining tactile feedback with clean layouts ensures both beauty and usability."
       ],
       "paragraphsKo": [
-        "메타의 멀티모달 생성형 AI 비서인 뮤즈가 기능 범위를 넓혀 일반 사용자들이 이미지와 짧은 영상을 모두 제작할 수 있게 되었다. 이러한 도구들은 주요 소셜 앱에 긴밀히 통합되어 합성 미디어 제작의 기술적 장벽을 낮추고 있다.",
-        "이러한 콘텐츠 제작의 대중화는 일반 사용자들에게 새로운 창의적 잠재력을 열어주지만, 업계 분석가들은 저품질이거나 기만적인 연휴 테마 스팸의 물결이 임박했다고 경고한다. 이 규모에서 콘텐츠 모더레이션을 관리하는 것은 엄청난 과제이다.",
-        "플랫폼 제품 관리자는 사용자 경험을 보호하기 위해 창의적 권한 부여와 강력한 자동화 안전 가드레일 사이의 균형을 맞춰야 한다. 반복적이거나 유해한 합성 미디어를 걸러내지 못하면 소셜 네트워크 전반의 신뢰가 빠르게 저하될 수 있다."
+        "인터페이스 디자인은 초기 스마트폰의 극사실주의적 스큐어모피즘부터 플랫 디자인의 미니멀한 제약에 이르기까지 여러 시대를 거쳐 전환되었습니다. 각 패러다임 전환은 당시의 사용성 문제를 해결하고자 했습니다.",
+        "플랫 디자인은 로딩 속도와 레이아웃 가독성을 개선했지만 때로는 직관적인 어포던스(행동 유도성)가 부족했습니다. 뉴모피즘이나 애플의 리퀴드 글래스와 같은 현대적 미학은 깊이감과 피드백 요소를 다시 도입합니다.",
+        "제품 디자이너는 트렌드를 맹목적으로 따르기보다는 사용자 이해도를 높이는 시각적 요소를 선택해야 합니다. 촉각적 피드백과 깔끔한 레이아웃을 결합하면 미학과 사용성을 모두 확보할 수 있습니다."
       ],
-      "pmPoint": "멀티모달 생성 기능을 도입할 때는 워터마크 자동 삽입 및 사용자 신고 기반의 일괄 차단 파이프라인을 구축하고, 피드 내 저품질 AI 생성물 비중을 추적하는 가드레일 지표를 설정하세요.",
-      "pmCategory": "신뢰·안전·규제",
-      "updatedAt": 1797472937499
+      "pmPoint": "신규 UI 리디자인 기획 시 최신 그래픽 트렌드 도입에 앞서 시각적 깊이감이 핵심 사용자 여정의 전환율(Conversion)이나 인지 부하에 미치는 영향을 A/B 테스트로 검증하세요.",
+      "pmCategory": "사용자·UX",
+      "updatedAt": 1797479589504
     },
     {
       "id": "tech-20261217-03",
       "tab": "tech",
-      "section": "AI & Startups",
-      "source": "TechCrunch",
+      "section": "Tech & Product",
+      "source": "The Verge",
       "date": "2026-12-17",
-      "url": "https://techcrunch.com/2026/12/16/former-ai-researchers-allege-openai-and-anthropic-bent-safety-standards-to-stay-competitive/",
-      "title": "Former AI researchers allege OpenAI and Anthropic bent safety standards to stay competitive",
-      "titleKo": "전직 AI 연구원들, 오픈AI와 앤트로픽이 경쟁력 유지 위해 안전 기준 어겼다고 주장",
+      "url": "https://www.theverge.com/tech/1057759/apple-vision-pro-low-supply",
+      "title": "Apple Vision Pro availability has reportedly dried up at most of Apple’s stores",
+      "titleKo": "애플 비전 프로, 대부분의 애플 스토어에서 재고 자취 감춰",
       "cefr": "C1",
-      "summaryEn": "Sworn statements from former AI researchers accuse OpenAI and Anthropic of compromising internal safety standards due to fierce market competition and financial pressures.",
-      "summaryKo": "전직 AI 연구원들의 선서 진술은 오픈AI와 앤트로픽이 치열한 시장 경쟁과 재무적 압박으로 인해 내부 안전 기준을 타협했다고 고발합니다.",
+      "summaryEn": "Reports indicate that Apple Vision Pro stock has depleted across most US retail stores. This supply contraction suggests Apple may be scaling back headset production to shift focus toward upcoming smart glasses projects.",
+      "summaryKo": "보도에 따르면 애플 비전 프로의 재고가 미국 내 대부분의 소매점에서 소진되었습니다. 이러한 공급 축소는 애플이 헤드셋 생산을 줄이고 다가오는 스마트 안경 프로젝트로 관심을 전환하고 있음을 시사합니다.",
       "paragraphsEn": [
-        "A series of whistleblower testimonies and sworn legal statements from former researchers at OpenAI and Anthropic have brought corporate AI safety governance under intense public scrutiny. The documents allege that aggressive commercial milestones routinely override rigorous ethical reviews.",
-        "Financial incentives tied to corporate valuation and fierce race-to-market pressures have allegedly created a workplace culture where safety concerns are minimized. Critics argue that self-regulation by private AI labs is fundamentally flawed.",
-        "As regulatory bodies circle and public trust hangs in the balance, AI product leaders face mounting pressure to establish transparent audit mechanisms. Ensuring verifiable compliance with safety commitments is now a critical business imperative."
+        "The Apple Vision Pro, launched with a hefty $3,499 price tag, has reportedly vanished from pickup availability at numerous Apple retail locations. Industry analysts interpret this inventory drop as a sign of slowing demand rather than a sudden surge in popularity.",
+        "Rumors had previously circulated regarding a more affordable successor to the high-end headset. However, current supply chain signals indicate those plans might be sidelined in favor of lightweight smart glasses.",
+        "Hardware product lifecycles require ruthless prioritization when niche categories underperform. Apple's pivot illustrates the severe market friction in convincing mainstream consumers to adopt spatial computing devices."
       ],
       "paragraphsKo": [
-        "오픈AI와 앤트로픽의 전직 연구원들이 제기한 일련의 내부고발자 증언과 법적 선서 진술은 기업의 AI 안전 거버넌스를 집중적인 대중의 감시 속에 놓이게 했다. 이 문서들은 공격적인 상업적 마일스톤이 엄격한 윤리적 검토를 일상적으로 우선시한다고 주장한다.",
-        "기업 가치 평가와 연계된 재무적 인센티브와 치열한 시장 선점 경쟁 압박은 안전 우려가 최소화되는 직장 문화를 조성한 것으로 알려져 있다. 비평가들은 민간 AI 연구소의 자율 규제가 근본적으로 결함이 있다고 주장한다.",
-        "규제 기관들이 포위망을 좁히고 대중의 신뢰가 위태로워짐에 따라, AI 제품 리더들은 투명한 감사 메커니즘을 구축해야 하는 압박에 직면해 있다. 안전 약속에 대한 검증 가능한 준수를 보장하는 것은 이제 중요한 비즈니스 필수 과제이다."
+        "3,499달러라는 고가의 가격으로 출시된 애플 비전 프로가 다수의 애플 소매점에서 픽업 불가능 상태가 된 것으로 전해졌습니다. 업계 분석가들은 이러한 재고 감소를 인기 급증이 아니라 수요 둔화의 신호로 해석하고 있습니다.",
+        "이전에는 고가 헤드셋의 더 저렴한 후속 모델에 대한 소문이 돌았습니다. 그러나 현재의 공급망 신호는 그러한 계획이 경량 스마트 안경을 위해 보류되었을 가능성을 보여줍니다.",
+        "하드웨어 제품 라이프사이클은 닉시(틈새) 카테고리의 성과가 부진할 때 냉정한 우선순위 조정을 요구합니다. 애플의 이러한 피벗은 대중 소비자들이 공간 컴퓨팅 기기를 채택하도록 설득하는 데 따르는 심각한 시장의 마찰을 잘 보여줍니다."
       ],
-      "pmPoint": "고위험 AI 모델 출시 프로세스 설계 시, 상업적 마일스톤과 독립된 안전팀의 거부권(Veto)을 명문화하고, 출시 전 안전성 검증 체크리스트 충족 여부를 로깅하는 거버넌스 대시보드를 연동하세요.",
-      "pmCategory": "조직·협업",
-      "updatedAt": 1797472937499
+      "pmPoint": "고단가 프리미엄 하드웨어 제품군의 초기 수요 정체 시, 라인업 전면 중단 리스크에 대비하여 보급형 모델 피벗과 서비스/소프트웨어 생태계 연계 수익 모델을 사전에 설계하세요.",
+      "pmCategory": "결제·커머스",
+      "updatedAt": 1797479589504
     },
     {
       "id": "tech-20261217-04",
       "tab": "tech",
-      "section": "AI & Startups",
-      "source": "TechCrunch",
+      "section": "Tech & Product",
+      "source": "The Verge",
       "date": "2026-12-17",
-      "url": "https://techcrunch.com/2026/12/16/fintech-vc-ribbit-capital-eyes-1-5b-across-three-new-funds/",
-      "title": "Fintech VC Ribbit Capital eyes $1.5B across three new funds",
-      "titleKo": "핀테크 전문 VC 리비트 캐피털, 3개 신규 펀드로 15억 달러 조달 추진",
-      "cefr": "B2",
-      "summaryEn": "Ribbit Capital is aiming to raise $1.5 billion across three distinct new investment funds, targeting $500 million for each vehicle. This massive capital injection signals continued strong investor confidence in early-stage and growth-stage fintech innovation.",
-      "summaryKo": "리비트 캐피털은 각각 5억 달러 규모의 목표를 가진 3개의 신규 투자 펀드를 통해 총 15억 달러를 조달할 계획입니다. 이러한 대규모 자본 투입은 초기 및 성장 단계의 핀테크 혁신에 대한 투자자들의 지속적인 강한 신뢰를 보여줍니다.",
+      "url": "https://www.theverge.com/tech/1057600/amazon-alexa-smart-assistant-photos-mobile-app-search",
+      "title": "Alexa is coming to the Amazon Photos app",
+      "titleKo": "아마존 포토 앱에 도입되는 알렉사",
+      "cefr": "B1",
+      "summaryEn": "Amazon is integrating its Alexa assistant into the Amazon Photos mobile app. This feature enables users to search for specific images using voice commands instead of manually browsing through thousands of photos.",
+      "summaryKo": "아마존이 모바일 아마존 포토 앱에 알렉사 어시스턴트를 통합하고 있습니다. 이 기능은 사용자가 수천 장의 사진을 수동으로 탐색하는 대신 음성 명령으로 특정 이미지를 찾을 수 있게 해줍니다.",
       "paragraphsEn": [
-        "Ribbit Capital is expanding its investment capacity with a major new fundraising initiative. The firm is establishing three separate vehicles, each aiming to secure $500 million.",
-        "Known for backing major financial technology giants, the venture capital firm continues to bet heavily on digital finance. These funds will likely target both early startups and scaling enterprises.",
-        "The move highlights the resilience of fintech investments despite broader market fluctuations. Founders in the financial sector can expect continued capital availability for high-growth models."
+        "Amazon is bringing a popular feature from its Alexa Photo Frame directly to the Amazon Photos mobile app. Users will soon be able to utilize voice commands to navigate their vast libraries instead of scrolling endlessly. This integration aims to streamline the photo retrieval process for everyday consumers.",
+        "Managing thousands of digital memories can often feel like an overwhelming and tedious task for modern smartphone users. By incorporating conversational AI search capabilities, Amazon is tackling the core friction point of library organization. People can simply describe what they are looking for, and the app does the heavy lifting.",
+        "The rollout highlights a broader industry trend of embedding context-aware voice assistants into native media applications. As multimodal models improve, utility-driven features like this will likely become standard expectations across competing cloud storage platforms. Users will increasingly demand natural language querying for all their personal media."
       ],
       "paragraphsKo": [
-        "리비트 캐피털이 대규모 신규 자금 조달을 통해 투자 역량을 확대하고 있습니다. 이 회사는 각각 5억 달러 확보를 목표로 하는 3개의 별도 투자 조합을 결성하고 있습니다.",
-        "주요 금융 기술 거물들을 지원한 것으로 유명한 이 벤처 캐피털은 디지털 금융에 대한 투자를 계속해서 늘리고 있습니다. 이 펀드들은 초기 스타트업과 스케일업 기업 모두를 겨냥할 것으로 보입니다.",
-        "이번 조치는 광범위한 시장 변동성에도 불구하고 핀테크 투자의 회복력을 잘 보여줍니다. 금융 부문의 창업자들은 고성장 비즈니스 모델을 위해 지속적으로 자금을 확보할 수 있을 것으로 기대됩니다."
+        "아마존은 알렉사 포토 프레임의 인기 기능을 아마존 포토 모바일 앱에 직접 도입하고 있습니다. 사용자는 곧 끝없이 스크롤하는 대신 음성 명령을 사용하여 방대한 라이브러리를 탐색할 수 있게 됩니다. 이번 통합은 일반 소비자의 사진 검색 과정을 간소화하는 것을 목표로 합니다.",
+        "수천 개의 디지털 기억을 관리하는 것은 현대 스마트폰 사용자에게 압도적이고 지루한 작업으로 느껴질 수 있습니다. 대화형 AI 검색 기능을 통합함으로써 아마존은 라이브러리 조직화의 핵심 마찰 지점을 해결하고 있습니다. 사람들은 찾고 있는 것을 간단히 설명하기만 하면 앱이 나머지를 처리해 줍니다.",
+        "이번 출시작은 맥락을 인식하는 음성 어시스턴트를 기본 미디어 애플리케이션에 탑재하는 광범위한 업계 트렌드를 보여줍니다. 멀티모달 모델이 개선됨에 따라 이러한 유틸리티 중심 기능은 경쟁 클라우드 스토리지 플랫폼 전반에서 표준 기대치가 될 것입니다. 사용자는 모든 개인 미디어에 대해 자연어 질의를 점점 더 요구하게 될 것입니다."
       ],
-      "pmPoint": "핀테크 시장의 거시적 투자 트렌드와 자금 경색 주기를 모니터링하며, B2B SaaS 및 결제 프로덕트의 LTV/CAC 지표와 번레이트(Burn Rate)를 기반으로 한 활성화 가드레일을 설계하세요.",
-      "pmCategory": "결제·커머스",
-      "updatedAt": 1797472945858
+      "pmPoint": "미디어 및 스토리지 앱 기획 시 수동 폴더링 구조 대신 자연어 기반의 멀티모달 검색 바를 최상단에 배치하고, '여권 사진 찾아줘' 같은 구체적 발화 예시 칩을 제공해 검색 전환율과 라이브러리 활성화 지표를 극대화하세요.",
+      "pmCategory": "AI 제품·에이전트",
+      "updatedAt": 1797479598640
     },
     {
       "id": "tech-20261217-05",
       "tab": "tech",
-      "section": "Frontend & UX",
-      "source": "Smashing Magazine",
+      "section": "Tech & Product",
+      "source": "The Verge",
       "date": "2026-12-17",
-      "url": "https://smashingmagazine.com/2026/12/maturing-design-systems-pre-release/",
-      "title": "Meet Maturing Design Systems, A Brand-New Smashing Book",
-      "titleKo": "성숙해지는 디자인 시스템을 만나보세요: 새로운 스매싱 북 출간",
-      "cefr": "B2",
-      "summaryEn": "Ben Callahan's new book, 'Maturing Design Systems,' provides a comprehensive framework for growth and stability based on years of consulting experience. The publication is now available for pre-order in print, with immediate access for the eBook edition.",
-      "summaryKo": "벤 캘러한의 신작 '성숙해지는 디자인 시스템'은 수년간의 컨설팅 경험을 바탕으로 성장과 안정을 위한 포괄적인 프레임워크를 제공합니다. 인쇄본은 사전 예약 중이며 전자책은 즉시 이용할 수 있습니다.",
+      "url": "https://www.theverge.com/reviews/691319/best-switch-2-cases",
+      "title": "I tested several cases for the Switch 2 and these are the best",
+      "titleKo": "스위치 2용 케이스 몇 가지를 직접 테스트해보고 최고를 골라봤습니다",
+      "cefr": "B1",
+      "summaryEn": "A reviewer tests multiple protective cases for the upcoming Switch 2 console. The review discusses how protective gear relieves anxiety about scratches while balancing sleek device design.",
+      "summaryKo": "리뷰어가 다가오는 스위치 2 콘솔용 보호 케이스 여러 개를 테스트합니다. 세련된 기기 디자인과 균형을 맞추면서 긁힘에 대한 불안감을 해소해 주는 보호 장비의 장단점을 다룹니다.",
       "paragraphsEn": [
-        "Design systems are evolving from simple component libraries into robust organizational infrastructures. Ben Callahan's new book captures this maturation process by drawing on extensive real-world consulting experience.",
-        "The publication offers structural frameworks designed to handle the growing complexity of modern digital products. It addresses common pitfalls that teams face when scaling their design assets across multiple platforms.",
-        "Professionals can choose between the print edition for pre-order and the immediate digital release of the eBook. This resource aims to bridge the gap between design consistency and engineering efficiency."
+        "Putting a brand new gaming console into a protective case might seem like a compromise on aesthetics. However, many users find that the peace of mind regarding scratch prevention makes it entirely worthwhile. Testing various form factors reveals distinct trade-offs between bulkiness and drop protection.",
+        "Accessory manufacturers are already racing to design gear optimized for the unreleased or newly launched Switch 2 hardware dimensions. Reviewers look closely at button responsiveness, dockability, and overall ergonomics when evaluating these protective shells. A great case must protect the device without hindering the core gaming experience.",
+        "Hardware protection accessories represent a lucrative secondary market for tech and gaming ecosystem products. Understanding user anxieties around device damage allows accessory brands to design higher-margin bundles and premium materials. High satisfaction in accessories often correlates with strong hardware brand loyalty."
       ],
       "paragraphsKo": [
-        "디자인 시스템은 단순한 컴포넌트 라이브러리에서 강력한 조직 인프라로 진화하고 있습니다. 벤 캘러한의 신간은 광범위한 실제 컨설팅 경험을 바탕으로 이러한 성숙 과정을 담아내고 있습니다.",
-        "이 책은 현대 디지털 제품의 증가하는 복잡성을 처리하도록 설계된 구조적 프레임워크를 제공합니다. 여러 플랫폼에서 디자인 자산을 확장할 때 팀이 직면하는 일반적인 함정을 다룹니다.",
-        "실무자들은 사전 예약 중인 인쇄판과 즉시 다운로드 가능한 전자책 중에서 선택할 수 있습니다. 이 리소스는 디자인 일관성과 엔지니어링 효율성 사이의 간극을 좁히는 것을 목표로 합니다."
+        "새로운 게임 콘솔에 보호 케이스를 씌우는 것은 미적 측면에서의 타협처럼 보일 수 있습니다. 그러나 많은 사용자들은 긁힘 방지에 대한 마음의 평안이 그럴 만한 가치가 있다는 것을 알게 됩니다. 다양한 폼팩터를 테스트해보면 부피와 낙하 보호력 사이에 뚜렷한 상충 관계가 드러납니다.",
+        "액세서리 제조업체들은 이미 출시되지 않았거나 새로 출시된 스위치 2 하드웨어 치수에 최적화된 장비를 설계하기 위해 경쟁하고 있습니다. 리뷰어들은 이러한 보호 쉘을 평가할 때 버튼 반응성, 독(dock) 장착 용이성, 전반적인 인체공학적 설계를 면밀히 살펴봅니다. 훌륭한 케이스는 핵심 게임 경험을 방해하지 않으면서 기기를 보호해야 합니다.",
+        "하드웨어 보호 액세서리는 테크 및 게임 생태계 제품을 위한 수익성 높은 2차 시장을 형성합니다. 기기 파손에 대한 사용자의 불안감을 이해함으로써 액세서리 브랜드는 마진이 높은 번들과 프리미엄 소재를 설계할 수 있습니다. 액세서리의 높은 만족도는 종종 강력한 하드웨어 브랜드 충성도로 이어집니다."
       ],
-      "pmPoint": "디자인 시스템 확장 시 컴포넌트 파편화로 인한 프론트엔드 개발 지연 시간을 측정하고, 주기적인 디자인-개발 싱크 지표(Design-Dev Sync Rate)를 KPI로 설정하여 제품 출시 속도를 개선하세요.",
-      "pmCategory": "사용자·UX",
-      "updatedAt": 1797472945858
+      "pmPoint": "하드웨어 번들 상품 기획 시 본체와 파손 방지 액세서리를 결합한 '올인원 안심 패키지'를 구성하고, 개봉 시 흠집 방지 가이드를 노출해 초기 반품률을 낮추고 객단가를 높이세요.",
+      "pmCategory": "결제·커머스",
+      "updatedAt": 1797479598640
     },
     {
       "id": "tech-20261217-06",
       "tab": "tech",
-      "section": "Frontend & UX",
-      "source": "Smashing Magazine",
+      "section": "Tech & Product",
+      "source": "The Verge",
       "date": "2026-12-17",
-      "url": "https://smashingmagazine.com/2026/12/how-make-design-system-documentation-ai-ready/",
-      "title": "How To Make Your Design System Documentation AI-Ready",
-      "titleKo": "디자인 시스템 문서를 AI 에이전트 친화적으로 만드는 방법",
-      "cefr": "C1",
-      "summaryEn": "Luke Murphy analyzes approximately 1,000 agent runs to examine how AI interact with design system documentation. The study highlights where agents fail and offers actionable page-level changes to optimize documentation for AI consumption.",
-      "summaryKo": "루크 머피는 약 1,000회의 에이전트 실행을 분석하여 AI가 디자인 시스템 문서와 상호작용하는 방식을 검토했습니다. 이 연구는 에이전트가 실패하는 지점을 조명하고 AI 활용을 위해 문서를 최적화할 수 있는 실행 가능한 페이지 수준의 개선책을 제시합니다.",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1057612/meta-ray-ban-ai-glasses-muse",
+      "title": "You can talk to Muse on Meta’s AI smart glasses now",
+      "titleKo": "이제 메타의 AI 스마트 안경에서 '뮤즈'와 대화할 수 있습니다",
+      "cefr": "B2",
+      "summaryEn": "Meta is rolling out Muse as a beta feature on its AI smart glasses in the US, allowing users to wake up their glasses using the assistant's name. The feature helps users manage everyday tasks like setting shopping reminders based on their visual field.",
+      "summaryKo": "메타가 미국 내 AI 스마트 안경에 '뮤즈'를 베타 기능으로 출시하여 사용자가 어시스턴트의 이름을 사용하여 안경을 깨울 수 있게 합니다. 이 기능은 사용자가 시야를 바탕으로 쇼핑 리모인더 설정 같은 일상 업무를 관리하도록 돕습니다.",
       "paragraphsEn": [
-        "As AI agents increasingly consume technical documentation to build user interfaces, documentation structure matters more than ever. Luke Murphy examines this shift by analyzing data from roughly 1,000 agent runs.",
-        "The research identifies specific bottlenecks where AI agents misinterpret guidelines or fail to execute expected tasks. Understanding these failure modes allows teams to proactively adjust their content architecture.",
-        "Makers can implement targeted page-level modifications to make their design systems fully AI-ready. This ensures that automated coding assistants can accurately parse, interpret, and apply design tokens."
+        "Meta's latest beta update introduces Muse, a new conversational assistant tailored for its smart glasses lineup. Users can now initiate hands-free interactions simply by speaking the assistant's specific wake word. This update marks a significant step forward in making wearable AI more conversational and context-aware.",
+        "Practical use cases include setting immediate reminders for products seen while shopping or querying environmental details. By processing visual and audio data simultaneously, the glasses act as a seamless extension of the user's perception. This multimodal approach reduces the friction of pulling out a smartphone for minor tasks.",
+        "The deployment of ambient AI assistants on hardware endpoints creates new paradigms for user engagement and data privacy. Product managers must carefully balance proactive suggestion features with transparent consent mechanisms to maintain user trust. Success in the smart eyewear market hinges on delivering genuinely helpful utility without feeling intrusive."
       ],
       "paragraphsKo": [
-        "AI 에이전트가 사용자 인터페이스를 구축하기 위해 기술 문서를 점점 더 많이 참조함에 따라 문서 구조의 중요성이 그 어느 때보다 커졌습니다. 루크 머피는 약 1,000회의 에이전트 실행 데이터를 분석하여 이러한 변화를 조명합니다.",
-        "이 연구는 AI 에이전트가 가이드를 오해하거나 예상된 작업을 수행하지 못하는 구체적인 병목 현상을 파악합니다. 이러한 실패 패턴을 이해하면 팀이 콘텐츠 아키텍처를 선제적으로 조정할 수 있습니다.",
-        "기획자와 개발자는 디자인 시스템을 AI가 완벽히 활용할 수 있도록 타겟팅된 페이지 수준의 수정을 구현할 수 있습니다. 이를 통해 자동화된 코딩 어시스턴트가 디자인 토큰을 정확히 파싱하고 해석하며 적용할 수 있게 됩니다."
+        "메타의 최신 베타 업데이트는 스마트 안경 라인업에 맞춤화된 새로운 대화형 어시스턴트인 뮤즈를 소개합니다. 사용자는 이제 어시스턴트의 특정 호출 말을 말하는 것만으로 핸즈프리 상호작용을 시작할 수 있습니다. 이번 업데이트는 웨어러블 AI를 더욱 대화형이고 맥락을 잘 인식하도록 만드는 데 있어 중요한 진전을 나타냅니다.",
+        "실용적인 사용 사례로는 쇼핑 중에 본 제품에 대한 즉시 리마인더 설정 또는 주변 환경 세부 정보 문의 등이 있습니다. 시각 및 오디오 데이터를 동시에 처리함으로써 안경은 사용자 지각의 매끄러운 확장 역할을 합니다. 이러한 멀티모달 접근 방식은 사소한 작업을 위해 스마트폰을 꺼내는 마찰을 줄여줍니다.",
+        "하드웨어 엔드포인트에 앰비언트 AI 어시스턴트를 배포하는 것은 사용자 참여 및 데이터 프라이버시에 새로운 패러다임을 창출합니다. 제품 관리자는 사용자 신뢰를 유지하기 위해 사전 예방적 제안 기능과 투명한 동의 메커니즘의 균형을 신중하게 맞춰야 합니다. 스마트 아이웨어 시장에서의 성공은 침해적으로 느껴지지 않으면서 진정으로 유용한 효용을 제공하는 데 달려 있습니다."
       ],
-      "pmPoint": "AI 코딩 어시스턴트나 에이전트가 내부 디자인 시스템 문서를 읽고 코드를 생성할 때 발생하는 오류율을 측정하고, 구조화된 마크다운과 API 스펙 문서화를 도입해 에이전트의 태스크 성공률(Task Success Rate)을 극대화하세요.",
-      "pmCategory": "AI 제품·에이전트",
-      "updatedAt": 1797472945858
+      "pmPoint": "음성·AR 기반 웨어러블 기능 설계 시, 시선 기반 객체 인식 후 후속 액션(예: 쇼핑 리마인더)을 제안하는 팝업은 3초 이내에 자동 소멸되도록 하고 물리 버튼으로 즉시 취소할 수 있는 안전장치(Guardrail)를 구현하세요.",
+      "pmCategory": "신뢰·안전·규제",
+      "updatedAt": 1797479598640
     }
   ]
 }
