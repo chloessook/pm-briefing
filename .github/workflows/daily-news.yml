@@ -2,9 +2,17 @@ name: Daily News Auto Update
 
 on:
   schedule:
-    # 매일 한국 시간(KST) 오전 7시 = UTC 22:00
-    - cron: '0 22 * * *'
+    # 매일 한국 시간(KST) 새벽 5시(UTC 20:00)부터 23시(UTC 14:00)까지 매시간 정각 실행
+    # -> 오늘자 기사가 이미 정상 완료되면 1초 만에 자동 스킵, 미완료/실패 시 성공할 때까지 매시간 재시도
+    - cron: '0 20-23 * * *'
+    - cron: '0 0-14 * * *'
   workflow_dispatch:
+    inputs:
+      force:
+        description: '오늘 기사가 이미 있어도 강제로 다시 수집/보강'
+        required: false
+        default: 'false'
+        type: boolean
 
 permissions:
   contents: write
@@ -25,6 +33,7 @@ jobs:
         env:
           GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
           GEMINI_MODEL: gemini-2.5-flash
+          FORCE_UPDATE: ${{ github.event.inputs.force || 'false' }}
         run: node scripts/fetch_news.mjs
 
       - name: Commit and push updated articles.json
