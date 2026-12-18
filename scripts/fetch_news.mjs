@@ -3,8 +3,8 @@
  * Daily News Auto-Fetcher for GitHub Actions (Zero dependencies, Node 20+)
  * - Fetches Korean business news (Maeil Business Newspaper RSS)
  * - Fetches Global Tech/PM news (TechCrunch, Smashing Magazine, The Verge RSS)
- * - Uses batched Gemini API calls (2 calls total/day -> avoids 429 rate limits)
- * - Generates concrete, actionable PM insights (no generic filler)
+ * - Uses batched Gemini API calls (avoids 429 rate limits)
+ * - Generates concrete, actionable PM insights (15y Hands-on Principal PM)
  * - Merges into data/articles.json (retains last 30 days)
  */
 
@@ -221,19 +221,24 @@ async function enrichMkBatch(pickedMk, todayStr, idOffset = 0) {
   }));
 
   const prompt = `
-당신은 10년 차 시니어 프로덕트 매니저(PM) 에디터입니다.
+당신은 실무 화면·지표·스펙을 직접 챙기면서도 수익 모델·아키텍처·거버넌스 의사결정까지 주도하는 15년 차 핸즈온(Hands-on) 수석 프로덕트 매니저(Principal PM) 에디터입니다.
 아래 한국어 경제/IT 뉴스 기사 ${inputItems.length}건을 각각 PM 관점으로 분석해 **JSON 배열**로만 출력하세요.
 
 [매우 중요한 pmPoint 작성 규칙]
-- 절대 금지: "~가 어떤 영향을 미치는지 검토해 보세요", "~를 고려해야 합니다", "~가 중요합니다" 같은 막연하고 추상적인 일반론 금지.
-- 필수 조건: 기사 속 구체적인 사실·시장 변화·기술·규제 내용을 직접 인용하여, PM이 실제 제품 기획·UX 설계·핵심 지표(KPI)·과금/구독 모델·온보딩·운영 정책에 **당장 어떻게 활용할 수 있는지 구체적인 실행 방안과 시사점**을 1~2문장으로 작성하세요.
-- 좋은 예시: "구독형 AI 재계약 기준이 좌석 수에서 업무 완결률로 이동함에 따라, 관리자 대시보드에 부서별 활성률과 절감 시간을 시각화하고 핵심 직군 2~3개의 반복 워크플로우 완결 기능을 최우선 로드맵에 배치해야 합니다."
+- 형식·분량: 공백 포함 350~450자 내외의 단일 한국어 문단으로 작성하세요 (줄바꿈, 불릿 기호, 마크다운 강조(** 등) 절대 금지).
+- 도입부: 기사 속 구체적인 문제·병목과 직접 확인된 사실·수치·사례로 시작하세요 ("~가 중요합니다", "~를 검토해 보세요" 같은 일반론 및 기사에 없는 수치 창작 절대 금지).
+- 핵심 패턴: 문장 중간에 반드시 정확히 아래 형식을 사용하세요:
+  "PM 관점의 점검 포인트는 ① ..., ② ..., ③ ...입니다."
+  (①, ②, ③에는 현장 실무(화면 UX·온보딩·워크플로우 마찰·엣지 케이스/실패 복구)와 시니어 의사결정(아키텍처·데이터 흐름, 핵심 KPI/가드레일 지표, 과금/원가·지연 트레이드오프, SLA·권한/거버넌스)을 균형 있게 섞어 구체적으로 제시)
+- 마무리: 마지막 1문장은 현재 즉시 상용 적용 가능한 영역과 아직 초기 단계/한계가 남은 영역을 구분해 정리하세요.
+- 톤: 별도 편집 없이 브리핑에 바로 쓸 수 있는 건조하고 밀도 높은 한국어 실무 문체.
+- 좋은 예시: "구독형 AI 도구의 재계약 기준이 좌석 수에서 업무 완결률로 이동하면서, 사용률 30% 미만 부서의 라이선스 회수와 ROI 입증 병목이 동시에 나타나고 있습니다. PM 관점의 점검 포인트는 ① 전사 일괄 온보딩 대신 핵심 직군 2~3개의 반복 작업에 현재 화면 컨텍스트를 자동 주입하는 워크플로우 UX, ② 좌석당 고정비에 추론 크레딧을 결합한 하이브리드 과금과 부서별 활성률·절감 시간 KPI 및 오류율 가드레일, ③ 실행 전 Diff 미리보기 승인과 권한·감사 로그로 오작동 엣지 케이스를 차단하는 거버넌스 설계입니다. 현재는 정형화된 고빈도 직군의 반복 워크플로우 자동화와 ROI 대시보드가 즉시 프로덕션 적용 범위이며, 전사 비정형 업무의 완전 자율 실행은 책임·권한 체계가 정립되기 전까지 초기 제한 검증 단계로 구분해야 합니다."
 
 각 원소는 입력의 idx 순서대로 아래 키를 모두 포함해야 합니다:
 - "idx": 입력 번호 (number)
 - "summary": 기사 핵심 요약 1~2문장 (한국어)
 - "paragraphs": 기사 핵심 내용을 읽기 좋게 정리한 3개 문단 배열 (각 2~3문장, 사실 기반)
-- "pmPoint": 위 규칙을 엄격히 지킨 구체적 PM 실무 시사점 및 활용 방안 (1~2문장, 한국어)
+- "pmPoint": 위 규칙을 엄격히 지킨 공백 포함 350~450자 내외 단일 문단 PM 실무 시사점 (한국어)
 - "pmCategory": 다음 8개 중 정확히 1개 선택: ${JSON.stringify(PM_CATEGORIES)}
 
 [입력 기사 목록]
@@ -283,13 +288,18 @@ async function enrichTechBatch(pickedTech, todayStr, idOffset = 0) {
   }));
 
   const prompt = `
-You are a Senior Product Manager & bilingual tech editor.
+You are a hands-on Principal Product Manager (15 years of experience) & bilingual tech editor who drives both concrete product/UX specs and architecture, unit economics, and governance decisions.
 Analyze the following ${inputItems.length} English tech news articles and output a **JSON array** matching each item's "idx".
 
 [CRITICAL rules for "pmPoint" in Korean]
-- STRICTLY FORBIDDEN: Generic filler like "~를 어떻게 적용할지 검토해 보세요" or "~가 중요합니다".
-- REQUIRED: Ground your takeaway in the specific product/UX/architecture/business mechanism from the article, and give concrete, actionable advice on what a PM should design, measure (KPI/guardrail), price, or ship in their own product (1-2 sharp Korean sentences).
-- Good example: "신규 AI 기능 기획 시 빈 채팅창 대신 현재 화면 데이터를 자동 컨텍스트로 주입하고, 클릭형 액션 칩 + 실행 전 Diff 미리보기 승인 단계를 결합해 초기 이탈을 줄이세요."
+- Format & length: Write a single Korean paragraph of about 350–450 characters including spaces (NO line breaks, NO bullet symbols, NO markdown bold/emphasis).
+- Opening: Start with the concrete problem/bottleneck and directly verified facts, numbers, or cases from the article (STRICTLY FORBIDDEN: generic filler like "~가 중요합니다", "~를 검토해 보세요", or fabricating numbers not in the article).
+- Core pattern: The middle of the paragraph MUST use this exact Korean template:
+  "PM 관점의 점검 포인트는 ① ..., ② ..., ③ ...입니다."
+  (Balance hands-on product/UX execution — onboarding, UI friction, edge cases/failure recovery — with senior trade-offs — architecture/data flow, KPI/guardrail metrics, pricing/cost/latency, SLA/permissions/governance.)
+- Closing: The final 1 sentence must distinguish what is ready for immediate production adoption today vs. what remains early-stage/limited.
+- Tone: Dry, dense, executive-ready Korean practical prose usable directly in a briefing without editing.
+- Good example: "AI 코딩 에이전트 도입이 늘어도 실제 PR 병합까지 이어지지 않는 병목은 모델 성능보다 저장소 컨텍스트 단절과 리뷰 부담 증가에서 비롯됩니다. PM 관점의 점검 포인트는 ① 이슈·코드베이스·테스트 결과를 자동 연결해 프롬프트 입력 마찰을 없애는 워크플로우 UX와 컨텍스트 파이프라인, ② 생성 코드 수락률뿐 아니라 리뷰 소요 시간·회귀 버그율·토큰 원가를 함께 보는 품질 가드레일과 SLA, ③ 대량 수정 시 자동 롤백·Diff 미리보기·권한 경계를 강제하는 실패 복구 거버넌스입니다. 현재는 단일 파일 리팩터링·테스트 보강·보일러플레이트 생성이 즉시 상용 적용 가능한 영역이며, 다중 서비스 아키텍처 변경이나 레거시 대규모 마이그레이션은 인간 리뷰를 전제한 초기 보조 단계로 범위를 제한해야 합니다."
 
 Each element in the JSON array must include:
 - "idx": input number
@@ -299,7 +309,7 @@ Each element in the JSON array must include:
 - "summaryKo": Natural Korean translation of summaryEn
 - "paragraphsEn": Array of 3 clean English paragraphs (2-3 sentences each)
 - "paragraphsKo": Array of 3 natural Korean paragraphs matching paragraphsEn one-by-one (MUST be strictly in Korean; NEVER leave untranslated English)
-- "pmPoint": Concrete, actionable PM takeaway in Korean following the rules above
+- "pmPoint": Single Korean paragraph (~350-450 chars) strictly following the CRITICAL rules above
 - "pmCategory": Pick exactly one from ${JSON.stringify(PM_CATEGORIES)}
 
 [Input Articles]
@@ -415,52 +425,4 @@ async function main() {
   }
 
   const pickedMk = mkCandidates.slice(0, needMkCount);
-  const pickedTech = techCandidates.slice(0, needTechCount);
-  console.log(`Found new candidates -> MK: ${pickedMk.length}, Tech: ${pickedTech.length}`);
-
-  // 4건씩 소배치 분할 호출 (타임아웃 방지 + 무료 티어 RPM 준수)
-  const mkIdOffset = todayCompleteMk.length;
-  const techIdOffset = todayCompleteTech.length;
-  const mkArticles = [];
-  for (let i = 0; i < pickedMk.length; i += 4) {
-    const chunk = pickedMk.slice(i, i + 4);
-    const part = await enrichMkBatch(chunk, todayStr, mkIdOffset + i);
-    mkArticles.push(...part);
-    if (GEMINI_API_KEY && i + 4 < pickedMk.length) await new Promise(r => setTimeout(r, 2000));
-  }
-  if (GEMINI_API_KEY && pickedMk.length && pickedTech.length) {
-    await new Promise(r => setTimeout(r, 2000));
-  }
-  const techArticles = [];
-  for (let i = 0; i < pickedTech.length; i += 3) {
-    const chunk = pickedTech.slice(i, i + 3);
-    const part = await enrichTechBatch(chunk, todayStr, techIdOffset + i);
-    techArticles.push(...part);
-    if (GEMINI_API_KEY && i + 3 < pickedTech.length) await new Promise(r => setTimeout(r, 2000));
-  }
-  const newArticles = [...mkArticles, ...techArticles];
-
-  // Merge and prune older than KEEP_DAYS
-  const cutoffDate = getKstDateStr(new Date(Date.now() - KEEP_DAYS * 86400 * 1000));
-  const mergedMap = new Map();
-  for (const art of [...newArticles, ...keptExisting]) {
-    if (!art || !art.id) continue;
-    if (art.date && art.date < cutoffDate) continue;
-    if (!mergedMap.has(art.id)) mergedMap.set(art.id, art);
-  }
-
-  const finalArticles = Array.from(mergedMap.values());
-  fs.mkdirSync(path.dirname(DATA_PATH), { recursive: true });
-  fs.writeFileSync(
-    DATA_PATH,
-    JSON.stringify({ updatedAt: new Date().toISOString(), date: todayStr, articles: finalArticles }, null, 2),
-    'utf8'
-  );
-
-  console.log(`Saved ${finalArticles.length} total articles (${newArticles.length} newly generated) to data/articles.json`);
-}
-
-main().catch(err => {
-  console.error(err);
-  process.exit(1);
-});
+  const pickedTech = tech
