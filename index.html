@@ -124,6 +124,7 @@
       #discussForm { display: flex !important; width: 100% !important; gap: 8px !important; }
       #discussInput { flex: 1 1 0% !important; min-width: 0 !important; width: 100% !important; }
       #discussSubmitBtn { flex-shrink: 0 !important; white-space: nowrap !important; }
+      #toggleDiscussExpandBtn { display: none !important; }
     }
     /* 스크롤바 정돈 */
     ::-webkit-scrollbar { width: 6px; height: 6px; }
@@ -351,7 +352,7 @@ create policy "Allow anon all" on public.news_app_state
           <h2 id="discussModalTitle" class="text-sm sm:text-base font-bold text-slate-900 truncate">이 항목으로 대화</h2>
         </div>
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
-          <button id="toggleDiscussExpandBtn" type="button" class="hidden sm:inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50 whitespace-nowrap" title="창 크게 보기">⤢ 확대</button>
+          <button id="toggleDiscussExpandBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50 whitespace-nowrap" title="창 크게 보기">⤢ 확대</button>
           <button id="saveDiscussToNotesBtn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold transition whitespace-nowrap">내 노트에 저장</button>
           <button id="closeDiscussModalBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50 whitespace-nowrap">닫기</button>
         </div>
