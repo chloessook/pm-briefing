@@ -17,6 +17,7 @@ const GEMINI_MODEL = (process.env.GEMINI_MODEL || 'gemini-2.5-flash').trim();
 const MAX_MK = Number(process.env.MAX_MK_ARTICLES || 8);
 const MAX_TECH = Number(process.env.MAX_TECH_ARTICLES || 6);
 const KEEP_DAYS = 30;
+const FORCE_UPDATE = String(process.env.FORCE_UPDATE || '').toLowerCase() === 'true';
 
 const MK_FEEDS = [
   { url: 'https://www.mk.co.kr/rss/30000001/', section: '종합' },
@@ -355,12 +356,26 @@ async function main() {
     }
   }
 
+  // 0. 오늘자 기사가 이미 정상 완료(매일경제·Tech 모두 충분하고 번역/PM포인트 완성)되었으면 즉시 스킵
+  const todayCompleteMk = existing.filter(a => a.date === todayStr && a.tab === 'mk' && !isIncompleteArticle(a));
+  const todayCompleteTech = existing.filter(a => a.date === todayStr && a.tab === 'tech' && !isIncompleteArticle(a));
+  const minMkNeeded = Math.min(MAX_MK, 4);
+  const minTechNeeded = Math.min(MAX_TECH, 3);
+  if (!FORCE_UPDATE && todayCompleteMk.length >= minMkNeeded && todayCompleteTech.length >= minTechNeeded) {
+    console.log(`[Daily News] ${todayStr} already complete (MK: ${todayCompleteMk.length}, Tech: ${todayCompleteTech.length}). Skipping hourly retry.`);
+    return;
+  }
+
   // 기존 오늘자 기사 중 이전 폴백 문구 또는 Tech 한글 번역 누락 기사는 재수집/재생성할 수 있도록 제외
   const keptExisting = existing.filter(a => !(a.date === todayStr && isIncompleteArticle(a)));
   const removedGenericCount = existing.length - keptExisting.length;
   if (removedGenericCount > 0) {
     console.log(`[Daily News] Replacing ${removedGenericCount} incomplete/fallback articles from ${todayStr} with full AI summaries & translations.`);
   }
+
+  const needMkCount = Math.max(0, MAX_MK - todayCompleteMk.length);
+  const needTechCount = Math.max(0, MAX_TECH - todayCompleteTech.length);
+  console.log(`[Daily News] Need to fetch -> MK: ${needMkCount} (have ${todayCompleteMk.length}), Tech: ${needTechCount} (have ${todayCompleteTech.length})`);
 
   const seenUrls = new Set(keptExisting.map(a => a.url).filter(Boolean));
   const seenTitles = new Set(keptExisting.map(a => a.title).filter(Boolean));
@@ -399,15 +414,17 @@ async function main() {
     }
   }
 
-  const pickedMk = mkCandidates.slice(0, MAX_MK);
-  const pickedTech = techCandidates.slice(0, MAX_TECH);
+  const pickedMk = mkCandidates.slice(0, needMkCount);
+  const pickedTech = techCandidates.slice(0, needTechCount);
   console.log(`Found new candidates -> MK: ${pickedMk.length}, Tech: ${pickedTech.length}`);
 
   // 4건씩 소배치 분할 호출 (타임아웃 방지 + 무료 티어 RPM 준수)
+  const mkIdOffset = todayCompleteMk.length;
+  const techIdOffset = todayCompleteTech.length;
   const mkArticles = [];
   for (let i = 0; i < pickedMk.length; i += 4) {
     const chunk = pickedMk.slice(i, i + 4);
-    const part = await enrichMkBatch(chunk, todayStr, i);
+    const part = await enrichMkBatch(chunk, todayStr, mkIdOffset + i);
     mkArticles.push(...part);
     if (GEMINI_API_KEY && i + 4 < pickedMk.length) await new Promise(r => setTimeout(r, 2000));
   }
@@ -417,7 +434,7 @@ async function main() {
   const techArticles = [];
   for (let i = 0; i < pickedTech.length; i += 3) {
     const chunk = pickedTech.slice(i, i + 3);
-    const part = await enrichTechBatch(chunk, todayStr, i);
+    const part = await enrichTechBatch(chunk, todayStr, techIdOffset + i);
     techArticles.push(...part);
     if (GEMINI_API_KEY && i + 3 < pickedTech.length) await new Promise(r => setTimeout(r, 2000));
   }
