@@ -425,4 +425,52 @@ async function main() {
   }
 
   const pickedMk = mkCandidates.slice(0, needMkCount);
-  const pickedTech = tech
+  const pickedTech = techCandidates.slice(0, needTechCount);
+  console.log(`Found new candidates -> MK: ${pickedMk.length}, Tech: ${pickedTech.length}`);
+
+  // 4건씩 소배치 분할 호출 (타임아웃 방지 + 무료 티어 RPM 준수)
+  const mkIdOffset = todayCompleteMk.length;
+  const techIdOffset = todayCompleteTech.length;
+  const mkArticles = [];
+  for (let i = 0; i < pickedMk.length; i += 4) {
+    const chunk = pickedMk.slice(i, i + 4);
+    const part = await enrichMkBatch(chunk, todayStr, mkIdOffset + i);
+    mkArticles.push(...part);
+    if (GEMINI_API_KEY && i + 4 < pickedMk.length) await new Promise(r => setTimeout(r, 2000));
+  }
+  if (GEMINI_API_KEY && pickedMk.length && pickedTech.length) {
+    await new Promise(r => setTimeout(r, 2000));
+  }
+  const techArticles = [];
+  for (let i = 0; i < pickedTech.length; i += 3) {
+    const chunk = pickedTech.slice(i, i + 3);
+    const part = await enrichTechBatch(chunk, todayStr, techIdOffset + i);
+    techArticles.push(...part);
+    if (GEMINI_API_KEY && i + 3 < pickedTech.length) await new Promise(r => setTimeout(r, 2000));
+  }
+  const newArticles = [...mkArticles, ...techArticles];
+
+  // Merge and prune older than KEEP_DAYS
+  const cutoffDate = getKstDateStr(new Date(Date.now() - KEEP_DAYS * 86400 * 1000));
+  const mergedMap = new Map();
+  for (const art of [...newArticles, ...keptExisting]) {
+    if (!art || !art.id) continue;
+    if (art.date && art.date < cutoffDate) continue;
+    if (!mergedMap.has(art.id)) mergedMap.set(art.id, art);
+  }
+
+  const finalArticles = Array.from(mergedMap.values());
+  fs.mkdirSync(path.dirname(DATA_PATH), { recursive: true });
+  fs.writeFileSync(
+    DATA_PATH,
+    JSON.stringify({ updatedAt: new Date().toISOString(), date: todayStr, articles: finalArticles }, null, 2),
+    'utf8'
+  );
+
+  console.log(`Saved ${finalArticles.length} total articles (${newArticles.length} newly generated) to data/articles.json`);
+}
+
+main().catch(err => {
+  console.error(err);
+  process.exit(1);
+});
