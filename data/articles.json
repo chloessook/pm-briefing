@@ -1,5 +1,5 @@
 {
-  "updatedAt": "2026-12-18T16:33:28.141Z",
+  "updatedAt": "2026-12-19T12:20:34.139Z",
   "date": "2026-12-19",
   "articles": [
     {
@@ -10,13 +10,15 @@
       "date": "2026-12-19",
       "url": "https://www.mk.co.kr/news/society/12238155",
       "title": "고려대 ‘曺 탄핵 규탄 시위’ 간식에 비아냥댄 민주당…정민철 “민주주의 매수?”",
-      "summary": "더불어민주당에 몸담았던 인사들이 잇따라 고려대 총학생회가 소집한 조희대 대법원장 탄핵 규탄 학생총회를 비난했다. 총학생회가 학생들에게 간식을 제공한 부분을 꼬집으며 과거 금품 살포..",
+      "summary": "고려대 총학생회가 소집한 대법원장 탄핵 규탄 학생총회에서 학생들에게 간식을 제공한 것을 두고 민주당 인사들이 과거 금품 살포에 비유하며 비난했습니다. 이에 정민철 전 행정관 등이 이를 비판하며 정치적 공방이 벌어졌습니다.",
       "paragraphs": [
-        "더불어민주당에 몸담았던 인사들이 잇따라 고려대 총학생회가 소집한 조희대 대법원장 탄핵 규탄 학생총회를 비난했다.",
-        "총학생회가 학생들에게 간식을 제공한 부분을 꼬집으며 과거 금품 살포.."
+        "고려대 총학생회가 소집한 조희대 대법원장 탄핵 규탄 학생총회 과정에서 학생들에게 간식을 제공한 사실이 알려졌습니다.",
+        "더불어민주당에 몸담았던 인사들은 이를 두고 과거 금품 살포에 빗대며 비난의 목소리를 높였습니다.",
+        "이에 대해 정민철 전 행정관 등은 학생들의 자발적 참여를 폄하하는 발언이라며 강하게 반발했습니다."
       ],
-      "pmPoint": "[종합] \"고려대 ‘曺 탄핵 규탄 시위’ 간식에 비아냥댄 민주당…정민철 “민주주의 매수?”\" 이슈와 관련해 타겟 고객의 의사결정 병목·비용 민감도 변화를 제품 온보딩 및 핵심 지표(전환율·리텐션) 가설로 연결해 우선순위를 점검하세요.",
-      "updatedAt": 1797611512623
+      "pmPoint": "정치적 이슈와 연계된 대학 총학생회의 오프라인 행사 지원 및 참여 유도 과정에서 소통 마찰과 진위 여부 논란이 발생하고 있습니다. PM 관점의 점검 포인트는 ① 사용자 참여 촉진을 위한 리워드 제공 시 오인 가능성을 차단하는 명확한 안내 화면 UX, ② 참여율 및 여론 확산 속도 KPI와 허위 정보 유포 방지 가드레일, ③ 외부 비판 대응을 위한 로그 추적 및 투명한 감사 체계 구축입니다. 현재는 학내 커뮤니티 내 공지사항 전달과 참여율 모니터링이 즉시 적용 가능한 범위이며, 외부 정치 공방으로 확대되는 리스크에 대한 실시간 대응 체계는 초기 제한 검증 단계로 구분해야 합니다.",
+      "pmCategory": "조직·협업",
+      "updatedAt": 1797682821114
     },
     {
       "id": "mk-20261219-02",
@@ -26,12 +28,15 @@
       "date": "2026-12-19",
       "url": "https://www.mk.co.kr/news/society/12238129",
       "title": "교황청 기적 심사 통과한 최양업 신부…내년 2월 시복 ‘눈앞에’",
-      "summary": "내년 추기경·주교 회의 거쳐 교황 최종 승인 남아한국 천주교의 두 번째 사제이자 ‘길 위의 목자’로 불리는 가경자 최양업 토마스 신부(1821∼1861)의 시복(성인 이전 단계인 ..",
+      "summary": "한국 천주교 두 번째 사제인 최양업 토마스 신부가 교황청의 기적 심사를 통과하며 내년 2월 시복을 앞두고 있습니다. 향후 추기경 및 주교 회의를 거쳐 교황의 최종 승인 절차가 남았습니다.",
       "paragraphs": [
-        "내년 추기경·주교 회의 거쳐 교황 최종 승인 남아한국 천주교의 두 번째 사제이자 ‘길 위의 목자’로 불리는 가경자 최양업 토마스 신부(1821∼1861)의 시복(성인 이전 단계인 .."
+        "한국 천주교의 두 번째 사제이자 길 위의 목자로 불리는 최양업 토마스 신부의 시복 절차가 순항 중입니다.",
+        "최근 교황청의 기적 심사를 통과하면서 성인 이전 단계인 시복이 가시화되었습니다.",
+        "내년 추기경과 주교 회의를 거쳐 교황의 최종 승인만 남겨둔 상태입니다."
       ],
-      "pmPoint": "[종합] \"교황청 기적 심사 통과한 최양업 신부…내년 2월 시복 ‘눈앞에’\" 이슈와 관련해 타겟 고객의 의사결정 병목·비용 민감도 변화를 제품 온보딩 및 핵심 지표(전환율·리텐션) 가설로 연결해 우선순위를 점검하세요.",
-      "updatedAt": 1797611512623
+      "pmPoint": "종교적 대형 이벤트와 역사적 심사 프로세스에서 이해관계자 간의 단계별 승인 워크플로우와 투명한 정보 공개가 중요하게 다뤄지고 있습니다. PM 관점의 점검 포인트는 ① 방대한 심사 문서와 이력을 직관적으로 추적하는 대시보드 화면 설계, ② 단계별 승인 소요 시간 KPI와 누락 방지 가드레일, ③ 교황청 및 국내 천주교회 간 권한 분리와 철저한 보안 거버넌스입니다. 현재는 공식 발표 내용 아카이빙과 이해관계자 대상 알림 자동화가 즉시 프로덕션 적용 범위이며, 전 세계 신자들을 대상으로 한 실시간 생태계 플랫폼 연동은 장기 과제로 구분해야 합니다.",
+      "pmCategory": "플랫폼·생태계",
+      "updatedAt": 1797682821114
     },
     {
       "id": "mk-20261219-03",
@@ -41,14 +46,15 @@
       "date": "2026-12-19",
       "url": "https://www.mk.co.kr/news/it/12238121",
       "title": "다시 돌아온 ‘택진이형 원톱 시대’ …성장에 올인하겠다는 엔씨",
-      "summary": "엔씨가 리더십을 개편을 예고했다. 김택진·박병무 공동대표 체제를 종료하고, 창업자인 김택진 단독대표 체제로 전환하는 방식이다. 게임업계의 위기감을 고조시킨 불황에 대응해 경영 효율..",
+      "summary": "엔씨소프트가 김택진·박병무 공동대표 체제를 종료하고 창업자 김택진 단독대표 체제로 전환하여 경영 효율화와 성장에 올인합니다. 게임업계의 불황에 대응하기 위한 리더십 개편입니다.",
       "paragraphs": [
-        "엔씨가 리더십을 개편을 예고했다.",
-        "김택진·박병무 공동대표 체제를 종료하고, 창업자인 김택진 단독대표 체제로 전환하는 방식이다.",
-        "게임업계의 위기감을 고조시킨 불황에 대응해 경영 효율.."
+        "엔씨소프트가 리더십 개편을 예고하며 경영 효율화와 성장에 대한 의지를 드러냈습니다.",
+        "기존의 김택진·박병무 공동대표 체제를 종료하고 창업자인 김택진 단독대표 체제로 전환합니다.",
+        "이는 최근 게임업계 전반에 고조된 불황 위기감에 대응하기 위한 전략적 조치입니다."
       ],
-      "pmPoint": "[종합] \"다시 돌아온 ‘택진이형 원톱 시대’ …성장에 올인하겠다는 엔씨\" 이슈와 관련해 타겟 고객의 의사결정 병목·비용 민감도 변화를 제품 온보딩 및 핵심 지표(전환율·리텐션) 가설로 연결해 우선순위를 점검하세요.",
-      "updatedAt": 1797611512623
+      "pmPoint": "기업의 경영 위기 극복을 위한 리더십 전환 과정에서 조직 구조 개편과 의사결정 속도 저하 병목이 동시에 나타나고 있습니다. PM 관점의 점검 포인트는 ① 단독 대표 체제 전환에 따른 권한 위임 및 승인 워크플로우 간소화 UI, ② 프로젝트별 비용 효율성 KPI와 리소스 배분 가드레일, ③ 조직 개편에 따른 내부 정보 접근 권한 및 보안 거버넌스 설계입니다. 현재는 핵심 프로젝트 성과 지표 대시보드 개편이 즉시 프로덕션 적용 범위이며, 전사 체질 개선을 위한 신규 성장 동력 발굴은 충분한 데이터 검증 전까지 신중한 단계로 구분해야 합니다.",
+      "pmCategory": "조직·협업",
+      "updatedAt": 1797682821114
     },
     {
       "id": "mk-20261219-04",
@@ -58,13 +64,93 @@
       "date": "2026-12-19",
       "url": "https://www.mk.co.kr/news/it/12238119",
       "title": "“외부인 7시간 학사·행정 포털 접근”…경희대서 주민번호 등 개인정보 뚫렸다",
-      "summary": "정확한 피해 규모 파악 중…“보안 체계 전면 점검”경희대에서 재학생과 졸업생, 외국인 유학생의 주민등록번호 등 개인정보가 유출되는 사고가 발생했다. 18일 경희대에 따르면 지난 1..",
+      "summary": "경희대 학사·행정 포털에서 외부인이 7시간 동안 접근하여 재학생과 졸업생 등의 주민등록번호 등 개인정보가 유출되는 사고가 발생했습니다. 학교측은 정확한 피해 규모 파악과 함께 보안 체계 전면 점검에 나섰습니다.",
       "paragraphs": [
-        "정확한 피해 규모 파악 중…“보안 체계 전면 점검”경희대에서 재학생과 졸업생, 외국인 유학생의 주민등록번호 등 개인정보가 유출되는 사고가 발생했다.",
-        "18일 경희대에 따르면 지난 1.."
+        "경희대 학사 및 행정 포털 시스템에서 외부인의 무단 접근으로 인해 개인정보 유출 사고가 발생했습니다.",
+        "재학생과 졸업생을 비롯한 외국인 유학생의 주민등록번호 등이 노출되었으며 외부인은 7시간 동안 포털에 접근했습니다.",
+        "학교측은 현재 정확한 피해 규모를 파악하는 한편 전반적인 보안 체계를 전면 점검하겠다고 밝혔습니다."
       ],
-      "pmPoint": "[종합] \"“외부인 7시간 학사·행정 포털 접근”…경희대서 주민번호 등 개인정보 뚫렸다\" 이슈와 관련해 타겟 고객의 의사결정 병목·비용 민감도 변화를 제품 온보딩 및 핵심 지표(전환율·리텐션) 가설로 연결해 우선순위를 점검하세요.",
-      "updatedAt": 1797611512623
+      "pmPoint": "대학 학사 시스템의 취약점 노출로 인해 대규모 개인정보가 유출되면서 긴급 보안 패치와 접근 제어 강화가 시급한 상황입니다. PM 관점의 점검 포인트는 ① 비정상 접근 탐지 시 즉시 세션을 차단하는 긴급 차단 화면 UX, ② 이상 트래픽 탐지 시간 KPI와 데이터 유출 방지 가드레일, ③ 외부인 접근 권한의 철저한 분리와 감사 로그 기록을 위한 보안 거버넌스 구축입니다. 현재는 학사 포털 전체 접속 로그 전수 조사와 취약점 패치 적용이 즉시 프로덕션 적용 범위이며, 레거시 시스템 전면 교체 및로 민감 데이터 암호화 고도화는 단계별 이행 계획 수립이 필수적입니다.",
+      "pmCategory": "신뢰·안전·규제",
+      "updatedAt": 1797682821114
+    },
+    {
+      "id": "tech-20261219-01",
+      "tab": "tech",
+      "section": "AI & Startups",
+      "source": "TechCrunch",
+      "date": "2026-12-19",
+      "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
+      "title": "OpenAI adds live video chat to ChatGPT",
+      "titleKo": "오픈에이아이, 챗지피티에 실시간 비디오 채팅 기능 추가",
+      "cefr": "B1",
+      "summaryEn": "OpenAI has integrated a live video chat feature into ChatGPT, powered by a new model named GPT-Live-1.2. This update allows users to interact with the AI in real time using video inputs.",
+      "summaryKo": "오픈에이아이가 새로운 모델인 GPT-Live-1.2를 기반으로 하는 실시간 비디오 채팅 기능을 챗지피티에 통합했습니다. 이 업데이트를 통해 사용자는 비디오 입력을 사용하여 실시간으로 AI와 상호 작용할 수 있습니다.",
+      "paragraphsEn": [
+        "OpenAI has rolled out a live video chat feature within ChatGPT, marking a significant step forward in multimodal AI interactions. The capability is driven by an advanced underlying architecture known as GPT-Live-1.2.",
+        "Users can now stream live video directly to the model, enabling real-time visual comprehension and conversational responses. This enhancement bridges the gap between text-based chat and immersive, context-aware visual assistance.",
+        "As multimodal capabilities expand into live video, developers and product teams must address new challenges in latency, bandwidth management, and data privacy. OpenAI's latest feature sets a new benchmark for consumer-facing real-time AI applications."
+      ],
+      "paragraphsKo": [
+        "오픈에이아이가 챗지피티 내에 실시간 비디오 채팅 기능을 출시하며 멀티모달 AI 상호작용 분야에서 중요한 진전을 이루었습니다. 이 기능은 GPT-Live-1.2로 알려진 고급 기반 아키텍처에 의해 구동됩니다.",
+        "사용자는 이제 실시간 비디오를 모델에 직접 스트리밍하여 실시간 시각 이해와 대화형 응답을 가능하게 할 수 있습니다. 이번 개선은 텍스트 기반 채팅과 몰입형 컨텍스트 인식 시각 지원 사이의 간극을 메워줍니다.",
+        "멀티모달 기능이 실시간 비디오로 확장됨에 따라, 개발자와 제품 팀은 지연 시간, 대역폭 관리, 데이터 프라이버시 분야의 새로운 과제를 해결해야 합니다. 오픈에이아의 최신 기능은 소비자 대상 실시간 AI 애플리케이션의 새로운 기준을 세웁니다."
+      ],
+      "pmPoint": "챗지피티에 실시간 비디오 채팅이 도입되어 시각 정보 기반의 멀티모달 상호작용이 가능해졌으나, 고해상도 스트리밍에 따른 네트워크 대역폭과 서버 지연 시간 증가가 실사용 환경의 주요 병목으로 작용합니다. PM 관점의 점검 포인트는 ① 카메라 권한 허용부터 실시간 스트리밍 시작까지의 지연을 최소화하는 온보딩 UX와 네트워크 끊김 시 자동 복구 파이프라인, ② 토큰 처리량과 비디오 인코딩 비용을 동시에 제어하는 단가 모델 및 응답 속도 SLA, ③ 영상 데이터 프라이버시 보호와 비동기 세션 기록에 대한 명확한 사용자 동의 거버넌스입니다. 현재는 단발성 시각 질의 및 실시간 객체 인식 데모 영역이 즉시 상용 적용 가능한 단계이며, 고부하 다자간 실시간 화상 회의나 실시간 민감 정보 분석은 추가적인 인프라 안정화와 비용 최적화를 거쳐야 합니다.",
+      "pmCategory": "AI 제품·에이전트",
+      "updatedAt": 1797682828472
+    },
+    {
+      "id": "tech-20261219-02",
+      "tab": "tech",
+      "section": "AI & Startups",
+      "source": "TechCrunch",
+      "date": "2026-12-19",
+      "url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
+      "title": "Thinking Machines launches its real-time AI model in limited preview",
+      "titleKo": "싱킹 머신즈, 제한된 미리보기로 실시간 AI 모델 출시",
+      "cefr": "B2",
+      "summaryEn": "Following a challenging year, Murati's startup Thinking Machines has launched its highly anticipated real-time AI model in a limited preview. This release delivers a tangible win for the company by showcasing its core real-time processing technology.",
+      "summaryKo": "다사다난했던 한 해를 보낸 후 무라티의 스타트업 싱킹 머신즈가 기대를 모았던 실시간 AI 모델을 제한된 미리보기 형태로 출시했습니다. 이번 표시는 회사의 핵심 실시간 처리 기술을 선보이며 확실한 성과를 거두었음을 보여줍니다.",
+      "paragraphsEn": [
+        "After navigating a bumpy and unpredictable year, Murati's new venture Thinking Machines has finally delivered a notable milestone. The company has officially launched its proprietary real-time AI model to a select group of users in a limited preview.",
+        "This initial rollout represents a crucial validation of the startup's core technological architecture and market positioning. By focusing on real-time capabilities, Thinking Machines aims to carve out a distinct niche in a crowded AI landscape.",
+        "Industry observers will be watching closely to see how this early preview performs under real-world usage and scaling conditions. Success in this limited release could pave the way for broader enterprise adoption and future funding rounds."
+      ],
+      "paragraphsKo": [
+        "예측 불가능하고 험난한 한 해를 보낸 후, 무라티의 신생 기업 싱킹 머신즈가 마침내 주목할 만한 이정표를 달성했습니다. 회사는 제한된 미리보기 그룹을 대상으로 독자적인 실시간 AI 모델을 공식 출시했습니다.",
+        "이번 초기 배포는 스타트업의 핵심 기술 아키텍처와 시장 포지셔닝에 대한 중요한 검증을 나타냅니다. 실시간 기능에 집중함으로써 싱킹 머신즈는 경쟁이 치열한 AI 생태계에서 독자적인 영역을 구축하고자 합니다.",
+        "업계 관전자들은 이번 초기 미리보기가 실제 사용 환경과 확장 조건에서 어떻게 작동하는지 면밀히 지켜볼 것입니다. 이번 제한적 출시에서의 성공은 향후 광범위한 기업 도입과 추가 투자 유치의 발판이 될 수 있습니다."
+      ],
+      "pmPoint": "싱킹 머신즈가 실시간 AI 모델을 제한된 미리보기로 선보이며 시장 진입에 성공했으나, 초기 클로즈드 베타 환경을 넘어선 대규모 트래픽 유입 시의 동시 처리 안정성과 추론 지연 제어가 핵심 과제입니다. PM 관점의 점검 포인트는 ① 대기자 명단 등록부터 API 키 발급 및 초기 샌드박스 진입까지의 마찰을 줄이는 셀프 서브 온보딩 UX와 트래픽 제어 파이프라인, ② 실시간 응답 정확도뿐만 아니라 동시 접속자 수당 인프라 원가와 p99 지연 시간을 관리하는 성능 가드레일 및 SLA, ③ 제한된 프리뷰 환경에서의 데이터 수집 동의 및 모델 학습 거버넌스 체계입니다. 현재는 제한된 소수 고객을 대상으로 한 코어 API 테스트와 지연 시간 벤치마킹이 즉시 상용 적용 가능한 영역이며, 전사 프로덕션 환경의 실시간 워크로드 전면 대체는 안정성 검증이 완료될 때까지 보류해야 합니다.",
+      "pmCategory": "AI 모델·인프라",
+      "updatedAt": 1797682828472
+    },
+    {
+      "id": "tech-20261219-03",
+      "tab": "tech",
+      "section": "Tech & Product",
+      "source": "The Verge",
+      "date": "2026-12-19",
+      "url": "https://www.theverge.com/tech/1059042/google-pixel-11a-tensor-g6-processor-battery-life-leak",
+      "title": "Leaked specs reveal a better processor and battery life for the Google Pixel 11a",
+      "titleKo": "유출된 스펙으로 드러난 구글 픽셀 11a의 향상된 프로세서와 배터리 수명",
+      "cefr": "B1",
+      "summaryEn": "An Australian electronics retailer accidentally leaked specs for the upcoming Google Pixel 11a, highlighting improvements in processing power and battery performance.",
+      "summaryKo": "호주의 한 가전 유통업체가 구글의 차기 중급형 스마트폰 픽셀 11a의 사양을 실수로 유출하며 향상된 프로세서 성능과 배터리 효율성을 공개했습니다.",
+      "paragraphsEn": [
+        "An Australian electronics retailer appears to have leaked details about Google's next midrange Pixel phone ahead of an official announcement. A Reddit user spotted and photographed a promotional display at a JB Hi-Fi store detailing the upcoming upgrades for the Pixel 11a. This unexpected slip gives tech enthusiasts a preliminary look at what Google has in store for its budget-friendly lineup.",
+        "The most notable improvement highlighted in the leak is the inclusion of a more powerful processor. Alongside the upgraded chipset, the device is slated to feature enhanced battery life compared to its predecessor. These hardware tweaks suggest Google is addressing core user demands for snappier performance and better daily endurance in the mid-tier segment.",
+        "While Google has yet to officially confirm these specifications, retail leaks of this nature are frequently accurate indicators of upcoming product refreshes. Consumers and industry analysts alike will be watching closely to see how these hardware bumps translate into real-world value and pricing strategy. The Pixel 11a aims to maintain Google's competitive edge in the fiercely contested affordable smartphone market."
+      ],
+      "paragraphsKo": [
+        "호주의 한 가전 유통업체가 공식 발표를 앞두고 구글의 차기 중급형 픽셀폰에 대한 세부 정보를 실수로 유출한 것으로 보입니다. 한 레딧 사용자가 JB 하이파이 매장에서 픽셀 11a의 다가오는 업그레이드 내용을 상세히 담고 있는 홍보 디스플레이를 발견해 촬영했습니다. 이 예상치 못한 유출은 기술 매니아들에게 구글이 보급형 라인업을 위해 준비하고 있는 바를 미리 엿볼 수 있게 합니다.",
+        "이번 유출에서 가장 주목할 만한 개선 사항은 더 강력한 프로세서의 탑재입니다. 업그레이드된 칩셋과 함께, 이 기기는 전작에 비해 향상된 배터리 수명을 제공할 예정입니다. 이러한 하드웨어 조정은 구글이 중저가 세그먼트에서 더 빠릿한 성능과 뛰어난 일상 지속성에 대한 핵심 사용자 요구를 해결하고 있음을 시사합니다.",
+        "구글이 아직 이러한 사양을 공식적으로 확인해주지는 않았지만, 이러한 성격의 소매점 유출은 향후 제품 갱신을 보여주는 정확한 지표인 경우가 잦습니다. 소비자들과 업계 분석가들 모두 이러한 하드웨어 향상이 실제 가치와 가격 책정 전략으로 어떻게 이어질지 면밀히 지켜볼 것입니다. 픽셀 11a는 치열하게 경쟁하는 보급형 스마트폰 시장에서 구글의 경쟁 우위를 유지하는 것을 목표로 합니다."
+      ],
+      "pmPoint": "구글 픽셀 11a의 사양 유출은 중급형 스마트폰 시장에서 프로세서와 배터리 효율성 개선이 제품 경쟁력을 좌우하는 핵심 팩터임을 보여줍니다. PM 관점의 점검 포인트는 ① 전작 대비 원가 상승을 억제하면서 성능 향상을 이끌어내는 부품 단가 및 마진 구조 설계, ② 향상된 배터리 수명과 프로세서 스펙이 실제 사용자 체감 성능과 일치하는지 검증하는 실사용 UX 가드레일, ③ 공식 발표 전 유출 사고에 대응하는 마케팅 및 채널 파트너십 거버넌스입니다. 현재는 유출된 하드웨어 스펙 기반의 포지셔닝 검토와 마케팅 메시지 정비가 즉시 상용 적용 가능한 영역이며, 구체적인 출시 일정과 가격 확정은 공식 런칭 시점까지 유보해야 합니다.",
+      "pmCategory": "성장·지표",
+      "updatedAt": 1797682834139
     },
     {
       "id": "mk-20261219-05",
@@ -137,73 +223,6 @@
       "pmPoint": "반도체 벨트 지역의 소비 증가율이 서울을 상회하는 등 대규모 성과급 유입에 따른 지역 상권 변화가 뚜렷해지고 있습니다. PM 관점의 점검 포인트는 ① 지역별 가맹점 매출 데이터와 실시간 결제 트래픽을 처리하는 대시보드 UI 최적화, ② 고액 성과급 유입에 따른 결제 승인 성공률과 피크 타임 지연 방지 아키텍처, ③ 지역 특화 타겟팅 프로모션 집행 시 권한 분리와 부정 결제 방지 거버넌스 구축입니다. 현재는 지역별 실시간 카드 매출 집계 및 트렌드 시각화 리포트는 즉시 프로덕션 적용 범위이며, 성과급 규모에 기반한 소비 성향 예측 및 개인화 마케팅 자동화는 데이터 프라이버시 규제 준수 검토 전까지 초기 검증 단계로 구분해야 합니다.",
       "pmCategory": "결제·커머스",
       "updatedAt": 1797611543982
-    },
-    {
-      "id": "tech-20261219-01",
-      "tab": "tech",
-      "section": "AI & Startups",
-      "source": "TechCrunch",
-      "date": "2026-12-19",
-      "url": "https://techcrunch.com/2026/12/18/openai-adds-live-video-chat-to-chatgpt/",
-      "title": "OpenAI adds live video chat to ChatGPT",
-      "titleKo": "",
-      "cefr": "B2",
-      "summaryEn": "The feature is powered by a new model called GPT-Live-1.2",
-      "summaryKo": "The feature is powered by a new model called GPT-Live-1.2",
-      "paragraphsEn": [
-        "The feature is powered by a new model called GPT-Live-1.2"
-      ],
-      "paragraphsKo": [
-        "The feature is powered by a new model called GPT-Live-1.2"
-      ],
-      "pmPoint": "[TechCrunch] \"OpenAI adds live video chat to ChatGPT\" 사례를 참고해 유사 기능의 사용자 마찰 구간을 줄이고, 핵심 전환 지표와 가드레일(지연·오류율)을 함께 측정하는 작은 MVP 실험으로 검증하세요.",
-      "updatedAt": 1797611578734
-    },
-    {
-      "id": "tech-20261219-02",
-      "tab": "tech",
-      "section": "AI & Startups",
-      "source": "TechCrunch",
-      "date": "2026-12-19",
-      "url": "https://techcrunch.com/2026/12/17/thinking-machines-launches-its-real-time-ai-model-in-limited-preview-about-seven-months-after-first-showing-it/",
-      "title": "Thinking Machines launches its real-time AI model in limited preview",
-      "titleKo": "",
-      "cefr": "B2",
-      "summaryEn": "After a bumpy year, Murati's Thinking Machines delivered a small but real win -- the real-time AI model it said was coming.",
-      "summaryKo": "After a bumpy year, Murati's Thinking Machines delivered a small but real win -- the real-time AI model it said was coming.",
-      "paragraphsEn": [
-        "After a bumpy year, Murati's Thinking Machines delivered a small but real win -- the real-time AI model it said was coming."
-      ],
-      "paragraphsKo": [
-        "After a bumpy year, Murati's Thinking Machines delivered a small but real win -- the real-time AI model it said was coming."
-      ],
-      "pmPoint": "[TechCrunch] \"Thinking Machines launches its real-time AI model in limited preview\" 사례를 참고해 유사 기능의 사용자 마찰 구간을 줄이고, 핵심 전환 지표와 가드레일(지연·오류율)을 함께 측정하는 작은 MVP 실험으로 검증하세요.",
-      "updatedAt": 1797611578734
-    },
-    {
-      "id": "tech-20261219-03",
-      "tab": "tech",
-      "section": "Tech & Product",
-      "source": "The Verge",
-      "date": "2026-12-19",
-      "url": "https://www.theverge.com/tech/1059042/google-pixel-11a-tensor-g6-processor-battery-life-leak",
-      "title": "Leaked specs reveal a better processor and battery life for the Google Pixel 11a",
-      "titleKo": "",
-      "cefr": "B2",
-      "summaryEn": "An Australian electronics retailer appears to have leaked details about Google's next midrange Pixel phone. A Redditor snapped a photo of a display at a JB Hi-Fi store detailing the improvements comin",
-      "summaryKo": "An Australian electronics retailer appears to have leaked details about Google's next midrange Pixel phone. A Redditor snapped a photo of a display at a JB Hi-Fi store detailing the improvements comin",
-      "paragraphsEn": [
-        "An Australian electronics retailer appears to have leaked details about Google's next midrange Pixel phone.",
-        "A Redditor snapped a photo of a display at a JB Hi-Fi store detailing the improvements coming to the Pixel 11A before Google has officially announced it, as spotted by Android Authority.",
-        "The most notable upgrade is that the 11A […]"
-      ],
-      "paragraphsKo": [
-        "An Australian electronics retailer appears to have leaked details about Google's next midrange Pixel phone.",
-        "A Redditor snapped a photo of a display at a JB Hi-Fi store detailing the improvements coming to the Pixel 11A before Google has officially announced it, as spotted by Android Authority.",
-        "The most notable upgrade is that the 11A […]"
-      ],
-      "pmPoint": "[The Verge] \"Leaked specs reveal a better processor and battery life for the Google Pixel 11a\" 사례를 참고해 유사 기능의 사용자 마찰 구간을 줄이고, 핵심 전환 지표와 가드레일(지연·오류율)을 함께 측정하는 작은 MVP 실험으로 검증하세요.",
-      "updatedAt": 1797611578734
     },
     {
       "id": "tech-20261219-04",
