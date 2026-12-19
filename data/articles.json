@@ -1,7 +1,298 @@
 {
-  "updatedAt": "2026-12-19T12:20:34.139Z",
-  "date": "2026-12-19",
+  "updatedAt": "2026-12-19T22:41:48.258Z",
+  "date": "2026-12-20",
   "articles": [
+    {
+      "id": "mk-20261220-01",
+      "tab": "mk",
+      "section": "종합",
+      "source": "매일경제",
+      "date": "2026-12-20",
+      "url": "https://www.mk.co.kr/news/economy/12238470",
+      "title": "“귀찮아서 AI한테 맡겼다가 사고쳤습니다”…거짓 판례 내놓자 법조계 ‘골머리’",
+      "summary": "국내 법관의 80%가 인공지능이 생성한 허위 판례 인용을 경험하면서 법조계의 신뢰 저하와 책임 소재 문제가 대두되고 있습니다. 미국에서는 AI 실수에 대비한 배상책임보험이 등장하는 등 법적 리스크 관리가 시급한 과제로 떠올랐습니다.",
+      "paragraphs": [
+        "국내 법관의 80%가 인공지능이 생성한 허위 판례를 서면에 인용해 제출하는 사례를 경험하면서 법조계가 큰 골머리를 앓고 있습니다. 변호사들이 업무 효율을 위해 AI를 활용하고 있으나 검증 없는 인용으로 인해 사법 질서의 신뢰도가 크게 훼손되는 병목이 발생하고 있습니다.",
+        "미국 등 글로벌 시장에서는 AI의 치명적인 오류로 인한 배상 책임을 보장하는 전용 보험 상품이 등장하고 있으며, 기존 기업 보험에서 이를 제외하려는 움직임도 나타나고 있습니다. 이는 기술 도입에 따른 법적·재무적 리스크가 실질적인 비용으로 전가되고 있음을 보여줍니다.",
+        "법률 서비스 현장에서는 AI의 환각 현상과 거짓 답변 가능성을 원천 차단하기 위한 기술적·제도적 안전장치 마련이 시급한 상황입니다. 단순한 기능 제공을 넘어 생성된 콘텐츠의 출처 검증과 책임 소재를 명확히 하는 거버넌스 구축이 요구됩니다."
+      ],
+      "pmPoint": "국내 법관 80%의 허위 판례 인용 경험과 미국 내 AI 배상책임보험 등장 등 법률 서비스 영역의 신뢰 리스크가 본격화되고 있습니다. PM 관점의 점검 포인트는 ① 서면 작성 화면에서 인용된 판례의 실제 존재 여부와 출처를 실시간으로 교차 검증하고 원문 링크를 즉시 제공하는 워크플로우 UX, ② AI 답변 정확도 관련 핵심 KPI와 환각 발생 시 차단 가드레일 지표, ③ 법적 책임 소재를 명확히 하는 면책 동의 절차와 권한별 감사 로그 거버넌스 설계입니다. 현재는 법률 서면 초안의 사실관계와 판례 진위 여부를 수동 교차 검증하는 영역이 즉시 프로덕션 적용 범위이며, AI 단독 판단에 따른 법적 문서 자동 제출은 책임 체계가 정립되기 전까지 초기 제한 검증 단계로 구분해야 합니다.",
+      "pmCategory": "신뢰·안전·규제",
+      "updatedAt": 1797720073925
+    },
+    {
+      "id": "mk-20261220-02",
+      "tab": "mk",
+      "section": "종합",
+      "source": "매일경제",
+      "date": "2026-12-20",
+      "url": "https://www.mk.co.kr/news/culture/12238469",
+      "title": "서울 없어도 통했다…K팝 거점·역대급 실적 잡은 ‘파라다이스’ [2026년 여행플러스 선정 ‘올해의 호텔’]",
+      "summary": "올해 국내 관광산업이 사상 최초로 연간 방한 외국인 관광객 2000만 명 시대를 열며 역대급 실적을 기록했습니다. 그중 파라다이스는 서울 외 지역의 K팝 거점화와 차별화된 인프라를 통해 올해의 호텔로 선정되며 새로운 성장 동력을 입증했습니다.",
+      "paragraphs": [
+        "올해 국내 관광산업은 2012년 1000만 명 돌파 이후 14년 만에 사상 처음으로 연간 방한 외국인 관광객 2000만 명 시대를 열었습니다. 방한 관광객의 급증은 국내 호텔 및 관광 인프라 전반에 걸쳐 역대급 실적을 견인하는 핵심 동력으로 작용했습니다.",
+        "파라다이스는 서울 중심의 관광 공식에서 벗어나 지방 거점을 활용한 K팝 중심의 콘텐츠와 차별화된 복합 리조트 인프라를 무기로 가시적인 성과를 거뒀습니다. 이러한 전략은 외국인 관광객의 체류 기간을 늘리고 지역 경제 활성화에도 직접적으로 기여했습니다.",
+        "국내 관광 시장의 양적 팽창 속에서 개별 기업들은 글로벌 고객의 니즈를 충족하는 하이엔드 서비스와 콘텐츠 결합 모델을 강화하고 있습니다. 향후 지속 가능한 성장을 위해서는 일회성 방문객 유치를 넘어 재방문율을 높이는 충성도 프로그램과 데이터 기반 개인화가 필수적입니다."
+      ],
+      "pmPoint": "연간 방한 외국인 관광객 2000만 명 돌파와 파라다이스의 역대급 실적 달성 속에서 지역 거점 K팝 인프라가 핵심 성장 동력으로 자리 잡았습니다. PM 관점의 점검 포인트는 ① 다국어 지원과 현지 결제 수단을 연동하여 예약 이탈률을 최소화하는 모바일 온보딩 UX, ② 외국인 체류 기간 및 객실 점유율 KPI와 성수기 트래픽 폭주 대응 인프라 가드레일, ③ 지역별·글로벌 파트너십 정산 자동화 및 환율 변동성에 따른 원가 트레이드오프 설계입니다. 현재는 글로벌 OTA 연동과 다국어 예약 워크플로우의 고도화가 즉시 프로덕션 적용 범위이며, AI 기반 초개인화 로컬 패키지 자동 추천은 현지 데이터 정합성이 확보될 때까지 초기 제한 검증 단계로 구분해야 합니다.",
+      "pmCategory": "성장·지표",
+      "updatedAt": 1797720073925
+    },
+    {
+      "id": "mk-20261220-03",
+      "tab": "mk",
+      "section": "종합",
+      "source": "매일경제",
+      "date": "2026-12-20",
+      "url": "https://www.mk.co.kr/news/culture/12238468",
+      "title": "운항 1년 만에 LA까지…올해의 항공사는 파라타항공 [2026년 여행플러스 선정 ‘올해의 항공사’]",
+      "summary": "운항 1년 만에 LA 노선 취항에 성공한 파라타항공이 올해의 항공사로 선정되며 주목받고 있습니다. 올해 국내 항공업계는 대한항공과 아시아나항공의 통합 및 LCC 통합 출범 등 거대한 구조적 변화를 겪고 있습니다.",
+      "paragraphs": [
+        "파라타항공은 운항 개시 불과 1년 만에 LA 장거리 노선까지 취항 노선을 확장하는 등 파격적인 성장세를 보이며 올해의 항공사로 선정되었습니다. 신생 항공사로서 빠르게 글로벌 네트워크를 구축하고 시장 안착에 성공한 점이 높게 평가받았습니다.",
+        "올해 국내 항공업계는 대한항공과 아시아나항공의 대형 통합에 이어 내년 3월 진에어·에어부산·에어서울의 통합 항공사 출범을 앞두고 있습니다. 이와 함께 티웨이항공 등 주요 플레이어들의 노선 재편 경쟁이 치열하게 전개되며 업계 전반의 지각변동이 일어나고 있습니다.",
+        "급격한 업계 재편 속에서 항공사들은 운항 효율성 극대화와 고객 접점 다변화를 동시에 달성해야 하는 과제를 안고 있습니다. 변화하는 거대 항공 생태계 속에서 차별화된 운임 정책과 서비스 품질 유지가 생존의 핵심 요건으로 작용하고 있습니다."
+      ],
+      "pmPoint": "운항 1년 만의 LA 노선 취항과 대형 항공사 통합 등 업계 지각변동 속에서 네트워크 확장과 운영 효율화가 동시에 요구되고 있습니다. PM 관점의 점검 포인트는 ① 다중 노선 예약 시 좌석 선택부터 결제까지의 단계를 간소화하는 모바일 워크플로우 UX, ② 정시 운항률 및 좌석 승차율 KPI와 장거리 노선 투입에 따른 유류비 원가 가드레일, ③ 항공사 간 마일리지 통합 및 공동운항에 따른 권한 분산과 규제 준수 거버넌스 설계입니다. 현재는 단거리 및 신규 취항 노선의 실시간 예약 시스템 연동이 즉시 프로덕션 적용 범위이며, 대규모 항공사 간 통합 마일리지 정산 및 자율운항 시스템 도입은 법적 승인과 인프라 안정화 전까지 초기 제한 검증 단계로 구분해야 합니다.",
+      "pmCategory": "플랫폼·생태계",
+      "updatedAt": 1797720073925
+    },
+    {
+      "id": "mk-20261220-04",
+      "tab": "mk",
+      "section": "종합",
+      "source": "매일경제",
+      "date": "2026-12-20",
+      "url": "https://www.mk.co.kr/news/economy/12237875",
+      "title": "“양이 농민을 몰아냈다” … 사유재산권과 임금 노동자를 낳은 ‘인클로저 운동’",
+      "summary": "역사적 인클로저 운동은 토지 이용 효율성을 극대화하며 자급자족 농촌 경제를 이윤 추구의 시장경제로 전환하는 계기가 되었습니다. 이 과정에서 토지를 잃은 영세 소작농들이 도시로 유입되어 근대적 임금 노동자 계층을 형성했습니다.",
+      "paragraphs": [
+        "과거 인클로저 운동은 공유지를 사유화하여 토지 이용 효율성을 극적으로 끌어올렸으며 자급자족 중심의 농촌 경제를 이윤 추구형 시장경제로 완전히 전환시켰습니다. 이러한 경제 구조의 거대한 변화는 생산성 향상을 이끌어낸 동시에 사회 구성원의 역할 분화를 촉발했습니다.",
+        "농경지에서 밀려난 영세 소작농들은 생계를 위해 도시로 유입되었고 이는 자본주의 시장경제가 원활하게 작동하는 데 필수적인 풍부한 임금 노동자 계층을 형성했습니다. 생산 수단의 소유 여부에 따른 노동력 상품화는 현대 자본주의 고용 구조의 뼈대가 되었습니다.",
+        "시장경제의 발전은 자원의 효율적 배분과 이윤 창출이라는 성과를 거두었으나 동시에 구조적 불평등과 노동 시장의 변화를 낳았습니다. 이러한 역사적 전환점은 현대 디지털 경제와 플랫폼 노동 환경에서도 생산성과 분배의 균형을 고민하게 만드는 시사점을 줍니다."
+      ],
+      "pmPoint": "인클로저 운동을 통한 이윤 추구 시장경제 전환과 임금 노동자 계층 형성은 자원 효율화와 구조적 변화의 본질을 보여줍니다. PM 관점의 점검 포인트는 ① 공급자와 소비자의 역할 전환 과정에서 마찰을 줄이는 양면 온보딩 워크플로우 UX, ② 거래 수수료 마진율 KPI와 플랫폼 과점화에 따른 독점력 가드레일, ③ 노동 및 거래 데이터의 소유권과 정산 투명성을 보장하는 법적 거버넌스 설계입니다. 현재는 플랫폼 내 거래 매칭 로직과 수수료 정산 대시보드 구축이 즉시 프로덕션 적용 범위이며, 플랫폼 생태계 내 참여자 지위 재정의와 자동화된 노동 가치 평가는 규제 리스크가 존재하므로 초기 제한 검증 단계로 구분해야 합니다.",
+      "pmCategory": "조직·협업",
+      "updatedAt": 1797720073925
+    },
+    {
+      "id": "mk-20261220-05",
+      "tab": "mk",
+      "section": "경제·AI",
+      "source": "매일경제",
+      "date": "2026-12-20",
+      "url": "https://www.mk.co.kr/news/economy/12237893",
+      "title": "10만원인 주식, 권리는 고작 40원? … ELW, 주가 올라도 돈 잃는 이유",
+      "summary": "AI를 활용해 옵션의 원리와 손익 구조를 분석하는 주식워런트증권(ELW) 거래에서 기초자산 가격이 올라도 권리 가치 산정 방식에 따라 손실을 볼 수 있는 위험이 제기되고 있습니다.",
+      "paragraphs": [
+        "주식워런트증권(ELW)은 특정 주식을 미리 정한 가격에 사거나 팔 수 있는 권리를 거래하는 파생상품입니다.",
+        "기초자산인 주가가 상승하더라도 내가 가진 권리의 가격이나 행사가격, 만기일 등의 변동 요인에 따라 실제 수익은 마이너스가 될 수 있습니다.",
+        "금융 리터러시 콘텐츠에서는 AI 도구를 통해 이러한 파생상품의 복잡한 손익 구조와 원리를 시뮬레이션하고 이해하는 방식을 조명하고 있습니다."
+      ],
+      "pmPoint": "주식워런트증권(ELW) 거래에서 기초자산 주가 상승에도 권리 가격 구조와 만기 도래로 인해 손실이 발생하는 복잡한 구조적 한계가 확인되고 있습니다. PM 관점의 점검 포인트는 ① 복잡한 파생상품의 손익 분기점과 시나리오별 잔존 가치를 직관적으로 시각화하는 모바일 주문 화면 및 사전 시뮬레이션 UX, ② 투자자별 손실 위험 경고 임계값과 거래 승인률 등 핵심 가드레일 지표, ③ 실시간 호가 데이터 처리 지연과 주문 집행 속도 간의 아키텍처 트레이드오프 설계입니다. 현재는 정형화된 시뮬레이션 지표 제공이 즉시 적용 가능한 영역이며, 개인화된 고위험 파생상품 자동 매매는 엄격한 규제 준수와 위험 고지 거버넌스가 확보되기 전까지 초기 제한 검증 단계로 구분해야 합니다.",
+      "pmCategory": "결제·커머스",
+      "updatedAt": 1797720082149
+    },
+    {
+      "id": "mk-20261220-06",
+      "tab": "mk",
+      "section": "경제·AI",
+      "source": "매일경제",
+      "date": "2026-12-20",
+      "url": "https://www.mk.co.kr/news/economy/12238413",
+      "title": "“원전도 무탄소”라던 정부…전기차 보조금 우대선 ‘쏙’ 뺐다",
+      "summary": "정부가 내년부터 재생에너지 생산 지역에 전기차 구매 보조금을 더 차등 지급하기로 한 가운데, 무탄소발전으로 분류되는 원전은 보조금 우대 기준에서 제외되어 지역별 격차가 나타나고 있습니다.",
+      "paragraphs": [
+        "무탄소발전 연계 국비 차등 검토 재생에너지 호남이 영남의 1.7배 원전 포함시 영남이 호남의 2.3배정부가 내년부터 재생에너지 생산이 많은 지역에 전기차 구매 보조금을 더 주기로 .."
+      ],
+      "pmPoint": "전기차 보조금 지급 기준에 재생에너지 생산량이 연계되면서 지역별 수급 불균형과 정책 대상자 간의 형평성 마찰이 발생하고 있습니다. PM 관점의 점검 포인트는 ① 사용자의 거주 지역 인증 및 전력망 데이터 기반의 보조금 자격 조회 온보딩 워크플로우 화면, ② 지자체별 예산 집행률과 보조금 소진 속도를 추적하는 핵심 KPI 및 예산 초과 방지 가드레일, ③ 공공 전력 데이터 API 연동 시 발생할 수 있는 지연과 권한 거버넌스 설계입니다. 현재는 지역별 보조금 조회 및 신청 자격 사전 검증 대시보드가 즉시 프로덕션 적용 범위이며, 전력망 실시간 변동성에 연동된 동적 보조금 자동 지급은 정책 법령이 완전히 고정되기 전까지 초기 시뮬레이션 단계로 구분해야 합니다.",
+      "updatedAt": 1797720082149
+    },
+    {
+      "id": "mk-20261220-07",
+      "tab": "mk",
+      "section": "IT·테크",
+      "source": "매일경제",
+      "date": "2026-12-20",
+      "url": "https://www.mk.co.kr/news/realestate/12238442",
+      "title": "올해 도시정비 큰 장…‘투톱’ 압구정엔 현대, 여의도엔 래미안",
+      "summary": "올해 서울 주요 도시정비 사업장에서 삼성물산과 현대건설 등 대형 건설사들이 압구정과 여의도 등 핵심 지역을 중심으로 대규모 수주 실적을 기록하며 치열한 경쟁을 벌이고 있습니다.",
+      "paragraphs": [
+        "나란히 역대 최대 12조원대 일감 확보 재건축 집중한 삼성, 공공도 챙긴 현대 삼성, 광주 신가동 수주 땐 15조 육박서울 압구정과 여의도, 목동 등에서 재건축 대어들이 줄줄이 .."
+      ],
+      "pmPoint": "대형 건설사들이 압구정 및 여의도 등 핵심 도시정비 사업장에서 대규모 수주 경쟁을 벌이면서 조합원 대상 정보 비대칭과 복잡한 계약 조건 검증 마찰이 심화되고 있습니다. PM 관점의 점검 포인트는 ① 조합원별 분담금 시뮬레이션과 시공사 제안 비교를 직관적으로 수행하는 대시보드 UX 및 온보딩, ② 수주액과 공사비 증감률을 실시간으로 추적하는 핵심 KPI 및 원가 초과 가드레일, ③ 다중 이해관계자 간 민감한 입찰 데이터 접근 권한과 감사 로그 거버넌스입니다. 현재는 조합원 대상 온라인 정보 제공 및 시뮬레이터 화면 구현이 즉시 적용 가능한 영역이며, 블록체인 기반 투표나 완전 자동화된 전자 의결 시스템 도입은 법적 구속력과 보안 기준 정립에 따라 단계별로 검증해야 합니다.",
+      "updatedAt": 1797720082149
+    },
+    {
+      "id": "mk-20261220-08",
+      "tab": "mk",
+      "section": "IT·테크",
+      "source": "매일경제",
+      "date": "2026-12-20",
+      "url": "https://www.mk.co.kr/news/realestate/12238430",
+      "title": "“수십억대 아파트만 이러는 줄 알았죠”…서울 6억대까지 번진 집주인 대출",
+      "summary": "주택담보대출 한도 제한 등 자금 조달 압박이 커지면서 서울 고가 아파트뿐만 아니라 6억 원대 중저가 아파트에서도 집주인들이 근저당을 활용하는 사례가 확산되고 있습니다.",
+      "paragraphs": [
+        "주담대 한도 등 자금조달 심화에 중저가 아파트서도 근저당 속속 이 대통령부터 연예인까지 활용 법적위험에 계약 꼼꼼히 살펴야서울 강남권과 한강벨트 고가 아파트를 중심으로 활용되던 이.."
+      ],
+      "pmPoint": "중저가 아파트 영역까지 집주인 대출과 근저당 설정이 확산되면서 복잡한 채권 채무 관계로 인한 계약 파기 및 금융 사고 위험이 커지고 있습니다. PM 관점의 점검 포인트는 ① 등기부등본 변동 내역과 근저당 리스크를 일반 사용자가 쉽게 이해할 수 있도록 시각화한 계약 전파 팝업 및 온보딩 워크플로우, ② 대출 실행 전 잠재 위험 가중치를 산정하는 신용 리스크 KPI 및 한도 초과 차단 가드레일, ③ 금융 기관 API 연동 지연 시 예외 처리와 계약 데이터 무결성 보장을 위한 아키텍처 설계입니다. 현재는 등기 변동 알림 및 실시간 리스크 지표 대시보드가 즉시 프로덕션 적용 영역이며, 복잡한 법적 분쟁 소지를 사전에 차단하는 완전 자동화된 계약 파기 예측 모델은 고도화된 법률 데이터 학습이 필요해 초기 제한 검증 단계로 구분해야 합니다.",
+      "updatedAt": 1797720082149
+    },
+    {
+      "id": "tech-20261220-01",
+      "tab": "tech",
+      "section": "AI & Startups",
+      "source": "TechCrunch",
+      "date": "2026-12-20",
+      "url": "https://techcrunch.com/2026/12/19/kathy-hochuls-veto-looks-like-good-news-for-nyc-surveillance-pricing-ban/",
+      "title": "Kathy Hochul’s veto looks like good news for NYC surveillance pricing ban",
+      "titleKo": "캐시 호컬 주지사의 거부권은 뉴욕시 감시 기술 요금 부과 금지법에 희소식으로 보입니다",
+      "cefr": "B2",
+      "summaryEn": "New York Governor Kathy Hochul vetoed a statewide surveillance pricing bill, which appears to be a favorable development for a separate NYC ban passed on December 12. This legislative overlap highlights ongoing regulatory tensions surrounding automated pricing and surveillance mechanisms in urban areas.",
+      "summaryKo": "캐시 호컬 뉴욕 주지사가 주 전역의 감시 기술 요금 부과 법안에 거부권을 행사했으며, 이는 지난 12일 통과된 뉴욕시의 별도 금지 조치에 유리한 전개로 보입니다. 이러한 입법 중첩은 도시 지역의 자동화 가격 책정 및 감시 메커니즘을 둘러싼 지속적인 규제 긴장을 강조합니다.",
+      "paragraphsEn": [
+        "New York Governor Kathy Hochul recently exercised her veto power against a statewide bill concerning surveillance pricing mechanisms. This decision immediately impacts how municipalities manage data-driven infrastructure and automated pricing systems within public spaces.",
+        "Meanwhile, New York City enacted its own independent ban on December 12, creating a distinct regulatory landscape for local authorities. The juxtaposition of the state-level veto and the municipal ban brings complex compliance challenges for tech vendors operating in the region.",
+        "Industry stakeholders are now closely monitoring how these overlapping jurisdictions will enforce privacy protections and pricing transparency. The outcome will likely set a critical precedent for urban surveillance governance across the United States."
+      ],
+      "paragraphsKo": [
+        "캐시 호컬 뉴욕 주지사는 최근 감시 기술 요금 부과 메커니즘과 관련된 주 전역 법안에 거부권을 행사했습니다. 이 결정은 지방 자치 단체가 공공 공간 내 데이터 기반 인프라와 자동화 가격 책정 시스템을 관리하는 방식에 즉각적인 영향을 미칩니다.",
+        "한편 뉴욕시는 지난 12일 자체적인 독립 금지 조치를 제정하여 지역 당국을 위한 독특한 규제 환경을 조성했습니다. 주 차원의 거부권과 시 차원의 금지 조치가 나란히 존재함에 따라 해당 지역에서 활동하는 기술 공급업체들은 복잡한 컴플라이언스 과제에 직면하게 되었습니다.",
+        "업계 이해관계자들은 이제 이러한 중첩된 관할권이 프라이버시 보호와 가격 투명성을 어떻게 집행할지 면밀히 모니터링하고 있습니다. 이번 결과는 미국 전역의 도시 감시 거버넌스에 중요한 선례가 될 가능성이 높습니다."
+      ],
+      "pmPoint": "뉴욕시가 감시 기술 요금 부과를 금지한 상황에서 주지사의 거부권 행사는 지역별 컴플라이언스 파편화를 야기하며 서비스 확장 시 심각한 법적 병목을 유발합니다. PM 관점의 점검 포인트는 ① 지역별 데이터 수집 및 요금 산정 로직을 동적으로 차단하는 위치 기반 거버넌스 아키텍처, ② 규제 위반 시 자동 에러 핸들링과 사용자 고지 프로세스, ③ 법적 리스크에 대응하는 정책 변경 히스토리 로깅과 감사 SLA입니다. 현재는 뉴욕시 관할 내 규제 준수 모듈 적용이 즉시 상용 가능한 단계이며, 주 전역 서비스 표준화는 향후 입법 추이를 지켜봐야 하는 초기 보조 영역입니다.",
+      "pmCategory": "신뢰·안전·규제",
+      "updatedAt": 1797720089643
+    },
+    {
+      "id": "tech-20261220-02",
+      "tab": "tech",
+      "section": "AI & Startups",
+      "source": "TechCrunch",
+      "date": "2026-12-20",
+      "url": "https://techcrunch.com/2026/12/19/faa-whistleblower-says-ai-rollout-is-leaving-air-traffic-controllers-confused-and-frustrated/",
+      "title": "FAA whistleblower says AI rollout is leaving air traffic controllers ‘confused and frustrated’",
+      "titleKo": "FAA 내부고발자, AI 도입으로 관제사들이 혼란과 좌절에 빠졌다고 주장",
+      "cefr": "C1",
+      "summaryEn": "An FAA air traffic controller warned that the rushed integration of an AI tool called the SMART system has caused widespread confusion and frustration among staff. This highlights critical operational risks when deploying unrefined automation in high-stakes environments.",
+      "summaryKo": "연방항공청(FAA)의 한 항공교통관제사는 SMART 시스템이라는 AI 도구의 성급한 통합으로 인해 직원들 사이에 광범위한 혼란과 좌절이 발생했다고 경고했습니다. 이는 위험도가 높은 환경에서 정제되지 않은 자동화를 배포할 때 발생하는 치명적인 운영 리스크를 보여줍니다.",
+      "paragraphsEn": [
+        "A whistleblower within the Federal Aviation Administration has raised serious concerns regarding the rapid deployment of a new AI tool known as the SMART system. According to the testimony, the rushed implementation schedule failed to provide adequate training and workflow integration.",
+        "Frontline air traffic controllers have expressed deep frustration, citing that the system often complicates their high-pressure decision-making processes rather than streamlining them. Such friction points underline the dangerous gap between theoretical AI capabilities and operational reality.",
+        "Aviation safety experts argue that mission-critical infrastructure demands rigorous human-in-the-loop validation and extensive simulation before any production rollout. The incident serves as a stark reminder of the governance requirements necessary for safety-of-life technologies."
+      ],
+      "paragraphsKo": [
+        "연방항공청(FAA) 내부고발자는 SMART 시스템으로 알려진 새로운 AI 도구의 급격한 도입에 대해 심각한 우려를 제기했습니다. 증언에 따르면 성급한 구현 일정은 적절한 교육과 워크플로우 통합을 제공하는 데 실패했습니다.",
+        "최일선의 항공교통관제사들은 이 시스템이 업무를 간소화하기는커녕 고압적인 의사결정 과정을 복잡하게 만든다고 지적하며 깊은 좌절감을 표명했습니다. 이러한 마찰 지점은 이론적 AI 역량과 운영 현실 사이의 위험한 간극을 보여줍니다.",
+        "항공 안전 전문가들은 미션 크리티컬 인프라가 프로덕션 배포 전에 엄격한 인간 참여형 검증과 광범위한 시뮬레이션을 요구한다고 주장합니다. 이번 사건은 생명 안전과 직결된 기술에 필수적인 거버넌스 요구 사항을 엄중하게 상기시켜 줍니다."
+      ],
+      "pmPoint": "연방항공청의 SMART 시스템 도입 직후 관제사들이 혼란과 좌절을 겪는 현상은 안전 필수 도구의 급진적 배포가 현업 워크플로우와 인지 부하를 고려하지 못했음을 명백히 보여줍니다. PM 관점의 점검 포인트는 ① 관제사의 실시간 의사결정 속도에 맞춘 직관적인 UI 피드백 루프와 정보 과부하 방지 UX, ② AI 권고안 수락률·오경보율·오류 정정 소요 시간을 추적하는 안전 가드레일 메트릭, ③ 시스템 오류 발생 시 즉각적인 수동 전환 및 책임 소재를 명확히 하는 권한·비상 복구 아키텍처입니다. 현재는 비임계 시뮬레이션 환경에서의 보조적 성능 평가가 즉시 상용 적용 가능한 수준이며, 실제 관제 현장의 전면 배포는 인간 중심의 검증 체계가 확립될 때까지 엄격히 제한해야 합니다.",
+      "pmCategory": "AI 제품·에이전트",
+      "updatedAt": 1797720089643
+    },
+    {
+      "id": "tech-20261220-03",
+      "tab": "tech",
+      "section": "AI & Startups",
+      "source": "TechCrunch",
+      "date": "2026-12-20",
+      "url": "https://techcrunch.com/2026/12/19/is-anthropic-restricting-ai-research-for-safety-or-to-kneecap-its-competitors/",
+      "title": "Is Anthropic restricting AI research for safety — or to ‘kneecap’ its competitors?",
+      "titleKo": "앤스로픽은 안전을 위해 AI 연구를 제한하는가, 아니면 경쟁사를 견제하기 위한 것인가?",
+      "cefr": "C1",
+      "summaryEn": "Anthropic's recent policy updates regarding AI research restrictions have sparked debate about whether the measures genuinely prioritize safety or serve as a strategic move to hinder competitors. Industry observers are scrutinizing the balance between open scientific collaboration and commercial self-preservation in the generative AI market.",
+      "summaryKo": "앤스로픽의 최근 AI 연구 제한 관련 정책 업데이트는 이러한 조치가 진정으로 안전을 우선시하는지, 아니면 경쟁사를 방해하기 위한 전략적 움직임인지에 대한 논쟁을 불러일으켰습니다. 업계 관찰자들은 생성형 AI 시장에서 개방형 과학 협업과 상업적 자체 보존 사이의 균형을 면밀히 검토하고 있습니다.",
+      "paragraphsEn": [
+        "Anthropic recently implemented stringent guidelines affecting how external researchers and developers access and publish findings related to their AI models. The company defended the move by stating that the approach might be unpopular, yet necessary to prevent potential misuse of advanced capabilities. Critics, however, argue that these restrictions create an uneven playing field and stifle independent safety audits.",
+        "The tension between open AI development and proprietary safety controls has intensified as foundational models grow more powerful. While companies like Anthropic cite catastrophic risks and alignment challenges as primary justifications, competitors view these barriers as defensive moats designed to consolidate market dominance. This creates a complex governance dilemma for policymakers attempting to regulate the industry without crushing innovation.",
+        "Ultimately, the debate highlights the fragile ecosystem of artificial intelligence research where corporate interests frequently intersect with public safety mandates. As compliance frameworks evolve, stakeholders must determine how transparency can be maintained when major players control both the models and the safety narratives. Finding a viable middle ground remains critical for the future integrity of AI science."
+      ],
+      "paragraphsKo": [
+        "앤스로픽은 최근 외부 연구자와 개발자가 자사 AI 모델과 관련된 연구 결과를 이용하고 발표하는 방식에 영향을 미치는 엄격한 지침을 시행했습니다. 회사는 이 접근 방식이 인기를 얻지 못할 수도 있지만 고급 기능의 잠재적 오용을 방지하는 데 필요하다고 밝히며 이 조치를 옹호했습니다. 그러나 비평가들은 이러한 제한이 불공정한 경쟁 환경을 조성하고 독립적인 안전 감사를 억제한다고 주장합니다.",
+        "기초 모델이 더욱 강력해짐에 따라 개방형 AI 개발과 독점적 안전 통제 사이의 긴장이 고조되었습니다. 앤스로픽과 같은 기업은 주요 정당화 사유로 치명적 위험과 정렬 과제를 인용하는 반면, 경쟁사는 이러한 장벽을 시장 지배력을 공고히 하기 위해 설계된 방어적 해자로 보고 있습니다. 이는 혁신을 꺾지 않으면서 산업을 규제하려는 정책 입안자들에게 복잡한 거버넌스 딜레마를 야기합니다.",
+        "궁극적으로 이번 논쟁은 기업의 이해관계가 공공 안전 지침과 빈번하게 교차하는 취약한 인공지능 연구 생태계를 부각시킵니다. 규정 준수 프레임워크가 진화함에 따라 이해관계자는 주요 플레이어가 모델과 안전 내러티브를 모두 제어할 때 투명성을 어떻게 유지할 수 있는지 결정해야 합니다. 실행 가능한 절충점을 찾는 것은 AI 과학의 미래 무결성을 위해 여전히 중요합니다."
+      ],
+      "pmPoint": "앤스로픽의 AI 연구 제한 조치가 안전 확보인지 경쟁사 견제인지 명확하지 않은 상황에서, 폐쇄적인 API 정책과 자의적 접근 통제는 개발자 생태계의 신뢰를 훼손하는 주요 병목으로 작용합니다. PM 관점의 점검 포인트는 ① 연구원 및 외부 파트너의 모델 접근 승인 프로세스를 투명화하고 마찰을 줄이는 거버넌스 UX와 권한 관리 파이프라인, ② 안전 필터링 엄격도에 따른 모델 응답 지연 시간, 비용 효율성, 그리고 유용성 저하 지표를 추적하는 가드레일 메트릭스, ③ 규제 변화 및 경쟁사 동향에 대응하여 API 정책을 유연하게 조정할 수 있는 SLA 및 준법 감시 체계입니다. 현재는 표준화된 안전 가이드라인 문서화와 제한적 베타 테스트가 즉시 상용 적용 가능한 영역이며, 전면적인 개방형 연구 공유나 독점적 모델의 완전한 외부 감사 허용은 보안 리스크와 상업적 보호를 전제한 초기 검토 단계로 범위를 제한해야 합니다.",
+      "pmCategory": "신뢰·안전·규제",
+      "updatedAt": 1797720099183
+    },
+    {
+      "id": "tech-20261220-04",
+      "tab": "tech",
+      "section": "AI & Startups",
+      "source": "TechCrunch",
+      "date": "2026-12-20",
+      "url": "https://techcrunch.com/2026/12/19/the-xteink-x4-classic-is-a-great-mini-reader-but-its-not-really-distraction-free/",
+      "title": "The Xteink X4 Classic is a great mini-reader, but it’s not really distraction-free",
+      "titleKo": "엑스탱크 X4 클래식은 훌륭한 미니 리더기이지만, 진정한 의미의 '방해 요소 없는 기기'는 아닙니다",
+      "cefr": "B2",
+      "summaryEn": "The Xteink X4 Classic offers impressive value as a compact mini-reader for its affordable price point of $59. However, its built-in app store compromises the promise of a distraction-free reading experience, tempting users away from focused text consumption.",
+      "summaryKo": "엑스탱크 X4 클래식은 59달러라는 저렴한 가격대에 걸맞은 인상적인 가치를 제공하는 소형 미니 리더기입니다. 하지만 내장된 앱 스토어는 방해 요소 없는 독서 경험이라는 약속을 훼손하여 사용자가 집중적인 텍스트 소비에서 멀어지게 유혹합니다.",
+      "paragraphsEn": [
+        "Priced at an accessible $59, the Xteink X4 Classic delivers solid hardware performance and portability for budget-conscious readers. Its compact form factor makes it an appealing alternative to bulkier e-readers on the market today. Despite these physical advantages, software design choices complicate its core value proposition.",
+        "The inclusion of an integrated app store introduces potential distractions that defeat the primary purpose of a dedicated reading device. Users seeking refuge from smartphone notifications and digital noise may find themselves sidetracked by secondary applications. This design compromise blurs the line between a focused e-paper tool and a general-purpose mini tablet.",
+        "Hardware manufacturers entering the niche reader market must carefully weigh feature bloat against user intent. While adding broader software capabilities can broaden market appeal, it often alienates purists who prioritize uninterrupted reading sessions. Balancing hardware affordability with software minimalism remains a critical product challenge."
+      ],
+      "paragraphsKo": [
+        "59달러라는 접근하기 쉬운 가격의 엑스탱크 X4 클래식은 예산을 중시하는 독서가들을 위해 견고한 하드웨어 성능과 휴대성을 제공합니다. 컴팩트한 폼팩터 덕분에 오늘날 시장에 나와 있는 부피가 큰 전자책 리더기의 매력적인 대안이 됩니다. 이러한 물리적 장점에도 불구하고 소프트웨어 설계 선택은 핵심 가치 제안을 복잡하게 만듭니다.",
+        "통합 앱 스토어의 포함은 전용 독서 기기의 주요 목적을 무색하게 만드는 잠재적인 방해 요소를 도입합니다. 스마트폰 알림과 디지털 소음신호로부터의 도피를 찾는 사용자는 보조 애플리케이션으로 인해 주의가 산만해질 수 있습니다. 이러한 디자인 타협은 집중형 전자 종이 도구와 범용 미니 태블릿 사이의 경계를 모호하게 만듭니다.",
+        "틈새 리더기 시장에 진입하는 하드웨어 제조업체는 사용자 의도에 대비하여 기능 비대화를 신중하게 비교해 보아야 합니다. 더 넓은 소프트웨어 기능을 추가하면 시장 매력을 넓힐 수 있지만, 중단 없는 독서를 우선시하는 순수주의자들을 소외시키는 경우가 많습니다. 하드웨어 가격 경제성과 소프트웨어 미니멀리즘의 균형을 맞추는 것은 여전히 중요한 제품 과제입니다."
+      ],
+      "pmPoint": "59달러의 저렴한 가격에도 불구하고 X4 Classic이 탑재한 앱 스토어로 인해 순수 독서 몰입도가 떨어지는 문제는 하드웨어 가성비와 소프트웨어 본질 간의 제품 전략적 괴리에서 기인합니다. PM 관점의 점검 포인트는 ① 사용자가 방해 요소 없이 독서에만 집중할 수 있도록 전환하는 런처 UI와 온보딩 마찰 최소화 워크플로우, ② 앱 스토어 접근 제어에 따른 배터리 소모량, 기기 발열, 그리고 독서 세션 지속 시간의 상관관계를 측정하는 사용성 가드레일, ③ 서드파티 앱 설치 허용 시 발생할 수 있는 보안 취약점과 성능 저하를 방어하는 샌드박싱 거버넌스입니다. 현재는 기본 전자책 렌더링과 로컬 파일 뷰어 기능이 즉시 상용 적용 가능한 영역이며, 앱 스토어를 통한 완전한 범용 태블릿화는 하드웨어 성능 한계와 사용자 이탈을 고려해 보조 기능으로 범위를 제한해야 합니다.",
+      "pmCategory": "사용자·UX",
+      "updatedAt": 1797720099183
+    },
+    {
+      "id": "tech-20261220-05",
+      "tab": "tech",
+      "section": "Tech & Product",
+      "source": "The Verge",
+      "date": "2026-12-20",
+      "url": "https://www.theverge.com/podcast/1059120/ai-backlash-2026-anthropic-openai-jensen-huang-nvidia-year-end-review",
+      "title": "The year AI got better, and the backlash got worse",
+      "titleKo": "AI가 더 똑똑해지고 역풍이 더 거세진 해",
+      "cefr": "B1",
+      "summaryEn": "This year marked a major transition for artificial intelligence, shifting from simple chatbots to autonomous agents as underlying models advanced dramatically. However, this technical progress also triggered a significant public and industry backlash regarding ethics, safety, and utility.",
+      "summaryKo": "올해는 기본 모델의 급격한 발전과 함께 단순 챗봇에서 자율형 에이전트로 전환되는 인공지능의 큰 전환점을 맞이했습니다. 그러나 이러한 기술적 진보는 윤리, 안전성, 실효성과 관련해 대중과 업계 전반의 심각한 역풍을 불러일으켰습니다.",
+      "paragraphsEn": [
+        "Today, Verge senior AI reporter Hayden Field joins the show for an end-of-year review to answer listener questions about artificial intelligence and media coverage. This year was defined by a massive leap from conversational chatbots to autonomous agents capable of complex tasks. The underlying models became shockingly more capable, changing how people interact with software on a daily basis.",
+        "Despite these remarkable technological milestones, the public backlash against artificial intelligence intensified significantly throughout the year. Users and regulators began questioning the societal impacts, copyright issues, and environmental costs associated with massive model training. Critics pointed out a growing gap between corporate marketing promises and the actual utility experienced by everyday consumers.",
+        "As the industry looks ahead, the tension between rapid capability gains and public trust will likely shape the next generation of products. Companies are being forced to address transparency, bias, and data privacy concerns much earlier in the product development lifecycle. Navigating this delicate balance will determine whether autonomous AI agents can achieve sustainable mainstream adoption."
+      ],
+      "paragraphsKo": [
+        "오늘 더버지(The Verge)의 수석 AI 기자 헤이든 필드가 연말 결산 방송에 출연해 인공지능과 언론 보도에 대한 청취자들의 질문에 답합니다. 올해는 대화형 챗봇에서 복잡한 작업을 수행할 수 있는 자율형 에이전트로의 대약진이 특징이었습니다. 기반 모델들의 성능이 놀라울 정도로 향상되면서 사람들이 일상적으로 소프트웨어와 상호작용하는 방식이 바뀌었습니다.",
+        "이러한 주목할 만한 기술적 이정표에도 불구하고, 인공지능에 대한 대중의 역풍은 한 해 동안 눈에 띄게 거세졌습니다. 사용자들과 규제 기관들은 거대 모델 학습에 수반되는 사회적 영향, 저작권 문제, 환경 비용에 대해 의문을 제기하기 시작했습니다. 비평가들은 기업의 마케팅 약속과 일상 소비자들이 체감하는 실제 효용 사이에 벌어지는 격차를 지적했습니다.",
+        "업계가 미래를 내다보는 시점에서, 급격한 성능 향상과 대중의 신뢰 사이의 긴장감은 차세대 제품의 성격을 결정할 것입니다. 기업들은 제품 개발 주기의 훨씬 초기 단계에서 투명성, 편향성, 데이터 프라이버시 문제에 대응해야 하는 압박을 받고 있습니다. 이 미묘한 균형을 어떻게 맞추느냐에 따라 자율형 AI 에이전트의 지속 가능한 주류 채택 여부가 판가름 날 것입니다."
+      ],
+      "pmPoint": "챗봇에서 자율형 에이전트로 기술 패러다임이 이동했음에도 대중과 규제 기관의 역풍이 거세진 근본 원인은 과장된 마케팅과 실사용 환경에서의 신뢰성 및 안전성 검증 부족에 있습니다. PM 관점의 점검 포인트는 ① 에이전트의 자율 실행 과정에서 사용자 의도와 어긋날 때 개입하는 휴먼인더룹(Human-in-the-loop) 승인 UX와 가드레일, ② 모델 환각률·작업 성공률뿐 아니라 토큰 비용, 응답 지연 시간, 사용자 불만 민원을 통합 추적하는 품질 지표와 SLA, ③ 민감 데이터 유출 및 무단 권한 남용을 방지하는 엄격한 보안 권한 및 거버넌스 체계입니다. 현재는 단일 태스크 자동화와 사내 보조 도구가 즉시 상용 적용 가능한 영역이며, 완전 자율형 복합 워크플로우 실행은 규제 준수와 예외 처리 안전망이 확립될 때까지 제한된 범위에서 파일럿으로 운영해야 합니다.",
+      "pmCategory": "신뢰·안전·규제",
+      "updatedAt": 1797720108257
+    },
+    {
+      "id": "tech-20261220-06",
+      "tab": "tech",
+      "section": "Tech & Product",
+      "source": "The Verge",
+      "date": "2026-12-20",
+      "url": "https://www.theverge.com/tech/1059729/tv-companies-naming-rtings-firmware",
+      "title": "It sure looks like LG tried to cheat on TV benchmarks earlier this year",
+      "titleKo": "올해 초 LG가 TV 벤치마크 조작을 시도한 것으로 보이는 정황 포착",
+      "cefr": "B2",
+      "summaryEn": "A recent investigation by product testing site Rtings uncovered firmware evidence suggesting major TV manufacturers, including LG, Samsung, Hisense, and TCL, optimized their displays specifically to pass standardized benchmark tests. This discovery raises serious ethical questions about how consumer electronics are evaluated and marketed.",
+      "summaryKo": "제품 테스트 사이트 알팅스(Rtings)의 최근 조사에 따르면, LG, 삼성, 하이센스, TCL을 포함한 주요 TV 제조사들이 표준화된 벤치마크 테스트를 통과하기 위해 디스플레이 성능을 특별히 최적화한 정황이 펌웨어에서 발견되었습니다. 이번 발견은 가전제품이 평가되고 마케팅되는 방식에 대해 심각한 윤리적 의문을 제기합니다.",
+      "paragraphsEn": [
+        "A video released this week by product test site Rtings revealed suspicious references buried inside the firmware of television sets from multiple major companies, including Samsung, Hisense, TCL, and LG. Specifically, the firmware contained instances of Rtings' name alongside explicit references to its standardized display measurement tests. Senior display tester Samuel Breton expressed surprise at the findings during the breakdown video.",
+        "This discovery strongly suggests that manufacturers may be implementing code designed to detect testing environments and artificially boost performance metrics. Such practices undermine the integrity of independent product reviews and mislead consumers who rely on benchmark scores to make purchasing decisions. Review sites invest significant resources into objective evaluations, making hardware-level detection of testing protocols a severe breach of trust.",
+        "As consumer advocacy groups and tech publications examine the implications, transparency in hardware testing and manufacturing standards will face intense scrutiny. Companies caught engaging in benchmark optimization will need to rebuild credibility through open firmware audits and clearer compliance policies. Ultimately, restored trust requires hardware makers to deliver consistent performance in real-world living rooms rather than just in testing laboratories."
+      ],
+      "paragraphsKo": [
+        "제품 테스트 사이트 알팅스가 이번 주 공개한 영상에 따르면, 삼성, 하이센스, TCL, LG 등 여러 대기업의 텔레비전 펌웨어 내부에 숨겨진 수상한 참조 내용들이 밝혀졌습니다. 구체적으로 해당 펌웨어에는 알팅스의 이름과 함께 표준화된 디스플레이 측정 테스트를 직접 가리키는 문구들이 포함되어 있었습니다. 수석 디스플레이 테스터인 사무엘 브레톤은 분석 영상에서 이러한 발견에 대해 놀라움을 표명했습니다.",
+        "이번 발견은 제조사들이 테스트 환경을 감지하고 성능 지표를 인위적으로 끌어올리도록 설계된 코드를 심었을 가능성이 높음을 시사합니다. 이러한 관행은 독립적인 제품 리뷰의 신뢰성을 훼손하고, 벤치마크 점수를 신뢰하여 구매 결정을 내리는 소비자들을 오도합니다. 리뷰 사이트들은 객관적인 평가에 상당한 자원을 투자하고 있으며, 테스트 프로토콜의 하드웨어 수준 감지는 심각한 신뢰 위반에 해당합니다.",
+        "소비자 단체와 기술 매체들이 이번 사안의 파장을 검토함에 따라 하드웨어 테스트 및 제조 표준의 투명성이 강도 높은 검증을 받게 될 것입니다. 벤치마크 최적화에 연루된 것으로 밝혀진 기업들은 개방형 펌웨어 감자와 명확한 준법 정책을 통해 신뢰를 재구축해야 합니다. 궁극적으로 신뢰를 회복하려면 하드웨어 제조사들이 테스트 실험실뿐만 아니라 실제 거실 환경에서도 일관된 성능을 제공해야 합니다."
+      ],
+      "pmPoint": "하드웨어 펌웨어 내에 특정 벤치마크 테스트 사이트의 식별자가 포함되어 성능을 인위적으로 부풀린 정황이 포착된 것은 소비자 신뢰를 근본적으로 훼손하는 심각한 품질 관리 및 거버넌스 실패입니다. PM 관점의 점검 포인트는 ① 벤치마크 감지 로직과 실사용 환경 구분을 원천 차단하는 펌웨어 검증 파이프라인과 자동화 테스트 UX, ② 제품의 실제 일상 화질 성능과 공인 벤치마크 점수 간의 괴리율을 모니터링하는 핵심 가드레일 지표, ③ 규제 기관 및 제3자 평가 기관 감사 시 펌웨어 무결성과 소스코드 투명성을 보장하는 거버넌스 수칙입니다. 현재는 표준화된 실시간 화질 조정 알고리즘의 화이트박스 검증이 즉시 상용 적용 가능한 영역이며, 제조사의 자발적 투명성 확보 전까지 외부 독립 기관을 통한 전수 펌웨어 감사는 초기 수동 검증 단계로 한정해야 합니다.",
+      "pmCategory": "신뢰·안전·규제",
+      "updatedAt": 1797720108257
+    },
     {
       "id": "mk-20261219-01",
       "tab": "mk",
