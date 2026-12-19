@@ -1101,7 +1101,7 @@ create policy "Allow anon all" on public.news_app_state
       const now = Date.now();
       if (!state.deletedIds) state.deletedIds = {};
       for (const { fromId } of losers) {
-        state.deletedIds[fromId] = now;
+        if (!state.deletedIds[fromId]) state.deletedIds[fromId] = now;
       }
       // 중복 기사에 남아있던 형광펜·메모·토론·번역을 완성본 기사로 자동 이관
       if (Array.isArray(state.annotations)) {
@@ -2937,13 +2937,60 @@ create policy "Allow anon all" on public.news_app_state
 
     function getStateContentSignature(st) {
       if (!st) return '';
-      return JSON.stringify({
-        articles: st.articles || [],
-        annotations: st.annotations || [],
-        translations: st.translations || {},
-        discussions: st.discussions || [],
-        deletedIds: st.deletedIds || {}
+      const normArticles = (st.articles || [])
+        .map(a => ({
+          id: a.id,
+          tab: a.tab,
+          date: a.date,
+          title: a.title,
+          titleKo: a.titleKo || '',
+          summary: a.summary || '',
+          summaryKo: a.summaryKo || '',
+          pmPoint: a.pmPoint || '',
+          pmCategory: a.pmCategory || '',
+          read: !!a.read,
+          bookmarked: !!a.bookmarked,
+          paragraphs: a.paragraphs || [],
+          paragraphsEn: a.paragraphsEn || [],
+          paragraphsKo: a.paragraphsKo || []
+        }))
+        .sort((a, b) => String(a.id).localeCompare(String(b.id)));
+      const normAnns = (st.annotations || [])
+        .map(a => ({
+          id: a.id,
+          articleId: a.articleId,
+          blockKey: a.blockKey,
+          start: a.start,
+          end: a.end,
+          quote: a.quote,
+          color: a.color,
+          wavy: !!a.wavy,
+          memo: a.memo || ''
+        }))
+        .sort((a, b) => String(a.id).localeCompare(String(b.id)));
+      const normDiscs = (st.discussions || [])
+        .map(d => ({
+          id: d.id,
+          articleId: d.articleId,
+          messages: d.messages || []
+        }))
+        .sort((a, b) => String(a.id).localeCompare(String(b.id)));
+      const normTrans = {};
+      Object.keys(st.translations || {}).sort().forEach(artId => {
+        const val = st.translations[artId];
+        if (typeof val === 'string') {
+          if (val.trim()) normTrans[artId] = { 0: val };
+        } else if (val && typeof val === 'object') {
+          const obj = {};
+          Object.keys(val).sort().forEach(k => {
+            if (k === '_ts') return;
+            const txt = (val[k] && typeof val[k] === 'object') ? (val[k].text || '') : String(val[k] || '');
+            if (txt.trim()) obj[k] = txt;
+          });
+          if (Object.keys(obj).length) normTrans[artId] = obj;
+        }
       });
+      return JSON.stringify({ articles: normArticles, annotations: normAnns, discussions: normDiscs, translations: normTrans });
     }
 
     async function pushStateToSupabase(silent = false) {
@@ -4213,7 +4260,7 @@ create policy "Allow anon all" on public.news_app_state
         .some(id => !document.getElementById(id)?.classList.contains('hidden'));
       if (anyModalOpen) return;
       const now = Date.now();
-      if (now - lastAutoPullAt < 15000) return;
+      if (now - lastAutoPullAt < 60000) return;
       lastAutoPullAt = now;
       pullStateFromSupabase(true);
     }
