@@ -3,8 +3,8 @@
  * Daily News Auto-Fetcher for GitHub Actions (Zero dependencies, Node 20+)
  * - Fetches Korean business news (Maeil Business Newspaper RSS)
  * - Fetches Global Tech/PM news (TechCrunch, Smashing Magazine, The Verge RSS)
- * - Uses batched Gemini API calls (avoids 429 rate limits)
- * - Generates concrete, actionable PM insights (15y Hands-on Principal PM)
+ * - Uses batched Gemini API calls (2 calls total/day -> avoids 429 rate limits)
+ * - Generates concrete, actionable PM insights (no generic filler)
  * - Merges into data/articles.json (retains last 30 days)
  */
 
@@ -60,9 +60,14 @@ function isIncompleteArticle(art) {
   if (!art) return true;
   if (isGenericPmPoint(art.pmPoint)) return true;
   if (art.tab === 'tech') {
+    const titleKo = String(art.titleKo || '').trim();
+    const summaryKo = String(art.summaryKo || '').trim();
+    const summaryEn = String(art.summaryEn || '').trim();
     const koParas = Array.isArray(art.paragraphsKo) ? art.paragraphsKo : [];
     const allKoHaveHangul = koParas.length > 0 && koParas.every(p => /[가-힣]/.test(String(p || '')));
-    if (!art.titleKo || !/[가-힣]/.test(art.titleKo) || !allKoHaveHangul) return true;
+    if (!titleKo || !/[가-힣]/.test(titleKo)) return true;
+    if (!summaryKo || !/[가-힣]/.test(summaryKo) || (summaryEn && summaryKo === summaryEn)) return true;
+    if (!allKoHaveHangul) return true;
   }
   return false;
 }
@@ -169,26 +174,44 @@ async function callGeminiJson(prompt, maxTokens = 8192) {
           } catch (e) {}
           console.warn(`[Gemini ${model} attempt ${attempt + 1}] ${detail}`);
           if ((res.status === 429 || res.status === 500 || res.status === 503) && attempt < 2) {
-            await new Promise(r => setTimeout(r, 5000));
+            await new Promise(r => setTimeout(r, 12000));
             continue;
           }
           break; // try next fallback model
         }
 
         const data = await res.json();
-        const raw = (data?.candidates?.[0]?.content?.parts || [])
+        const candidate = data?.candidates?.[0];
+        const finishReason = candidate?.finishReason || 'UNKNOWN';
+        const raw = (candidate?.content?.parts || [])
           .filter(p => !p.thought && typeof p.text === 'string')
           .map(p => p.text)
           .join('')
           .trim();
-        const cleaned = raw.replace(/^```json\s*/i, '').replace(/```$/i, '').trim();
-        const parsed = JSON.parse(cleaned);
-        console.log(`[Gemini ${model}] Batch enrichment succeeded.`);
-        return parsed;
+        let cleaned = raw.replace(/^```(?:json)?\s*/i, '').replace(/\s*```$/i, '').trim();
+        const firstBracket = cleaned.indexOf('[');
+        const lastBracket = cleaned.lastIndexOf(']');
+        if (firstBracket >= 0 && lastBracket > firstBracket) {
+          cleaned = cleaned.slice(firstBracket, lastBracket + 1);
+        }
+        try {
+          const parsed = JSON.parse(cleaned);
+          console.log(`[Gemini ${model}] Batch enrichment succeeded (finishReason=${finishReason}, len=${raw.length}).`);
+          return parsed;
+        } catch (parseErr) {
+          const head = raw.slice(0, 120).replace(/\s+/g, ' ');
+          const tail = raw.slice(-120).replace(/\s+/g, ' ');
+          console.warn(`[Gemini ${model} attempt ${attempt + 1}] JSON parse failed (finishReason=${finishReason}, len=${raw.length}): ${parseErr.message} | head="${head}" | tail="${tail}"`);
+          if (attempt < 2) {
+            await new Promise(r => setTimeout(r, 2500));
+            continue;
+          }
+          break;
+        }
       } catch (err) {
         clearTimeout(timer);
         console.warn(`[Gemini ${model} attempt ${attempt + 1}] ${err.message}`);
-        if (attempt === 0) {
+        if (attempt < 2) {
           await new Promise(r => setTimeout(r, 2500));
         }
       }
@@ -210,17 +233,8 @@ function splitSentencesToParas(text, targetCount = 3) {
   return paras.slice(0, 4);
 }
 
-async function enrichMkBatch(pickedMk, todayStr, idOffset = 0) {
-  if (!pickedMk.length) return [];
-
-  const inputItems = pickedMk.map(({ item, section }, idx) => ({
-    idx,
-    section,
-    title: item.title,
-    snippet: (item.description || '').slice(0, 900)
-  }));
-
-  const prompt = `
+function buildMkPrompt(inputItems) {
+  return `
 당신은 실무 화면·지표·스펙을 직접 챙기면서도 수익 모델·아키텍처·거버넌스 의사결정까지 주도하는 15년 차 핸즈온(Hands-on) 수석 프로덕트 매니저(Principal PM) 에디터입니다.
 아래 한국어 경제/IT 뉴스 기사 ${inputItems.length}건을 각각 PM 관점으로 분석해 **JSON 배열**로만 출력하세요.
 
@@ -244,8 +258,19 @@ async function enrichMkBatch(pickedMk, todayStr, idOffset = 0) {
 [입력 기사 목록]
 ${JSON.stringify(inputItems, null, 2)}
 `;
+}
 
-  const aiList = await callGeminiJson(prompt, 8192);
+async function enrichMkBatch(pickedMk, todayStr, idOffset = 0, allowSingleRetry = true) {
+  if (!pickedMk.length) return [];
+
+  const inputItems = pickedMk.map(({ item, section }, idx) => ({
+    idx,
+    section,
+    title: item.title,
+    snippet: (item.description || '').slice(0, 900)
+  }));
+
+  const aiList = await callGeminiJson(buildMkPrompt(inputItems), 8192);
   const aiByIdx = new Map();
   if (Array.isArray(aiList)) {
     for (const row of aiList) {
@@ -253,11 +278,23 @@ ${JSON.stringify(inputItems, null, 2)}
     }
   }
 
-  return pickedMk.map(({ item, section }, idx) => {
-    const ai = aiByIdx.get(idx) || (Array.isArray(aiList) ? aiList[idx] : null);
+  const results = [];
+  for (let idx = 0; idx < pickedMk.length; idx++) {
+    const entry = pickedMk[idx];
+    const { item, section, existingId } = entry;
+    let ai = aiByIdx.get(idx) || (Array.isArray(aiList) ? aiList[idx] : null);
+
+    // 배치 결과 누락/불완전 시 1건씩 개별 재시도
+    if (allowSingleRetry && GEMINI_API_KEY && pickedMk.length > 1 && (!ai || isGenericPmPoint(ai.pmPoint))) {
+      console.warn(`[MK single retry] Retrying item ${idx + 1}/${pickedMk.length}: ${item.title}`);
+      await new Promise(r => setTimeout(r, 2000));
+      const singleRes = await callGeminiJson(buildMkPrompt([{ ...inputItems[idx], idx: 0 }]), 4096);
+      if (Array.isArray(singleRes) && singleRes[0]) ai = singleRes[0];
+    }
+
     const snippet = (item.description || '').slice(0, 1000);
-    const baseId = `mk-${todayStr.replace(/-/g, '')}-${String(idOffset + idx + 1).padStart(2, '0')}`;
-    return {
+    const baseId = existingId || `mk-${todayStr.replace(/-/g, '')}-${String(idOffset + idx + 1).padStart(2, '0')}`;
+    results.push({
       id: baseId,
       tab: 'mk',
       section,
@@ -272,22 +309,13 @@ ${JSON.stringify(inputItems, null, 2)}
         : `[${section}] "${item.title}" 이슈와 관련해 타겟 고객의 의사결정 병목·비용 민감도 변화를 제품 온보딩 및 핵심 지표(전환율·리텐션) 가설로 연결해 우선순위를 점검하세요.`,
       pmCategory: PM_CATEGORIES.includes(ai?.pmCategory) ? ai.pmCategory : undefined,
       updatedAt: Date.now()
-    };
-  });
+    });
+  }
+  return results;
 }
 
-async function enrichTechBatch(pickedTech, todayStr, idOffset = 0) {
-  if (!pickedTech.length) return [];
-
-  const inputItems = pickedTech.map(({ item, source, section }, idx) => ({
-    idx,
-    source,
-    section,
-    title: item.title,
-    snippet: (item.description || '').slice(0, 1100)
-  }));
-
-  const prompt = `
+function buildTechPrompt(inputItems) {
+  return `
 You are a hands-on Principal Product Manager (15 years of experience) & bilingual tech editor who drives both concrete product/UX specs and architecture, unit economics, and governance decisions.
 Analyze the following ${inputItems.length} English tech news articles and output a **JSON array** matching each item's "idx".
 
@@ -315,8 +343,33 @@ Each element in the JSON array must include:
 [Input Articles]
 ${JSON.stringify(inputItems, null, 2)}
 `;
+}
 
-  const aiList = await callGeminiJson(prompt, 8192);
+function isTechAiIncomplete(ai) {
+  if (!ai) return true;
+  if (isGenericPmPoint(ai.pmPoint)) return true;
+  const titleKo = String(ai.titleKo || '').trim();
+  const summaryKo = String(ai.summaryKo || '').trim();
+  const summaryEn = String(ai.summaryEn || '').trim();
+  const koParas = Array.isArray(ai.paragraphsKo) ? ai.paragraphsKo : [];
+  if (!titleKo || !/[가-힣]/.test(titleKo)) return true;
+  if (!summaryKo || !/[가-힣]/.test(summaryKo) || (summaryEn && summaryKo === summaryEn)) return true;
+  if (!koParas.length || !koParas.every(p => /[가-힣]/.test(String(p || '')))) return true;
+  return false;
+}
+
+async function enrichTechBatch(pickedTech, todayStr, idOffset = 0, allowSingleRetry = true) {
+  if (!pickedTech.length) return [];
+
+  const inputItems = pickedTech.map(({ item, source, section }, idx) => ({
+    idx,
+    source,
+    section,
+    title: item.title,
+    snippet: (item.description || '').slice(0, 1100)
+  }));
+
+  const aiList = await callGeminiJson(buildTechPrompt(inputItems), 8192);
   const aiByIdx = new Map();
   if (Array.isArray(aiList)) {
     for (const row of aiList) {
@@ -324,12 +377,24 @@ ${JSON.stringify(inputItems, null, 2)}
     }
   }
 
-  return pickedTech.map(({ item, source, section }, idx) => {
-    const ai = aiByIdx.get(idx) || (Array.isArray(aiList) ? aiList[idx] : null);
+  const results = [];
+  for (let idx = 0; idx < pickedTech.length; idx++) {
+    const entry = pickedTech[idx];
+    const { item, source, section, existingId } = entry;
+    let ai = aiByIdx.get(idx) || (Array.isArray(aiList) ? aiList[idx] : null);
+
+    // 배치 결과 누락/불완전 시 1건씩 개별 재시도
+    if (allowSingleRetry && GEMINI_API_KEY && pickedTech.length > 1 && isTechAiIncomplete(ai)) {
+      console.warn(`[Tech single retry] Retrying item ${idx + 1}/${pickedTech.length}: ${item.title}`);
+      await new Promise(r => setTimeout(r, 2000));
+      const singleRes = await callGeminiJson(buildTechPrompt([{ ...inputItems[idx], idx: 0 }]), 4096);
+      if (Array.isArray(singleRes) && singleRes[0]) ai = singleRes[0];
+    }
+
     const snippet = (item.description || '').slice(0, 1200);
     const fallbackEn = splitSentencesToParas(snippet || item.title, 3);
-    const baseId = `tech-${todayStr.replace(/-/g, '')}-${String(idOffset + idx + 1).padStart(2, '0')}`;
-    return {
+    const baseId = existingId || `tech-${todayStr.replace(/-/g, '')}-${String(idOffset + idx + 1).padStart(2, '0')}`;
+    results.push({
       id: baseId,
       tab: 'tech',
       section,
@@ -348,8 +413,9 @@ ${JSON.stringify(inputItems, null, 2)}
         : `[${source}] "${item.title}" 사례를 참고해 유사 기능의 사용자 마찰 구간을 줄이고, 핵심 전환 지표와 가드레일(지연·오류율)을 함께 측정하는 작은 MVP 실험으로 검증하세요.`,
       pmCategory: PM_CATEGORIES.includes(ai?.pmCategory) ? ai.pmCategory : undefined,
       updatedAt: Date.now()
-    };
-  });
+    });
+  }
+  return results;
 }
 
 async function main() {
@@ -366,69 +432,102 @@ async function main() {
     }
   }
 
-  // 0. 오늘자 기사가 이미 정상 완료(매일경제·Tech 모두 충분하고 번역/PM포인트 완성)되었으면 즉시 스킵
+  // 0. 오늘자 기사가 이미 정상 완료되었는지 확인 (당일 불완전 기사가 1건이라도 있으면 스킵하지 않고 재보강)
   const todayCompleteMk = existing.filter(a => a.date === todayStr && a.tab === 'mk' && !isIncompleteArticle(a));
   const todayCompleteTech = existing.filter(a => a.date === todayStr && a.tab === 'tech' && !isIncompleteArticle(a));
+  const todayIncompleteMk = existing.filter(a => a.date === todayStr && a.tab === 'mk' && isIncompleteArticle(a));
+  const todayIncompleteTech = existing.filter(a => a.date === todayStr && a.tab === 'tech' && isIncompleteArticle(a));
+  const totalIncompleteToday = todayIncompleteMk.length + todayIncompleteTech.length;
   const minMkNeeded = Math.min(MAX_MK, 4);
   const minTechNeeded = Math.min(MAX_TECH, 3);
-  if (!FORCE_UPDATE && todayCompleteMk.length >= minMkNeeded && todayCompleteTech.length >= minTechNeeded) {
-    console.log(`[Daily News] ${todayStr} already complete (MK: ${todayCompleteMk.length}, Tech: ${todayCompleteTech.length}). Skipping hourly retry.`);
+  if (!FORCE_UPDATE && totalIncompleteToday === 0 && todayCompleteMk.length >= minMkNeeded && todayCompleteTech.length >= minTechNeeded) {
+    console.log(`[Daily News] ${todayStr} already complete (MK: ${todayCompleteMk.length}, Tech: ${todayCompleteTech.length}, incomplete: 0). Skipping hourly retry.`);
     return;
   }
 
-  // 기존 오늘자 기사 중 이전 폴백 문구 또는 Tech 한글 번역 누락 기사는 재수집/재생성할 수 있도록 제외
+  // 기존 오늘자 기사 중 불완전 기사는 제거하고 재보강 후보로 편입
   const keptExisting = existing.filter(a => !(a.date === todayStr && isIncompleteArticle(a)));
-  const removedGenericCount = existing.length - keptExisting.length;
-  if (removedGenericCount > 0) {
-    console.log(`[Daily News] Replacing ${removedGenericCount} incomplete/fallback articles from ${todayStr} with full AI summaries & translations.`);
+  if (totalIncompleteToday > 0) {
+    console.log(`[Daily News] Recovering ${totalIncompleteToday} incomplete articles from ${todayStr} (MK: ${todayIncompleteMk.length}, Tech: ${todayIncompleteTech.length}).`);
   }
 
-  const needMkCount = Math.max(0, MAX_MK - todayCompleteMk.length);
-  const needTechCount = Math.max(0, MAX_TECH - todayCompleteTech.length);
-  console.log(`[Daily News] Need to fetch -> MK: ${needMkCount} (have ${todayCompleteMk.length}), Tech: ${needTechCount} (have ${todayCompleteTech.length})`);
+  const needMkCount = Math.max(todayIncompleteMk.length, MAX_MK - todayCompleteMk.length);
+  const needTechCount = Math.max(todayIncompleteTech.length, MAX_TECH - todayCompleteTech.length);
+  console.log(`[Daily News] Need to process -> MK: ${needMkCount} (complete ${todayCompleteMk.length}, incomplete ${todayIncompleteMk.length}), Tech: ${needTechCount} (complete ${todayCompleteTech.length}, incomplete ${todayIncompleteTech.length})`);
 
   const seenUrls = new Set(keptExisting.map(a => a.url).filter(Boolean));
   const seenTitles = new Set(keptExisting.map(a => a.title).filter(Boolean));
 
-  // 1. Fetch Maeil Business Newspaper
-  const mkCandidates = [];
-  for (const feed of MK_FEEDS) {
-    try {
-      const xml = await fetchXml(feed.url);
-      const items = parseRssItems(xml).slice(0, 4);
-      for (const item of items) {
-        if (seenUrls.has(item.link) || seenTitles.has(item.title)) continue;
-        seenUrls.add(item.link);
-        seenTitles.add(item.title);
-        mkCandidates.push({ item, section: feed.section });
+  // 기존 불완전 기사를 최우선 재보강 대상으로 등록 (원래 id 유지)
+  const mkCandidates = todayIncompleteMk.map(a => {
+    if (a.url) seenUrls.add(a.url);
+    if (a.title) seenTitles.add(a.title);
+    return {
+      existingId: a.id,
+      section: a.section || '종합',
+      item: {
+        title: a.title,
+        link: a.url || '',
+        description: [a.summary, ...(Array.isArray(a.paragraphs) ? a.paragraphs : [])].filter(Boolean).join(' ')
       }
-    } catch (err) {
-      console.warn(`[MK RSS skip] ${feed.url}: ${err.message}`);
+    };
+  });
+  const techCandidates = todayIncompleteTech.map(a => {
+    if (a.url) seenUrls.add(a.url);
+    if (a.title) seenTitles.add(a.title);
+    return {
+      existingId: a.id,
+      source: a.source || 'Tech News',
+      section: a.section || 'Tech & Product',
+      item: {
+        title: a.title,
+        link: a.url || '',
+        description: [a.summaryEn, ...(Array.isArray(a.paragraphsEn) ? a.paragraphsEn : [])].filter(Boolean).join(' ')
+      }
+    };
+  });
+
+  // 1. Fetch Maeil Business Newspaper (추가 부족분 수집)
+  if (mkCandidates.length < needMkCount) {
+    for (const feed of MK_FEEDS) {
+      try {
+        const xml = await fetchXml(feed.url);
+        const items = parseRssItems(xml).slice(0, 4);
+        for (const item of items) {
+          if (seenUrls.has(item.link) || seenTitles.has(item.title)) continue;
+          seenUrls.add(item.link);
+          seenTitles.add(item.title);
+          mkCandidates.push({ item, section: feed.section });
+        }
+      } catch (err) {
+        console.warn(`[MK RSS skip] ${feed.url}: ${err.message}`);
+      }
     }
   }
 
-  // 2. Fetch Global Tech News
-  const techCandidates = [];
-  for (const feed of TECH_FEEDS) {
-    try {
-      const xml = await fetchXml(feed.url);
-      const items = parseRssItems(xml).slice(0, 4);
-      for (const item of items) {
-        if (seenUrls.has(item.link) || seenTitles.has(item.title)) continue;
-        seenUrls.add(item.link);
-        seenTitles.add(item.title);
-        techCandidates.push({ item, source: feed.source, section: feed.section });
+  // 2. Fetch Global Tech News (추가 부족분 수집)
+  if (techCandidates.length < needTechCount) {
+    for (const feed of TECH_FEEDS) {
+      try {
+        const xml = await fetchXml(feed.url);
+        const items = parseRssItems(xml).slice(0, 4);
+        for (const item of items) {
+          if (seenUrls.has(item.link) || seenTitles.has(item.title)) continue;
+          seenUrls.add(item.link);
+          seenTitles.add(item.title);
+          techCandidates.push({ item, source: feed.source, section: feed.section });
+        }
+      } catch (err) {
+        console.warn(`[Tech RSS skip] ${feed.url}: ${err.message}`);
       }
-    } catch (err) {
-      console.warn(`[Tech RSS skip] ${feed.url}: ${err.message}`);
     }
   }
 
   const pickedMk = mkCandidates.slice(0, needMkCount);
   const pickedTech = techCandidates.slice(0, needTechCount);
-  console.log(`Found new candidates -> MK: ${pickedMk.length}, Tech: ${pickedTech.length}`);
+  console.log(`Found candidates to enrich -> MK: ${pickedMk.length}, Tech: ${pickedTech.length}`);
 
-  // 4건씩 소배치 분할 호출 (타임아웃 방지 + 무료 티어 RPM 준수)
+  // MK는 4건씩, Tech는 출력 토큰이 길어 2건씩 소배치 분할 호출 (타임아웃·잘림 방지 + 무료 티어 RPM 준수)
   const mkIdOffset = todayCompleteMk.length;
   const techIdOffset = todayCompleteTech.length;
   const mkArticles = [];
@@ -442,11 +541,11 @@ async function main() {
     await new Promise(r => setTimeout(r, 2000));
   }
   const techArticles = [];
-  for (let i = 0; i < pickedTech.length; i += 3) {
-    const chunk = pickedTech.slice(i, i + 3);
+  for (let i = 0; i < pickedTech.length; i += 2) {
+    const chunk = pickedTech.slice(i, i + 2);
     const part = await enrichTechBatch(chunk, todayStr, techIdOffset + i);
     techArticles.push(...part);
-    if (GEMINI_API_KEY && i + 3 < pickedTech.length) await new Promise(r => setTimeout(r, 2000));
+    if (GEMINI_API_KEY && i + 2 < pickedTech.length) await new Promise(r => setTimeout(r, 2000));
   }
   const newArticles = [...mkArticles, ...techArticles];
 
