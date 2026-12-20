@@ -1,7 +1,307 @@
 {
-  "updatedAt": "2026-12-19T22:41:48.258Z",
-  "date": "2026-12-20",
+  "updatedAt": "2026-12-20T23:00:03.992Z",
+  "date": "2026-12-21",
   "articles": [
+    {
+      "id": "mk-20261221-01",
+      "tab": "mk",
+      "section": "종합",
+      "source": "매일경제",
+      "date": "2026-12-21",
+      "url": "https://www.mk.co.kr/news/world/12238876",
+      "title": "하루아침에 백수신세…방출된 투수 남편에 걸그룹 출신 아내가 한 말",
+      "summary": "일본 프로야구 오릭스에서 방출된 투수 아베 쇼타가 아내의 지지를 받으며 현역 연장에 도전하는 사연이 전해졌습니다. 가족의 응원 속에서 새로운 기회를 모색하는 야구 선수의 이야기가 화제를 모으고 있습니다.",
+      "paragraphs": [
+        "일본 프로야구 오릭스 버팔로스 소속이던 투수 아베 쇼타가 구단으로부터 방출 통보를 받았습니다.",
+        "갑작스러운 방출로 야구 선수로서 위기를 맞았으나 아이돌 출신 아내의 따뜻한 응원과 격려가 전해졌습니다.",
+        "아베 쇼타는 아내의 지지를 바탕으로 포기하지 않고 현역 연장을 위한 새로운 도전을 이어가고 있습니다."
+      ],
+      "pmPoint": "일본 프로야구 구단에서 방출된 투수 아베 쇼타가 가족의 지원 속에 현역 연장을 추진하며 새로운 도전에 직면한 상황에서 불확실한 커리어 전환의 리스크가 가중되고 있습니다. PM 관점의 점검 포인트는 ① 실업 상태 전환 시 급격한 수입 단절에 대응하는 안전망 UX와 실패 복구 워크플로우, ② 재기 성공률 및 이탈률 지표 관리와 계약 유지 가드레일, ③ 소속사·구단 간 협상 이력 및 권한 관리 거버넌스입니다. 현재는 개인 중심의 재도전 스토리텔링과 비공식 네트워크 활용이 즉시 적용 범위이며, 시스템 기반의 체계적인 커리어 매칭은 초기 제한 검증 단계로 구분해야 합니다.",
+      "pmCategory": "조직·협업",
+      "updatedAt": 1797807574843
+    },
+    {
+      "id": "mk-20261221-02",
+      "tab": "mk",
+      "section": "종합",
+      "source": "매일경제",
+      "date": "2026-12-21",
+      "url": "https://www.mk.co.kr/news/stock/12238870",
+      "title": "“램프 팔고 로봇에 힘 싣는다”…현대모비스 목표가 55만원 유지",
+      "summary": "현대모비스가 1조 6000억 원의 주식매수청구권 부담에도 불구하고 램프 사업 매각을 추진하며 미래 성장 사업인 로봇 분야에 역량을 집중하고 있습니다. 증권가는 이에 대해 사업 구조 재편을 긍정적으로 평가하며 목표가를 유지했습니다.",
+      "paragraphs": [
+        "현대모비스는 약 1조 6000억 원에 달하는 막대한 주식매수청구권 행사 부담을 안고 있는 상태입니다.",
+        "그럼에도 불구하고 기존 주력 사업 중 하나인 램프 사업 매각을 차질 없이 진행하기로 결정했습니다.",
+        "하나증권은 이러한 결정을 미래 성장 동력 확보를 위한 사업 구조 재편으로 평가하며 목표가 55만 원을 유지했습니다."
+      ],
+      "pmPoint": "현대모비스가 1조 6000억 원 규모의 주식매수청구권 부담을 감수하고 램프 사업을 매각하며 로봇 등 신사업으로 포트폴리오를 전환하는 대규모 자원 재배치가 진행되고 있습니다. PM 관점의 점검 포인트는 ① 기존 사업 철수와 신규 로봇 인프라 온보딩 과정의 리소스 공백을 최소화하는 전환 워크플로우, ② 신사업 ROI 달성도 측정 KPI와 자산 매각 리스크를 제어하는 가드레일 지표, ③ 대규모 자본 이동에 따른 이해관계자 승인 프로세스 및 컴플라이언스 거버넌스입니다. 현재는 핵심 사업 포트폴리오 재편에 따른 투자 우선순위 재조정이 즉시 프로덕션 적용 범위이며, 로봇 부문의 완전한 수익 창출은 장기 R&D 검증 단계로 구분해야 합니다.",
+      "pmCategory": "성장·지표",
+      "updatedAt": 1797807574843
+    },
+    {
+      "id": "mk-20261221-03",
+      "tab": "mk",
+      "section": "종합",
+      "source": "매일경제",
+      "date": "2026-12-21",
+      "url": "https://www.mk.co.kr/news/culture/12238869",
+      "title": "“수위 높다더니, 당황”…청불드라마서 송혜교 ‘파격 베드신’ 화제",
+      "summary": "넷플릭스 시리즈 '천천히 강렬하게'에서 배우 송혜교와 공유가 선보인 파격적인 베드신이 큰 화제를 모으고 있습니다. 청소년 관람불가 등급에 걸맞은 높은 수위의 연기가 시청자들의 이목을 집중시키고 있습니다.",
+      "paragraphs": [
+        "배우 송혜교가 넷플릭스 시리즈 '천천히 강렬하게' 파트2 14회에서 파격적인 연기를 선보였습니다.",
+        "공유와의 호흡을 맞춘 해당 장면은 공개 직후 높은 수위와 강렬한 연출로 시청자들의 뜨거운 관심을 받았습니다.",
+        "청소년 관람불가 등급의 작품 특성을 살린 이번 장면은 작품의 화제성을 크게 끌어올리는 계기가 되었습니다."
+      ],
+      "pmPoint": "넷플릭스 시리즈 천천히 강렬하게 파트2 14회에서 송혜교와 공유의 파격적인 베드신이 공개되며 청소년 관람불가 콘텐츠의 화제성과 트래픽이 폭증하고 있습니다. PM 관점의 점검 포인트는 ① 성인 콘텐츠 접근 시 연령 인증 실패 복구 및 원클릭 재인증 UX 흐름, ② 동시 접속자 급증에 따른 스트리밍 지연 방지 아키텍처와 트래픽 부하 가드레일, ③ 지역별 시청 연령 등급 준수 및 라이선스 권한 관리 거버넌스입니다. 현재는 고화질 미디어 스트리밍 안정화와 실시간 트래픽 분산 처리가 즉시 프로덕션 적용 범위이며, 글로벌 규제 차이에 대응하는 동적 등급 분류 자동화는 초기 연구 단계로 구분해야 합니다.",
+      "pmCategory": "플랫폼·생태계",
+      "updatedAt": 1797807574843
+    },
+    {
+      "id": "mk-20261221-04",
+      "tab": "mk",
+      "section": "종합",
+      "source": "매일경제",
+      "date": "2026-12-21",
+      "url": "https://www.mk.co.kr/news/society/12238865",
+      "title": "“차에서 낼리 수 있었다”…미성년자 대응 탓한 20대 성폭행범의 최후",
+      "summary": "미성년자를 차량에 감금하고 성폭행한 혐의로 기소된 20대 남성에게 징역 6년이 선고되었습니다. 재판부는 피고인이 피해자의 미숙한 대응을 탓하는 등 반성하지 않는 태도를 강하게 질타했습니다.",
+      "paragraphs": [
+        "20대 남성이 미성년자를 차량에 감금한 채 폭행하고 성폭행을 저지른 혐의로 재판에 넘겨졌습니다.",
+        "청주지법 충주지원 형사1부는 피고인에게 징역 6년의 실형을 선고하고 엄중히 처벌했습니다.",
+        "재판 과정에서 피고인이 범행 책임을 피해자 탓으로 돌리며 반성하지 않는 태도를 보인 점이 양형에 불리하게 작용했습니다."
+      ],
+      "pmPoint": "미성년자 감금 및 성폭행 혐의로 기소된 20대 피고인에게 징역 6년이 선고되고 피해자 탓으로 돌린 정황이 재판에서 엄중히 다뤄진 사법적 단죄 사례가 발생했습니다. PM 관점의 점검 포인트는 ① 범죄 피해 발생 시 긴급 구조 요청 및 증거 보전을 위한 SOS 비상 버튼 UX와 실패 없는 데이터 백업, ② 사용자 신고 데이터의 무결성 보존 아키텍처와 악용 방지 가드레일, ③ 민감 개인정보 접근 권한 통제 및 법적 감사 로그 거버넌스입니다. 현재는 안전 관련 긴급 신고 채널의 24시간 가동과 증거 기록 보존 기능이 즉시 프로덕션 적용 범위이며, AI 기반 범죄 의도 사전 예측 및 자동 차단은 오탐 리스크로 인해 제한 검증 단계로 구분해야 합니다.",
+      "pmCategory": "신뢰·안전·규제",
+      "updatedAt": 1797807574843
+    },
+    {
+      "id": "mk-20261221-05",
+      "tab": "mk",
+      "section": "경제·AI",
+      "source": "매일경제",
+      "date": "2026-12-21",
+      "url": "https://www.mk.co.kr/news/economy/12238797",
+      "title": "매경이 전하는 세상의 지식 (매-세-지, 12월 21일)",
+      "summary": "올해 1~11월 전국에서 5년 초과 6년 이하 보유 기간 동안 집합건물을 매각한 사람이 전년 동기 대비 27.7% 증가했습니다.",
+      "paragraphs": [
+        "올해 1월부터 11월 사이 전국에서 아파트와 빌라 등 집합건물을 5년 초과 6년 이하 동안 보유한 뒤 매각한 이들은 총 6만 7680명으로 집계되었습니다.",
+        "이는 지난해 같은 기간과 비교했을 때 27.7% 늘어난 수치로, 코로나19 확산 시기 전후로 부동산을 취득했던 매물들이 시장에 나오고 있음을 보여줍니다.",
+        "보유 기간별 매각 패턴의 변화는 금리 환경과 세제 개편 등에 대응하는 자산가들의 포트폴리오 조정 움직임과 맞물려 있습니다."
+      ],
+      "pmPoint": "집합건물 보유 기간별 매각 물량 증가와 이에 따른 시장 거래 지표 변동은 부동산 자산 관리 서비스의 리텐션 전략에 직접적인 영향을 미치고 있습니다. PM 관점의 점검 포인트는 ① 자산 보유 기간과 매각 타이밍을 입력하면 예상 세부담과 수익률 시뮬레이션을 제공하는 시나리오 기반 대시보드 UX, ② 공공 주택 가격 데이터와 세법 변경안을 실시간 연동하는 데이터 파이프라인 및 과세 표준 계산 정확도 지표, ③ 민감한 자산 데이터 조회 시 권한 분리와 감사 로그를 적용하는 거버넌스 설계입니다. 현재는 보유 자산 가치 평가와 단순 통계 조회가 즉시 프로덕션 적용 범위이며, 개인별 맞춤 절세 전략 자동 제안은 세법 해석의 엣지 케이스 검증이 선행되어야 합니다.",
+      "pmCategory": "성장·지표",
+      "updatedAt": 1797807583009
+    },
+    {
+      "id": "mk-20261221-06",
+      "tab": "mk",
+      "section": "경제·AI",
+      "source": "매일경제",
+      "date": "2026-12-21",
+      "url": "https://www.mk.co.kr/news/economy/12238859",
+      "title": "14년 악몽 이제 끝나나…3만6천명 부산저축銀 피해자, 추가 배당 길 열려",
+      "summary": "예금보험공사가 캄보디아 정부와의 협상을 통해 부산저축은행 등 파산 저축은행의 해외 자산을 2132억 원에 매각하면서 3만 6천 명의 피해자가 추가 배당을 받을 길 열렸습니다.",
+      "paragraphs": [
+        "과거 14년 전 발생한 저축은행 파산 사태로 피해를 입은 3만 6천여 명의 부산저축은행 등 피해자들이 추가 배당을 기대할 수 있게 되었습니다.",
+        "예금보험공사가 해외 부동산 사업에 무리하게 투자되어 묶여 있던 캄보디아 내 자산을 현지 정부와의 협상을 통해 2132억 원에 매각하는 데 성공했기 때문입니다.",
+        "이번 자산 매각 대금은 회생법원을 거쳐 오랜 기간 고통받아 온 피해자들에게 순차적으로 배당될 예정입니다."
+      ],
+      "pmPoint": "대규모 파산 사태의 오랜 미수 채권 회수와 피해자 대상 자산 분배 프로세스는 공공 금융 시스템의 신뢰성을 좌우하는 핵심 워크플로우입니다. PM 관점의 점검 포인트는 ① 피해자 본인 인증부터 배당금 조회 및 이의신청까지 단일 화면에서 처리하는 무중단 온보딩 UX, ② 회생법원 판결 데이터와 예금보험공사 자산 매각 대금 흐름을 실시간 대조하는 데이터 정합성 검증 아키텍처 및 배당 오류율 가드레일, ③ 다중 채권자 정보 보호와 대규모 송금 시 트랜잭션 실패 복구를 보장하는 거버넌스 체계입니다. 현재는 확정된 배당금 조회 및 지급 신청 포털 구축이 즉시 상용 적용 범위이며, 복잡한 이해관계자 간 추가 자산 배분 비율 산정은 법적 검토가 남은 초기 단계입니다.",
+      "pmCategory": "신뢰·안전·규제",
+      "updatedAt": 1797807583009
+    },
+    {
+      "id": "mk-20261221-07",
+      "tab": "mk",
+      "section": "경제·AI",
+      "source": "매일경제",
+      "date": "2026-12-21",
+      "url": "https://www.mk.co.kr/news/economy/12238765",
+      "title": "정부, 전기료 우회 인상카드 만지작",
+      "summary": "정부가 4년 넘게 동결된 전기요금의 연료비 조정 단가 상한을 두 배로 높여 한전의 210조 원대 부채 완화를 검토하고 있습니다.",
+      "paragraphs": [
+        "정부는 지난 4년 이상 묶여 있던 전기요금의 연료비 조정 단가 상한선을 기존 대비 두 배 수준으로 상향 조정하는 방안을 유력하게 검토하고 있습니다.",
+        "이는 고유가 장기화에 따라 발전 원가가 가중되면서 약 210조 원에 육박하는 누적 적자를 기록 중인 한국전력의 재무구조를 개선하기 위한 조치입니다.",
+        "에너지 원가 상승분이 공공요금에 본격 반영될 경우 산업용 및 가정용 전력 소비자들의 비용 부담 구조에도 적지 않은 변화가 예상됩니다."
+      ],
+      "pmPoint": "에너지 원가 상승에 따른 공공요금 상한선 조정 검토는 대규모 에너지 소비 기업과 일반 가구의 비용 예측 가능성에 직접적인 영향을 미칩니다. PM 관점의 점검 포인트는 ① 전력 소비 패턴에 따른 요금 인상 시뮬레이션과 비용 절감 가이드를 제공하는 사용자 대시보드 UX, ② 연료비 지수 변동 데이터와 한전 원가 산정 공식을 실시간 연동하는 백엔드 아키텍처 및 계산 지연 가드레일, ③ 요금 변경 고지 시 서비스 수준 약정(SLA) 준수 및 공공 데이터 활용 권한 거버넌스입니다. 현재는 월별 전력 사용량 통계 제공과 요금 비교 계산기가 즉시 프로덕션 적용 범위이며, 실시간 변동 요금제 연동 자동 제어는 인프라 안정성 검증이 필요합니다.",
+      "pmCategory": "플랫폼·생태계",
+      "updatedAt": 1797807583009
+    },
+    {
+      "id": "mk-20261221-08",
+      "tab": "mk",
+      "section": "경제·AI",
+      "source": "매일경제",
+      "date": "2026-12-21",
+      "url": "https://www.mk.co.kr/news/economy/12238763",
+      "title": "\"세법개정으로 종부세 5년간 5.2조 증가\"",
+      "summary": "내년부터 시행되는 부동산 세법 개정으로 주택 공시가격 변동이 없더라도 향후 5년간 개인 주택분 종부세가 5조 2000억 원 증가할 것으로 분석되었습니다.",
+      "paragraphs": [
+        "다가오는 내년부터 본격 시행되는 부동산 세법 개정안의 여파로 향후 5년 동안 개인 주택분 종합부동산세 세수가 약 5조 2000억 원 가량 늘어날 전망입니다.",
+        "이번 세수 증가는 주택 공시가격의 인상 여부와 관계없이 순수하게 세법 개정 자체의 구조적 변화로 인해 발생하는 것으로 나타났습니다.",
+        "다주택자 및 고가 주택 보유자들의 세무 비용이 늘어남에 따라 자산 시장 내 절세 컨설팅 및 자산 재배치 수요가 더욱 가중될 것으로 보입니다."
+      ],
+      "pmPoint": "세법 개정에 따른 종합부동산세 세수 증가 시뮬레이션 결과는 고액 자산가 대상 프라이빗 뱅킹 및 세무 관리 플랫폼의 핵심 지표에 영향을 미칩니다. PM 관점의 점검 포인트는 ① 개정된 세법 규칙을 반영하여 보유 주택별 예상 세액을 직관적으로 비교하는 시각화 화면 UX, ② 복잡한 과세표준 구간과 공제율 산식을 처리하는 데이터 엔진 아키텍처 및 오산 방지 가드레일, ③ 민감한 금융 및 부동산 자산 내역 처리 시 암호화 및 접근 권한 감사 로그 거버넌스입니다. 현재는 개정 세법 단순 계산기 배포와 예상 세액 리포트 출력이 즉시 프로덕션 적용 범위이며, 절세 목적의 가상 매매 시나리오 자동 최적화는 제한적인 검증 단계에 머물러 있습니다.",
+      "pmCategory": "결제·커머스",
+      "updatedAt": 1797807583009
+    },
+    {
+      "id": "tech-20261221-01",
+      "tab": "tech",
+      "section": "AI & Startups",
+      "source": "TechCrunch",
+      "date": "2026-12-21",
+      "url": "https://techcrunch.com/2026/12/20/dune-director-says-theres-no-ai-in-the-film/",
+      "title": "‘Dune’ director says ‘there’s no AI in the film’",
+      "titleKo": "'듄' 감독, \"영화에 AI는 없다\" 발언",
+      "cefr": "B1",
+      "summaryEn": "Director Denis Villeneuve stated that no artificial intelligence was used in his film 'Dune', expressing strong concerns that AI could replace human creativity. He emphasized that genuine artistic expression relies entirely on human effort.",
+      "summaryKo": "드니 빌뇌브 감독은 자신의 영화 '듄'에 인공지능이 사용되지 않았다고 밝혔으며, AI가 인간의 창의성을 대체할 수 있다는 점에 대해 강한 우려를 표명했습니다. 그는 진정한 예술적 표현은 전적으로 인간의 노력에 달려 있다고 강조했습니다.",
+      "paragraphsEn": [
+        "As artificial intelligence continues to make inroads into Hollywood, major filmmakers are drawing clear boundaries regarding its use. Director Denis Villeneuve recently addressed the topic while discussing his science fiction epic, 'Dune'.",
+        "Villeneuve firmly stated that there is no artificial intelligence involved in the creation of the film. He warned that if AI begins to replace genuine human creativity, the industry will face severe fundamental problems.",
+        "The filmmaker's comments highlight an ongoing industry-wide debate over generative tools in art. While studios look for ways to cut costs, many creators fear the erosion of authentic human storytelling."
+      ],
+      "paragraphsKo": [
+        "인공지능이 할리우드로 계속 진입함에 따라 주요 영화감독들은 AI 사용에 명확한 선을 긋고 있습니다. 드니 빌뇌브 감독은 최근 자신의 공상과학 대작 '듄'을 논하면서 이 주제를 다루었습니다.",
+        "빌뇌브 감독은 영화 제작 과정에 인공지능이 전혀 개입되지 않았다고 단호하게 밝혔습니다. 그는 만약 AI가 진정한 인간의 창의성을 대체하기 시작한다면 영화 산업은 심각한 근본적 문제에 직면할 것이라고 경고했습니다.",
+        "이 감독의 발언은 예술 분야에서의 생성형 도구를 둘러싸고 산업 전반에서 벌어지고 있는 지속적인 논쟁을 부각합니다. 스튜디오들이 비용 절감 방안을 모색하는 동안, 많은 창작자들은 진정한 인간 스토리텔링의 훼손을 우려하고 있습니다."
+      ],
+      "pmPoint": "영화 제작 및 콘텐츠 산업에서 생성형 AI 도입이 가속화되는 가운데 창작물 내 AI 사용 여부를 투명하게 공개하지 않는 불확실성은 관객과 저작권자 간의 신뢰 저하로 직결됩니다. PM 관점의 점검 포인트는 ① 제작 공정에서 AI 활용 범위를 메타데이터로 기록·검증하는 투명성 파이프라인과 저작권 보호 UX, ② 창작자 만족도와 관객 수용성뿐만 아니라 오인 및 표절 리스크를 통제하는 품질 가드레일과 법적 규제 준수 SLA, ③ 저작권 분쟁 발생 시 원본 소스 추적 및 수정 이력을 강제하는 실패 복구 거버넌스입니다. 현재는 스토리보드 초안이나 콘셉트 아트 등 비공식 사전 기획 단계의 보조 도구 활용이 즉시 상용 적용 가능한 영역이며, 최종 상업용 영상물이나 핵심 서사 구조에 생성형 AI를 직접 투입하는 것은 법적·윤리적 리스크를 고려해 제한된 실험으로 범위를 묶어야 합니다.",
+      "pmCategory": "신뢰·안전·규제",
+      "updatedAt": 1797807589620
+    },
+    {
+      "id": "tech-20261221-02",
+      "tab": "tech",
+      "section": "AI & Startups",
+      "source": "TechCrunch",
+      "date": "2026-12-21",
+      "url": "https://techcrunch.com/2026/12/20/us-senate-passes-new-chip-export-controls/",
+      "title": "US Senate passes new chip export controls",
+      "titleKo": "미 상원, 새로운 반도체 수출 통제 법안 통과",
+      "cefr": "B2",
+      "summaryEn": "The US Senate has passed a new set of chip export controls, with the House expected to review the bill shortly. This legislation aims to tighten restrictions on semiconductor technology shipments abroad.",
+      "summaryKo": "미국 상원이 새로운 반도체 수출 통제 패키지를 통과시켰으며, 하원은 곧 이 법안을 심의할 것으로 예상됩니다. 이 법안은 해외로 향하는 반도체 기술 선적에 대한 규제를 강화하는 것을 목표로 합니다.",
+      "paragraphsEn": [
+        "The United States legislative branch is moving quickly to reshape global semiconductor supply chains. The US Senate recently passed a new legislative package focused tightly on chip export controls.",
+        "Lawmakers designed these updated measures to close loopholes and restrict foreign adversaries from acquiring advanced microelectronics. Industry stakeholders are closely monitoring how the updated rules will affect international trade.",
+        "Attention now shifts to the House of Representatives, which could take up the bill as early as Monday. Swift congressional action indicates strong bipartisan support for tightening technology borders."
+      ],
+      "paragraphsKo": [
+        "미국 입법부는 글로벌 반도체 공급망을 재편하기 위해 빠르게 움직이고 있습니다. 미국 상원은 최근 반도체 수출 통제에 초점을 맞춘 새로운 입법 패키지를 통과시켰습니다.",
+        "입법자들은 이 개정 조치들이 허점을 메우고 해외 적성국들이 첨단 마이크로일렉트로닉스를 획득하지 못하도록 제한하도록 설계했습니다. 업계 이해관계자들은 이 개정된 규칙이 국제 무역에 미칠 영향을 면밀히 모니터링하고 있습니다.",
+        "이제 시선은 빠르면 월요일에 이 법안을 다룰 수 있는 하원으로 향하고 있습니다. 신속한 의회 조치는 기술 국경 강화에 대한 초당적 지지가 강하다는 것을 나타냅니다."
+      ],
+      "pmPoint": "글로벌 반도체 공급망을 규제하는 새로운 수출 통제 법안이 통과되면서 기술 기업들은 해외 물류 및 인프라 배포 시 컴플라이언스 리스크에 직면하고 있습니다. PM 관점의 점검 포인트는 ① 대상 지역 및 사용자 권한에 따라 하드웨어 및 소프트웨어 출하를 실시간 차단하는 지오펜싱 및 라이선스 검증 UX, ② 글로벌 배포 속도뿐만 아니라 제재 위반 벌금 및 공급 중단 손실을 방지하는 비용 가드레일과 법무 승인 SLA, ③ 규제 변경 시 수출 허가 데이터 누락을 방지하고 즉각적 배포를 중단하는 자동 롤백 및 거버넌스입니다. 현재는 기존 글로벌 공급망 내에서 규제 대상 품목의 목록화 및 사전 필터링을 구축하는 것이 즉시 상용 적용 가능한 영역이며, 신규 제재 대상국으로의 인프라 확장이나 우회 경로 탐색은 철저한 법적 검토를 전제한 제한적 예외 처리로 관리해야 합니다.",
+      "pmCategory": "플랫폼·생태계",
+      "updatedAt": 1797807589620
+    },
+    {
+      "id": "tech-20261221-03",
+      "tab": "tech",
+      "section": "AI & Startups",
+      "source": "TechCrunch",
+      "date": "2026-12-21",
+      "url": "https://techcrunch.com/2026/12/20/the-underrated-pleasures-of-an-internet-radio/",
+      "title": "The underrated pleasures of an internet radio",
+      "titleKo": "인터넷 라디오가 주는 저평가된 디지털 휴식의 즐거움",
+      "cefr": "B1",
+      "summaryEn": "An internet radio provides a screenless, dedicated hardware experience to stream thousands of global stations for those suffering from digital fatigue.",
+      "summaryKo": "인터넷 라디오는 디지털 피로를 겪는 이들에게 화면이 없는 전용 하드웨어를 통해 전 세계 수천 개의 방송국을 스트리밍할 수 있는 경험을 제공합니다.",
+      "paragraphsEn": [
+        "In an era dominated by multi-screen overload and endless notification feeds, many users are seeking out single-purpose analog or digital gadgets. An internet radio strips away the cognitive fatigue of touchscreens, menus, and app switching by focusing entirely on audio streaming.",
+        "By connecting to Wi-Fi networks, these devices bypass local broadcast limitations and tap into massive global directories of talk, music, and news. Users rediscover the passive pleasure of stumbling upon live broadcasts without the friction of curating algorithmic playlists.",
+        "Ultimately, this hardware trend highlights a growing consumer demand for digital minimalism and intentional offline boundaries. It proves that simplicity and dedicated utility can often outweigh the infinite complexity of modern smart devices."
+      ],
+      "paragraphsKo": [
+        "멀티스크린 과부하와 끝없는 알림 피드가 지배하는 시대에, 많은 사용자들이 단일 목적의 아날로그 또는 디지털 기기를 찾고 있습니다. 인터넷 라디오는 오디오 스트리밍에만 온전히 집중함으로써 터치스크린, 메뉴, 앱 전환이 주는 인지적 피로를 없애줍니다.",
+        "Wi-Fi 네트워크에 연결되는 이 기기들은 지역 방송의 한계를 뛰어넘어 전 세계의 방대한 토크, 음악, 뉴스 디렉토리에 접속합니다. 사용자들은 알고리즘 플레이리스트를 직접 구성해야 하는 마찰 없이, 라이브 방송을 우연히 발견하는 수동적 즐거움을 재발견합니다.",
+        "결국 이러한 하드웨어 트렌드는 디지털 미니멀리즘과 의도적인 오프라인 경계에 대한 소비자 수요가 증가하고 있음을 보여줍니다. 단순함과 전용 유틸리티가 현대 스마트 기기의 무한한 복잡성보다 더 큰 가치를 가질 수 있음을 증명합니다."
+      ],
+      "pmPoint": "화면 중심의 멀티태스킹과 무한 스크롤 피로도가 높아지면서 단일 목적 하드웨어와 단순한 오디오 인터페이스를 찾는 틈새 소비 수요가 뚜렷해지고 있습니다. PM 관점의 점검 포인트는 ① 복잡한 로그인이나 앱 설치 없이 물리 버튼과 전용 채널 리스트로 직관적 청취를 돕는 온보딩 UX와 무선 연결 파이프라인, ② 스트리밍 안정성과 하드웨어 단가, 클라우드 채널 디렉토리 유지 비용을 함께 제어하는 원가 및 지연 시간 SLA, ③ 네트워크 끊김이나 서버 장애 시 로컬 캐시로 자동 전환되는 실패 복구 거버넌스입니다. 현재는 틈새 오디오 마니아층을 타깃한 프리미엄 전용 기기 출시가 즉시 상용 적용 가능한 영역이며, 대중적 플랫폼 생태계로의 확장이나 구독형 콘텐츠 결합은 검증된 하드웨어 락인 이후로 범위를 제한해야 합니다.",
+      "pmCategory": "사용자·UX",
+      "updatedAt": 1797807596625
+    },
+    {
+      "id": "tech-20261221-04",
+      "tab": "tech",
+      "section": "AI & Startups",
+      "source": "TechCrunch",
+      "date": "2026-12-21",
+      "url": "https://techcrunch.com/2026/12/20/timothee-chalamet-closes-snl-with-a-plea-for-ai-guardrails/",
+      "title": "Timothée Chalamet closes SNL with a plea for AI guardrails",
+      "titleKo": "티모시 샬라메, SNL 마무리하며 AI 가드레일 마련 촉구",
+      "cefr": "B2",
+      "summaryEn": "Actor Timothée Chalamet concluded his hosting stint on Saturday Night Live with an unexpected, serious plea for implementing guardrails in the artificial intelligence industry.",
+      "summaryKo": "배우 티모시 샬라메가 새터데이 나이트 라이브(SNL) 호스팅을 마무리하며 인공지능 산업 내 가드레일 도입을 촉구하는 진지한 메시지를 예기치 않게 던졌습니다.",
+      "paragraphsEn": [
+        "During the high-profile comedy broadcast, celebrity appearances often lean toward entertainment and promotional banter. However, Timothée Chalamet used his final moments on stage to pivot toward a pressing cultural and technological concern regarding unchecked AI advancement.",
+        "His remarks reflect the broader public anxiety surrounding deepfakes, copyright infringement, and the rapid, unregulated deployment of generative tools. As mainstream cultural figures begin voicing these concerns on live television, industry pressures for regulatory frameworks intensify.",
+        "This moment underscores how generative AI governance has transcended technical circles to become a mainstream socio-political talking point. Companies deploying AI solutions must increasingly account for public sentiment and ethical guardrails in their product roadmaps."
+      ],
+      "paragraphsKo": [
+        "주목도가 높은 코미디 방송에서 셀러브리티들의 출연은 대개 엔터테인먼트와 홍보성 발언에 치우치기 쉽습니다. 그러나 티모시 샬라메는 무대에서의 마지막 순간을 통제 장치 없는 AI 기술 진화에 대한 절박한 문화적·기술적 우려를 표명하는 데 사용했습니다.",
+        "그의 발언은 딥페이크, 저작권 침해, 그리고 급속도로 규제 없이 배포되는 생성형 도구를 둘러싼 대중의 광범위한 불안감을 반영합니다. 주류 문화계 인사들이 생방송 TV에서 이러한 우려를 공개적으로 제기함에 따라, 규제 프레임워크 마련을 위한 산업계의 압박은 더욱 거세지고 있습니다.",
+        "이 순간은 생성형 AI 거버넌스가 기술적 영역을 넘어 주류 사회정치적 화두로 자리 잡았음을 여실히 보여줍니다. AI 솔루션을 배포하는 기업들은 제품 로드맵 수립 시 대중의 정서와 윤리적 가드레일을 점점 더 신중하게 고려해야 합니다."
+      ],
+      "pmPoint": "대중문화 아이콘까지 생방송에서 무분별한 AI 확산과 가드레일 부재를 공개 비판하며 기술 윤리 이슈가 전면화되고 있습니다. PM 관점의 점검 포인트는 ① 생성형 콘텐츠 생성 시 워터마킹과 명확한 출처 표기를 강제하는 사용자 인터페이스와 법적 고지 파이프라인, ② 오남용 방지 필터링 정확도와 실시간 검증에 따른 레이턴시 및 서버 운영 비용의 균형을 잡는 가드레일 메트릭, ③ 유해 콘텐츠 발생 시 즉각적인 차단 및 계정 권한 회수를 집행하는 실패 복구 및 보안 거버넌스입니다. 현재는 기업 내부 가이드라인과 필수적인 안전 필터 적용이 즉시 상용 가능한 영역이며, 완전 자동화된 윤리 심사 시스템 구축은 오탐지 리스크를 고려해 인간 관리자 검토를 병행하는 초기 단계로 제한해야 합니다.",
+      "pmCategory": "신뢰·안전·규제",
+      "updatedAt": 1797807596626
+    },
+    {
+      "id": "tech-20261221-05",
+      "tab": "tech",
+      "section": "Tech & Product",
+      "source": "The Verge",
+      "date": "2026-12-21",
+      "url": "https://www.theverge.com/tech/1059462/best-things-installer-2026",
+      "title": "Our favorite Installer things of 2026",
+      "titleKo": "2026년 우리가 가장 좋아하는 인스톨러 추천 아이템들",
+      "cefr": "B1",
+      "summaryEn": "This week's edition of Installer explores a curated collection of tech, media, and cultural highlights including insights on Mira Murati, AI hardware, and stone skipping. It offers readers a diverse glimpse into notable digital products and trends shaping the current landscape.",
+      "summaryKo": "이번 주 인스톨러 에디션은 미라 무라티, AI 하드웨어, 물수제비 뜨기에 대한 통찰을 포함하여 기술, 미디어, 문화 하이라이트를 엄선해 탐구합니다. 현재의 지형도를 형성하는 주목할 만한 디지털 제품과 트렌드에 대한 다양한 시각을 독자들에게 제공합니다.",
+      "paragraphsEn": [
+        "Welcome to Installer No. 156, serving as a dedicated guide to the most engaging and Verge-worthy discoveries across technology and culture. Readers can easily catch up on previous editions through the official Installer homepage for a complete historical overview.",
+        "This week features a fascinating mix of topics, ranging from industry reporting on Mira Murati and emerging AI computers to niche cultural phenomena like professional stone skimmers. Each recommended item reflects a unique intersection of modern gadgetry and human interest.",
+        "The curation aims to help users navigate an overwhelming media landscape by highlighting genuinely compelling software, hardware, and stories. Engaging with these selections provides both practical utility and enjoyable entertainment for tech enthusiasts."
+      ],
+      "paragraphsKo": [
+        "기술과 문화 전반에서 가장 매력적이고 더지스러운 발견들을 안내하는 전용 가이드인 인스톨러 제156호에 오신 것을 환영합니다. 독자들은 공식 인스톨러 홈페이지를 통해 이전 발행본들을 쉽게 찾아보며 완전한 역사적 개요를 파악할 수 있습니다.",
+        "이번 주는 미라 무라티와 신흥 AI 컴퓨터에 대한 업계 보도부터 전문 물수제비 뜨기와 같은 틈새 문화 현상에 이르기까지 매혹적인 주제들의 조합을 특징으로 합니다. 추천된 각 아이템은 최신 기기와 인간적 관심사의 독특한 교차점을 반영합니다.",
+        "이번 큐레이션은 진정으로 매력적인 소프트웨어, 하드웨어, 스토리를 조명함으로써 사용자가 압도적인 미디어 환경을 헤쳐나갈 수 있도록 돕는 것을 목표로 합니다. 이러한 선별 항목들과의 상호작용은 기술 애호가들에게 실용적인 유용성과 즐거운 엔터테인먼트를 동시에 제공합니다."
+      ],
+      "pmPoint": "미디어와 기술 큐레이션 서비스에서 사용자가 콘텐츠 탐색 과정 중 이탈하는 병목은 파편화된 정보 소스와 개인화되지 않은 피드 구조에서 비롯됩니다. PM 관점의 점검 포인트는 ① 관심사 기반으로 파편화된 아티클과 미디어를 자동 태깅해 탐색 마찰을 없애는 콘텐츠 파이프라인 UX, ② 단순 클릭률뿐 아니라 완독률·세션 체류 시간·재방문율을 함께 보는 인게이지먼트 가드레일, ③ 외부 추천 소스의 신뢰도 검증과 저작권 준수를 강제하는 콘텐츠 거버넌스입니다. 현재는 뉴스레터 및 웹 기반 콘텐츠 큐레이션 뷰어의 즉시 상용 적용이 가능하며, 사용자 맞춤형 AI 기반 심층 맥락 자동 요약 기능은 추가 검증이 필요합니다.",
+      "pmCategory": "사용자·UX",
+      "updatedAt": 1797807603992
+    },
+    {
+      "id": "tech-20261221-06",
+      "tab": "tech",
+      "section": "Tech & Product",
+      "source": "The Verge",
+      "date": "2026-12-21",
+      "url": "https://www.theverge.com/gadgets/1059753/googlebooks-linux-chrome-apps-lab",
+      "title": "Linux app support fixes one of the Googlebooks’ biggest problems",
+      "titleKo": "리눅스 앱 지원으로 구글북스의 가장 큰 문제점 중 하나가 해결되다",
+      "cefr": "B2",
+      "summaryEn": "Googlebooks are finally receiving a full desktop version of Chrome, resolving a major limitation that previously restricted users to mobile browsers. This long-awaited update introduces crucial desktop features like extension support, significantly enhancing the device's productivity capabilities.",
+      "summaryKo": "구글북스가 마침내 정식 데스크톱 버전 크롬을 지원하게 되면서, 이전에는 사용자를 모바일 브라우저로 제한했던 주요 한계가 해결되었습니다. 이 오랫동안 기다려온 업데이트는 확장 프로그램 지원과 같은 핵심 데스크톱 기능을 도입하여 기기의 생산성 역량을 크게 향상시킵니다.",
+      "paragraphsEn": [
+        "When the initial batch of Googlebooks was tested earlier this year, they suffered from a significant drawback by being limited strictly to mobile browsers. Although the shipped Android version of Chrome supported extensions, it lacked essential desktop-grade functionalities required for heavy workflows.",
+        "The integration of full Linux app and desktop Chrome support directly addresses this user frustration, bridging the gap between lightweight browsing and heavy productivity. Users can now run powerful desktop software natively, transforming how these portable devices are utilized in daily professional settings.",
+        "This foundational platform upgrade turns what was once a glorified media consumption tablet into a versatile workstation. It represents a critical milestone for hardware adoption, convincing enterprise and power users who previously dismissed the platform due to software constraints."
+      ],
+      "paragraphsKo": [
+        "올해 초 초기 구글북스 제품군을 테스트했을 때, 기기들은 모바일 브라우저에만 엄격하게 제한되는 치명적인 결점을 겪었습니다. 기본 탑재된 안드로이드용 크롬 버전이 확장 프로그램을 지원하기는 했으나, 고강도 작업 흐름에 필요한 필수적인 데스크톱 수준의 기능이 부족했습니다.",
+        "정식 리눅스 앱 및 데스크톱 크롬 지원의 통합은 이러한 사용자의 좌절감을 직접적으로 해결하며, 경량 브라우징과 고성능 생산성 사이의 간극을 메워줍니다. 사용자는 이제 강력한 데스크톱 소프트웨어를 네이티브로 실행할 수 있으며, 이는 일상적인 전문 업무 환경에서 이러한 휴대용 기기가 활용되는 방식을 변화시킵니다.",
+        "이러한 기초적인 플랫폼 업그레이드는 한때 단순한 미디어 소비용 태블릿에 불과했던 기기를 다목적 워크스테이션으로 탈바꿈시킵니다. 이는 소프트웨어 제약 때문에 이전에 플랫폼을 외면했던 기업 고객과 파워 유저들을 설득하는 하드웨어 채택의 결정적인 이정표를 나타냅니다."
+      ],
+      "pmPoint": "크롬북 및 경량 디바이스에서 데스크톱급 리눅스 앱과 브라우저 확장을 구동할 때 발생하는 성능 저하와 메모리 병목은 제한된 하드웨어 자원 관리 부실에서 비롯됩니다. PM 관점의 점검 포인트는 ① 복잡한 데스크톱 앱 실행 시 자원 할당과 창 전환 마찰을 줄이는 가상화 UX 및 샌드박스 파이프라인, ② 앱 구동 레이턴시·메모리 점유율·크래시 발생률을 함께 추적하는 시스템 성능 가드레일, ③ 로컬 파일 시스템 접근 권한과 보안 취약점 격리를 강제하는 엔터프라이즈 권한 거버넌스입니다. 현재는 웹 브라우저 기반 확장 프로그램 및 단일 리눅스 유틸리티 앱 실행이 즉시 상용 적용 가능한 영역이며, 고부하 개발 환경이나 대형 데스크톱 스위트의 원활한 구동은 하드웨어 성능 제약을 전제한 초기 보조 단계로 범위를 제한해야 합니다.",
+      "pmCategory": "플랫폼·생태계",
+      "updatedAt": 1797807603992
+    },
     {
       "id": "mk-20261220-01",
       "tab": "mk",
