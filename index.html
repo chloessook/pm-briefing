@@ -54,10 +54,10 @@
 
         /* 자체 스타일시트 (CDN 지연/차단 시에도 동일한 에디토리얼 UI 보장) */
     *, *::before, *::after { box-sizing: border-box; }
-    body { margin: 0; font-family: var(--font-sans); background: #ffffff; color: #0f172a; }
+    html, body { margin: 0; font-family: var(--font-sans); background: #ffffff; color: #0f172a; overflow-x: clip; }
     .hidden { display: none !important; }
     .ed-wrap { max-width: 1024px; margin: 0 auto; padding: 0 20px; }
-    .ed-header { position: sticky; top: 0; z-index: 30; background: rgba(255,255,255,0.97); backdrop-filter: blur(8px); border-bottom: 1px solid #e2e8f0; }
+    .ed-header { position: sticky; top: 0; z-index: 30; background: #ffffff; border-bottom: 1px solid #e2e8f0; transform: translateZ(0); }
     .ed-top-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0 8px; }
     .ed-brand { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
     .ed-brand-title { font-size: 24px; font-weight: 800; letter-spacing: -0.03em; color: #0f172a; margin: 0; cursor: pointer; }
@@ -134,7 +134,7 @@
     ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col overflow-x-hidden">
+<body class="min-h-screen flex flex-col">
 
   <!-- 상단 고정 헤더 & 알약 탭 & 줄바꿈 날짜 칩 행 -->
   <header class="ed-header">
@@ -230,7 +230,7 @@
   </div>
 
   <!-- 경량 모아보기 모달 (내부 개수 배지 없음, 최근 변경 기사 순) -->
-  <div id="collectModal" role="dialog" aria-modal="true" aria-label="모아보기" class="fixed inset-0 z-40 hidden bg-slate-900/45 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="collectModal" role="dialog" aria-modal="true" aria-label="모아보기" class="fixed inset-0 z-40 hidden bg-slate-900/45 flex items-center justify-center p-4">
     <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-2xl max-h-[84vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
         <div>
@@ -247,7 +247,7 @@
   </div>
 
   <!-- 클라우드 동기화 설정 모달 (Supabase REST + JSON 백업/복원) -->
-  <div id="cloudModal" role="dialog" aria-modal="true" aria-label="클라우드 동기화 설정" class="fixed inset-0 z-50 hidden bg-slate-900/45 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="cloudModal" role="dialog" aria-modal="true" aria-label="클라우드 동기화 설정" class="fixed inset-0 z-50 hidden bg-slate-900/45 flex items-center justify-center p-4">
     <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-lg max-h-[88vh] overflow-y-auto p-5 sm:p-6 shadow-2xl">
       <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
         <div>
@@ -345,8 +345,8 @@ create policy "Allow anon all" on public.news_app_state
   </div>
 
   <!-- AI 토론 ('이 항목으로 대화') 팝업 (모바일: 전체 화면 팝업 / 데스크톱: 모달 + 확대 지원) -->
-  <div id="discussModal" role="dialog" aria-modal="true" aria-label="이 항목으로 대화" class="fixed inset-0 z-40 hidden bg-slate-900/45 sm:backdrop-blur-sm flex items-stretch sm:items-center justify-center p-0 sm:p-4">
-    <div id="discussDialogBox" class="bg-white border-0 sm:border sm:border-slate-200 rounded-none sm:rounded-2xl w-full max-w-2xl h-[100dvh] sm:h-auto sm:max-h-[86vh] flex flex-col shadow-2xl overflow-hidden transition-all duration-150">
+  <div id="discussModal" role="dialog" aria-modal="true" aria-label="이 항목으로 대화" class="fixed inset-0 z-40 hidden bg-slate-900/45 flex items-stretch sm:items-center justify-center p-0 sm:p-4">
+    <div id="discussDialogBox" class="bg-white border-0 sm:border sm:border-slate-200 rounded-none sm:rounded-2xl w-full max-w-2xl h-[100dvh] sm:h-auto sm:max-h-[86vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="flex items-center justify-between gap-2 px-4 py-3 sm:px-5 sm:py-4 border-b border-slate-100 shrink-0">
         <div class="min-w-0 flex-1 pr-2">
           <span class="inline-block text-[10px] sm:text-[11px] font-bold uppercase tracking-wider text-indigo-600 mb-0.5">PM Peer Discussion</span>
@@ -365,7 +365,7 @@ create policy "Allow anon all" on public.news_app_state
       <div id="discussContextBox" class="px-4 py-2.5 sm:px-5 sm:py-3 bg-slate-50 border-b border-slate-100 text-xs text-slate-700 leading-relaxed space-y-2 shrink-0"></div>
 
       <!-- 대화 로그 -->
-      <div id="discussMessages" class="p-4 sm:p-5 overflow-y-auto space-y-3.5 flex-1 min-h-0 bg-white"></div>
+      <div id="discussMessages" class="p-4 sm:p-5 overflow-y-auto overscroll-contain space-y-3.5 flex-1 min-h-0 bg-white"></div>
 
       <!-- 빠른 질문 칩 & 입력창 -->
       <div class="p-3 sm:p-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] border-t border-slate-100 bg-slate-50/70 space-y-2 shrink-0">
@@ -383,7 +383,7 @@ create policy "Allow anon all" on public.news_app_state
   </div>
 
   <!-- 새 기사 추가 모달 -->
-  <div id="addArticleModal" role="dialog" aria-modal="true" aria-label="새 기사 추가" class="fixed inset-0 z-40 hidden bg-slate-900/45 backdrop-blur-sm flex items-center justify-center p-4">
+  <div id="addArticleModal" role="dialog" aria-modal="true" aria-label="새 기사 추가" class="fixed inset-0 z-40 hidden bg-slate-900/45 flex items-center justify-center p-4">
     <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-lg max-h-[88vh] overflow-y-auto p-5 sm:p-6 shadow-2xl">
       <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
         <h2 class="text-base font-bold text-slate-900">+ 새 기사 추가</h2>
@@ -1210,7 +1210,7 @@ create policy "Allow anon all" on public.news_app_state
         dot.className = 'w-2 h-2 rounded-full bg-slate-300';
         dot.title = '로컬 저장 모드';
       } else if (cloudSyncState === 'syncing') {
-        dot.className = 'w-2 h-2 rounded-full bg-amber-400 animate-pulse';
+        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
         dot.title = '클라우드 동기화 중...';
       } else if (cloudSyncState === 'error') {
         dot.className = 'w-2 h-2 rounded-full bg-rose-500';
@@ -2131,12 +2131,16 @@ create policy "Allow anon all" on public.news_app_state
       });
     }
 
-    // 텍스트 드래그/트리플클릭/모바일 터치 선택 감지 (상세 페이지 본문/요약/PM 포인트)
+    // 텍스트 드래그/트리플클릭/모바일 터치 선택 감지 (스크롤 중 오작동 방지)
+    let touchMovedDuringScroll = false;
+    document.addEventListener('touchstart', () => { touchMovedDuringScroll = false; }, { passive: true });
+    document.addEventListener('touchmove', () => { touchMovedDuringScroll = true; }, { passive: true });
     document.addEventListener('mouseup', (e) => {
       if (e.target.closest && e.target.closest('#selectionPalette')) return;
       setTimeout(handleTextSelection, 15);
     });
     document.addEventListener('touchend', (e) => {
+      if (touchMovedDuringScroll) return;
       if (e.target.closest && e.target.closest('#selectionPalette')) return;
       setTimeout(handleTextSelection, 120);
     });
