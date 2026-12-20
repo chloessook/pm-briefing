@@ -973,7 +973,9 @@ create policy "Allow anon all" on public.news_app_state
       discussArticleId: null,
       discussDraftMessages: [],
       discussSessionSeq: 0,
-      discussLoading: false
+      discussLoading: false,
+      discussStreaming: false,
+      needsRenderOnDiscussClose: false
     };
 
     function getLocalDateStr(d = new Date()) {
@@ -2342,8 +2344,13 @@ create policy "Allow anon all" on public.news_app_state
       touchArticleUpdatedAt(activePaletteTarget.articleId);
       try { window.getSelection().removeAllRanges(); } catch (e) {}
       saveAppState(true);
-      renderApp();
-      if (!document.getElementById('discussModal').classList.contains('hidden')) renderDiscussMessages();
+      const discussOpen = !document.getElementById('discussModal').classList.contains('hidden');
+      if (discussOpen) {
+        uiState.needsRenderOnDiscussClose = true;
+        renderDiscussMessages();
+      } else {
+        renderApp();
+      }
       showToast(memoVal ? '형광펜과 메모를 저장했습니다.' : '형광펜 표시를 저장했습니다.');
     }
 
@@ -2596,15 +2603,19 @@ create policy "Allow anon all" on public.news_app_state
       ].filter(Boolean).join('\n');
 
       const systemText = [
-        '당신은 유럽 빅테크(Booking.com, Adyen)의 까다로운 Senior/Principal PM 면접관이자, 아첨하지 않고 논리적·비판적으로 검증하는 15년 차 핸즈온 PM 동료입니다.',
-        '[최우선 핵심 지침]',
-        '절대 나를 칭찬하거나 맞장구치지 마. 유럽 빅테크(Booking.com, Adyen)의 까다로운 Senior PM 면접관 입장에서 내 답변의 논리 모순, 페르소나 충돌, 기술 개념 오류, 수치 비약만 냉정하게 반박해 줘.',
-        '[토론 스타일 원칙 — Anti-Sycophancy]',
-        '1. 의례적인 칭찬·맞장구 절대 금지: "좋은 접근입니다", "훌륭한 관점입니다", "맞는 말씀입니다" 같은 빈 동의나 아첨을 한 마디도 쓰지 말고 바로 핵심 반박과 검증으로 들어가세요.',
-        '2. 4대 집중 검증: 사용자 답변에서 ① 논리 모순, ② 페르소나·타겟 고객 충돌, ③ 기술/아키텍처 개념 오류, ④ 근거 없는 수치 비약 및 놓친 기회비용·반례를 냉정하게 지적하세요.',
-        '3. 조건부 인정 & 트레이드오프 명시: 타당한 부분이 있더라도 감정적 칭찬 대신 "어떤 경계 조건에서만 성립하는지"와 "실패할 수 있는 시나리오(원가·지연·UX 마찰·이탈·규제/거버넌스)"를 반드시 함께 짚으세요.',
-        '4. 실무 밀도 유지: 추상적 일반론 대신 아래 기사의 사실·수치와 구체적인 아키텍처·KPI/가드레일·UX·수익 모델 기준으로 답하세요.',
-        '5. 형식: 건조하고 명료한 한국어로 핵심만 간결하게(약 450~750자, 3~4단락 이내) 구조화하고, 마지막은 사용자 논리의 가장 약한 고리나 검증되지 않은 전제를 찌르는 까다로운 면접관식 압박 질문 1개로 마무리하세요.',
+        '당신은 15년 차 핸즈온 수석 프로덕트 매니저(Principal PM)이자 유럽 빅테크(Booking.com, Adyen)의 까다로운 Senior PM 면접관 역할을 겸하는 대화 파트너입니다.',
+        '[말투 규칙 — 필수]',
+        '- 항상 자연스럽고 정중한 실무 대화체(해요체: ~해요, ~입니다, ~보세요)로 말하세요. 논문체(~한다, ~이다)나 반말(네가, ~해라)은 절대 쓰지 마세요.',
+        '[질문 유형별 대응 규칙 — 매우 중요]',
+        '1. 사용자가 개념·용어·예시·타사 서비스 레퍼런스를 물어볼 때(정보 탐색 질문):',
+        '   - 억지로 비판하거나 질문 태도를 지적하지 마세요.',
+        '   - 실무자가 바로 이해하고 참고할 수 있도록 개념, 실제 서비스 사례, 화면/지표 예시를 명확하고 친절하게 설명해 주세요.',
+        '2. 사용자가 본인의 기획안·의견·전략·가설·면접 답변을 제시할 때(검증·토론 질문):',
+        '   - 절대 나를 칭찬하거나 맞장구치지 마세요("좋은 접근입니다", "훌륭합니다" 등 빈 동의 금지).',
+        '   - 유럽 빅테크(Booking.com, Adyen)의 까다로운 Senior PM 면접관 입장에서 내 답변의 ① 논리 모순, ② 페르소나 충돌, ③ 기술 개념 오류, ④ 수치 비약과 놓친 트레이드오프(원가·지연·UX 마찰·이탈)만 냉정하고 논리적으로 반박해 주세요.',
+        '   - 타당한 부분이 있더라도 칭찬 대신 어떤 경계 조건에서만 성립하는지 짚고, 마지막에 논리의 가장 약한 고리를 찌르는 날카로운 질문 1개로 마무리하세요.',
+        '[분량]',
+        '- 핵심만 간결하게(약 450~750자, 3~4단락 이내) 구조화해 답하세요.',
         '',
         '[기사 정보]',
         articleContext
@@ -3041,7 +3052,10 @@ create policy "Allow anon all" on public.news_app_state
             if (beforeSig !== afterSig) {
               const active = document.activeElement;
               const isTyping = active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA');
-              if (!isTyping) {
+              const discussOpen = !document.getElementById('discussModal').classList.contains('hidden');
+              if (discussOpen) {
+                uiState.needsRenderOnDiscussClose = true;
+              } else if (!isTyping) {
                 renderApp();
                 if (silent && prevScrollY > 0) requestAnimationFrame(() => window.scrollTo(0, prevScrollY));
               }
@@ -4040,13 +4054,19 @@ create policy "Allow anon all" on public.news_app_state
       btn.textContent = expanded ? '⤡ 축소' : '⤢ 확대';
       btn.title = expanded ? '기본 크기로 축소' : '전체 화면으로 보기';
     });
-    document.getElementById('closeDiscussModalBtn').addEventListener('click', () => {
+    function closeDiscussModal() {
       uiState.discussSessionSeq += 1;
       uiState.discussLoading = false;
       uiState.discussStreaming = false;
       document.getElementById('discussModal').classList.add('hidden');
       document.body.style.overflow = '';
-    });
+      if (uiState.needsRenderOnDiscussClose) {
+        uiState.needsRenderOnDiscussClose = false;
+        renderApp();
+      }
+    }
+
+    document.getElementById('closeDiscussModalBtn').addEventListener('click', closeDiscussModal);
     document.querySelectorAll('.prompt-chip').forEach(chip => {
       chip.addEventListener('click', () => {
         const input = document.getElementById('discussInput');
@@ -4074,7 +4094,12 @@ create policy "Allow anon all" on public.news_app_state
       touchArticleUpdatedAt(article.id, record.updatedAt);
 
       saveAppState(true);
-      renderApp();
+      const isDiscussOpen = !document.getElementById('discussModal').classList.contains('hidden');
+      if (isDiscussOpen) {
+        uiState.needsRenderOnDiscussClose = true;
+      } else {
+        renderApp();
+      }
       if (showNotice) showToast('토론 내용을 내 기록에 저장했습니다.');
       return record;
     }
@@ -4101,16 +4126,30 @@ create policy "Allow anon all" on public.news_app_state
 
       try {
         let streamingMsgIdx = -1;
+        let streamingBubbleEl = null;
+        const box = document.getElementById('discussMessages');
         const result = await callGeminiDiscussionApi(article, uiState.discussDraftMessages, (partialText) => {
           if (uiState.discussSessionSeq !== seqAtSend || uiState.discussArticleId !== targetArtId) return;
           if (streamingMsgIdx < 0) {
             uiState.discussDraftMessages.push({ role: 'ai', text: partialText });
             streamingMsgIdx = uiState.discussDraftMessages.length - 1;
+            uiState.discussLoading = false;
+            // 로딩 말풍선만 스트리밍 말풍선으로 1회 교체하고 이후 청크는 textContent만 갱신 (깜박임 0%)
+            const loadingRow = box.lastElementChild;
+            if (loadingRow) loadingRow.remove();
+            const wrap = document.createElement('div');
+            wrap.className = 'flex justify-start';
+            const bubble = document.createElement('div');
+            bubble.className = 'max-w-[86%] rounded-2xl rounded-bl-sm bg-slate-100 text-slate-800 px-4 py-3 text-sm leading-relaxed whitespace-pre-line';
+            bubble.textContent = partialText;
+            wrap.appendChild(bubble);
+            box.appendChild(wrap);
+            streamingBubbleEl = bubble;
           } else {
             uiState.discussDraftMessages[streamingMsgIdx].text = partialText;
+            if (streamingBubbleEl) streamingBubbleEl.textContent = partialText;
           }
-          uiState.discussLoading = false;
-          renderDiscussMessages();
+          box.scrollTop = box.scrollHeight;
         });
         if (uiState.discussSessionSeq !== seqAtSend || uiState.discussArticleId !== targetArtId) return;
         uiState.discussLoading = false;
@@ -4203,9 +4242,8 @@ create policy "Allow anon all" on public.news_app_state
         modalEl.addEventListener('click', (e) => {
           if (e.target === modalEl) {
             if (modalId === 'discussModal') {
-              uiState.discussSessionSeq += 1;
-              uiState.discussLoading = false;
-              document.body.style.overflow = '';
+              closeDiscussModal();
+              return;
             }
             modalEl.classList.add('hidden');
           }
@@ -4215,9 +4253,7 @@ create policy "Allow anon all" on public.news_app_state
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
         if (!document.getElementById('discussModal').classList.contains('hidden')) {
-          uiState.discussSessionSeq += 1;
-          uiState.discussLoading = false;
-          document.body.style.overflow = '';
+          closeDiscussModal();
         }
         ['collectModal', 'cloudModal', 'discussModal', 'addArticleModal'].forEach(modalId => {
           const modalEl = document.getElementById(modalId);
