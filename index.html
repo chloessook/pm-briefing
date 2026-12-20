@@ -2704,6 +2704,7 @@ create policy "Allow anon all" on public.news_app_state
         }
       }
       uiState.selectedArticleId = articleId;
+      pushNavState(null);
       renderApp();
 
       setTimeout(() => {
@@ -2774,6 +2775,7 @@ create policy "Allow anon all" on public.news_app_state
       renderDiscussMessages();
       document.getElementById('discussModal').classList.remove('hidden');
       document.body.style.overflow = 'hidden';
+      pushNavState('discussModal');
     }
 
     function renderDiscussMessages() {
@@ -3466,6 +3468,65 @@ create policy "Allow anon all" on public.news_app_state
     }
 
     // =========================================================================
+    // 브라우저 뒤로가기 / 트랙패드 스와이프 제스처 지원 (History API)
+    // =========================================================================
+    let navSeq = 0;
+    let isRestoringHistory = false;
+
+    function getCurrentNavSnapshot(modalId = null) {
+      return {
+        __newsNav: true,
+        seq: navSeq,
+        tab: uiState.activeTab,
+        selectedArticleId: uiState.selectedArticleId,
+        selectedDate: uiState.selectedDate,
+        selectedCategory: uiState.selectedCategory,
+        bookmarkOnly: uiState.bookmarkOnly,
+        modalId
+      };
+    }
+
+    function pushNavState(modalId = null) {
+      if (isRestoringHistory) return;
+      try {
+        if (!window.history || typeof window.history.pushState !== 'function') return;
+        navSeq += 1;
+        window.history.pushState(getCurrentNavSnapshot(modalId), '', window.location.href);
+      } catch (e) {}
+    }
+
+    function replaceNavState(modalId = null) {
+      try {
+        if (!window.history || typeof window.history.replaceState !== 'function') return;
+        window.history.replaceState(getCurrentNavSnapshot(modalId), '', window.location.href);
+      } catch (e) {}
+    }
+
+    function closeSimpleModal(modalId) {
+      const el = document.getElementById(modalId);
+      if (el) el.classList.add('hidden');
+      if (modalId === 'cloudModal') {
+        const aiBtn = document.getElementById('openAiSettingFromDiscussBtn');
+        if (aiBtn) {
+          const hasAiKey = !!(getCloudConfig().geminiKey || '').trim();
+          aiBtn.textContent = hasAiKey ? '🤖 Gemini' : '⚙️ AI 키 설정';
+          aiBtn.className = `px-2 py-0.5 rounded-md border text-[11px] font-semibold transition ${hasAiKey ? 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100' : 'border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100'}`;
+        }
+      }
+    }
+
+    function requestCloseModal(modalId) {
+      try {
+        if (!isRestoringHistory && window.history && window.history.state && window.history.state.__newsNav && window.history.state.modalId === modalId && window.history.state.seq > 0) {
+          window.history.back();
+          return;
+        }
+      } catch (e) {}
+      if (modalId === 'discussModal') closeDiscussModal(true);
+      else closeSimpleModal(modalId);
+    }
+
+    // =========================================================================
     // 10. 이벤트 바인딩
     // =========================================================================
     document.getElementById('dateChipsContainer').addEventListener('click', (e) => {
@@ -3474,21 +3535,25 @@ create policy "Allow anon all" on public.news_app_state
       uiState.selectedDate = chip.dataset.dateChip;
       uiState.selectedCategory = 'all';
       uiState.selectedArticleId = null;
+      pushNavState(null);
       renderApp();
     });
 
     document.getElementById('mainTabs').addEventListener('click', (e) => {
       const btn = e.target.closest('.tab-btn');
       if (!btn) return;
+      if (uiState.activeTab === btn.dataset.tab && !uiState.selectedArticleId) return;
       uiState.activeTab = btn.dataset.tab;
       uiState.selectedCategory = 'all';
       uiState.selectedArticleId = null;
+      pushNavState(null);
       renderApp();
     });
 
     document.getElementById('bookmarkFilterBtn').addEventListener('click', () => {
       uiState.bookmarkOnly = !uiState.bookmarkOnly;
       uiState.selectedArticleId = null;
+      pushNavState(null);
       renderApp();
     });
 
@@ -3554,9 +3619,11 @@ create policy "Allow anon all" on public.news_app_state
     });
 
     document.getElementById('brandHomeBtn').addEventListener('click', () => {
+      if (uiState.activeTab === 'mk' && !uiState.selectedArticleId && uiState.selectedCategory === 'all') return;
       uiState.activeTab = 'mk';
       uiState.selectedCategory = 'all';
       uiState.selectedArticleId = null;
+      pushNavState(null);
       renderApp();
     });
 
@@ -3590,13 +3657,20 @@ create policy "Allow anon all" on public.news_app_state
           saveAppState(true);
         }
         uiState.selectedArticleId = artId;
+        pushNavState(null);
         renderApp();
         window.scrollTo({ top: 0, behavior: 'instant' });
         return;
       }
 
-      // 목록으로 돌아가기 (원래 스크롤 위치 복귀)
+      // 목록으로 돌아가기 (히스토리 스택 동기화 + 원래 스크롤 위치 복귀)
       if (e.target.closest('#backToListBtn')) {
+        try {
+          if (window.history && window.history.state && window.history.state.__newsNav && window.history.state.selectedArticleId && window.history.state.seq > 0) {
+            window.history.back();
+            return;
+          }
+        } catch (err) {}
         const prevScroll = uiState.scrollPositions[uiState.activeTab] || 0;
         uiState.selectedArticleId = null;
         renderApp();
@@ -3667,6 +3741,7 @@ create policy "Allow anon all" on public.news_app_state
         uiState.scrollPositions[uiState.activeTab] = window.scrollY;
         uiState.selectedArticleId = aId;
         uiState.techLangMode = 'en';
+        pushNavState(null);
         renderApp();
         setTimeout(() => {
           const el = document.querySelector(`[data-para-wrap="${aId}::${idx}"]`);
@@ -3856,9 +3931,10 @@ create policy "Allow anon all" on public.news_app_state
     document.getElementById('openCollectBtn').addEventListener('click', () => {
       renderCollectModal();
       document.getElementById('collectModal').classList.remove('hidden');
+      pushNavState('collectModal');
     });
     document.getElementById('closeCollectModalBtn').addEventListener('click', () => {
-      document.getElementById('collectModal').classList.add('hidden');
+      requestCloseModal('collectModal');
     });
     document.getElementById('collectSearchInput').addEventListener('input', (e) => {
       uiState.collectSearch = e.target.value;
@@ -3953,6 +4029,7 @@ create policy "Allow anon all" on public.news_app_state
         }
       }
       document.getElementById('cloudModal').classList.remove('hidden');
+      pushNavState('cloudModal');
       if (focusGemini) {
         setTimeout(() => {
           const gInput = document.getElementById('geminiKeyInput');
@@ -3968,14 +4045,7 @@ create policy "Allow anon all" on public.news_app_state
       openCloudModal(false);
     });
     document.getElementById('closeCloudModalBtn').addEventListener('click', () => {
-      document.getElementById('cloudModal').classList.add('hidden');
-      // 토론 팝업이 열려 있으면 AI 상태 배지 즉시 갱신
-      const aiBtn = document.getElementById('openAiSettingFromDiscussBtn');
-      if (aiBtn) {
-        const hasAiKey = !!(getCloudConfig().geminiKey || '').trim();
-        aiBtn.textContent = hasAiKey ? '🤖 Gemini' : '⚙️ AI 키 설정';
-        aiBtn.className = `px-2 py-0.5 rounded-md border text-[11px] font-semibold transition ${hasAiKey ? 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100' : 'border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100'}`;
-      }
+      requestCloseModal('cloudModal');
     });
 
     function readCloudInputsAndSave() {
@@ -4285,7 +4355,15 @@ create policy "Allow anon all" on public.news_app_state
       btn.textContent = expanded ? '⤡ 축소' : '⤢ 확대';
       btn.title = expanded ? '기본 크기로 축소' : '전체 화면으로 보기';
     });
-    function closeDiscussModal() {
+    function closeDiscussModal(fromPopState = false) {
+      if (!fromPopState) {
+        try {
+          if (!isRestoringHistory && window.history && window.history.state && window.history.state.__newsNav && window.history.state.modalId === 'discussModal' && window.history.state.seq > 0) {
+            window.history.back();
+            return;
+          }
+        } catch (e) {}
+      }
       uiState.discussSessionSeq += 1;
       uiState.discussLoading = false;
       uiState.discussStreaming = false;
@@ -4297,7 +4375,7 @@ create policy "Allow anon all" on public.news_app_state
       }
     }
 
-    document.getElementById('closeDiscussModalBtn').addEventListener('click', closeDiscussModal);
+    document.getElementById('closeDiscussModalBtn').addEventListener('click', () => closeDiscussModal(false));
     document.querySelectorAll('.prompt-chip').forEach(chip => {
       chip.addEventListener('click', () => {
         const input = document.getElementById('discussInput');
@@ -4419,9 +4497,10 @@ create policy "Allow anon all" on public.news_app_state
         dateInput.value = getLocalDateStr();
       }
       document.getElementById('addArticleModal').classList.remove('hidden');
+      pushNavState('addArticleModal');
     });
     document.getElementById('closeAddModalBtn').addEventListener('click', () => {
-      document.getElementById('addArticleModal').classList.add('hidden');
+      requestCloseModal('addArticleModal');
     });
     document.getElementById('addArticleForm').addEventListener('submit', (e) => {
       e.preventDefault();
@@ -4462,6 +4541,7 @@ create policy "Allow anon all" on public.news_app_state
       document.getElementById('addArticleModal').classList.add('hidden');
       uiState.activeTab = tab;
       uiState.selectedArticleId = newArt.id;
+      replaceNavState(null);
       renderApp();
       showToast('새 기사가 추가되었습니다.');
     });
@@ -4472,25 +4552,80 @@ create policy "Allow anon all" on public.news_app_state
       if (modalEl) {
         modalEl.addEventListener('click', (e) => {
           if (e.target === modalEl) {
-            if (modalId === 'discussModal') {
-              closeDiscussModal();
-              return;
-            }
-            modalEl.classList.add('hidden');
+            requestCloseModal(modalId);
           }
         });
       }
     });
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') {
-        if (!document.getElementById('discussModal').classList.contains('hidden')) {
-          closeDiscussModal();
+        const openModalIds = ['cloudModal', 'discussModal', 'collectModal', 'addArticleModal']
+          .filter(id => !document.getElementById(id)?.classList.contains('hidden'));
+        if (openModalIds.length) {
+          requestCloseModal(openModalIds[0]);
         }
-        ['collectModal', 'cloudModal', 'discussModal', 'addArticleModal'].forEach(modalId => {
-          const modalEl = document.getElementById(modalId);
-          if (modalEl) modalEl.classList.add('hidden');
-        });
         hideSelectionPalette();
+      }
+    });
+
+    // 트랙패드 두 손가락 뒤로가기 / 모바일 스와이프 / 브라우저 뒤로가기·앞으로가기 핸들러
+    window.addEventListener('popstate', (e) => {
+      const st = e.state;
+      isRestoringHistory = true;
+      try {
+        hideSelectionPalette();
+        const targetModal = st && st.__newsNav ? (st.modalId || null) : null;
+
+        if (targetModal !== 'discussModal' && !document.getElementById('discussModal').classList.contains('hidden')) {
+          closeDiscussModal(true);
+        }
+        ['collectModal', 'cloudModal', 'addArticleModal'].forEach(id => {
+          if (id !== targetModal) closeSimpleModal(id);
+        });
+
+        const prevArticleId = uiState.selectedArticleId;
+        const prevTab = uiState.activeTab;
+        const prevDate = uiState.selectedDate;
+        const prevCat = uiState.selectedCategory;
+        const prevBm = uiState.bookmarkOnly;
+
+        if (st && st.__newsNav) {
+          uiState.activeTab = st.tab || 'mk';
+          uiState.selectedArticleId = st.selectedArticleId || null;
+          uiState.selectedDate = st.selectedDate || 'all';
+          uiState.selectedCategory = st.selectedCategory || 'all';
+          uiState.bookmarkOnly = !!st.bookmarkOnly;
+        } else {
+          uiState.selectedArticleId = null;
+        }
+
+        const viewChanged =
+          prevArticleId !== uiState.selectedArticleId ||
+          prevTab !== uiState.activeTab ||
+          prevDate !== uiState.selectedDate ||
+          prevCat !== uiState.selectedCategory ||
+          prevBm !== uiState.bookmarkOnly;
+
+        if (viewChanged) {
+          renderApp();
+          if (!uiState.selectedArticleId) {
+            const prevScroll = uiState.scrollPositions[uiState.activeTab] || 0;
+            requestAnimationFrame(() => window.scrollTo({ top: prevScroll, behavior: 'instant' }));
+          } else {
+            window.scrollTo({ top: 0, behavior: 'instant' });
+          }
+        }
+
+        if (targetModal === 'collectModal') {
+          renderCollectModal();
+          document.getElementById('collectModal').classList.remove('hidden');
+        } else if (targetModal === 'cloudModal') {
+          document.getElementById('cloudModal').classList.remove('hidden');
+        } else if (targetModal === 'addArticleModal') {
+          document.getElementById('addArticleModal').classList.remove('hidden');
+        }
+      } finally {
+        isRestoringHistory = false;
       }
     });
 
@@ -4518,7 +4653,8 @@ create policy "Allow anon all" on public.news_app_state
       } catch (e) {}
     })();
 
-    // 초기 렌더링, 일일 자동 기사 피드 로드 및 클라우드 동기화
+    // 초기 렌더링, 초기 히스토리 기준점 등록, 일일 자동 기사 피드 로드 및 클라우드 동기화
+    replaceNavState(null);
     renderApp();
     loadDailyFeedArticles(true);
     let lastAutoPullAt = 0;
