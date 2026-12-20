@@ -54,10 +54,10 @@
 
         /* 자체 스타일시트 (CDN 지연/차단 시에도 동일한 에디토리얼 UI 보장) */
     *, *::before, *::after { box-sizing: border-box; }
-    html, body { margin: 0; font-family: var(--font-sans); background: #ffffff; color: #0f172a; overflow-x: clip; }
+    body { margin: 0; font-family: var(--font-sans); background: #ffffff; color: #0f172a; }
     .hidden { display: none !important; }
     .ed-wrap { max-width: 1024px; margin: 0 auto; padding: 0 20px; }
-    .ed-header { position: sticky; top: 0; z-index: 30; background: #ffffff; border-bottom: 1px solid #e2e8f0; transform: translateZ(0); }
+    .ed-header { position: sticky; top: 0; z-index: 30; background: #ffffff; border-bottom: 1px solid #e2e8f0; }
     .ed-top-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 0 8px; }
     .ed-brand { display: flex; align-items: baseline; gap: 10px; min-width: 0; }
     .ed-brand-title { font-size: 24px; font-weight: 800; letter-spacing: -0.03em; color: #0f172a; margin: 0; cursor: pointer; }
@@ -108,8 +108,10 @@
     .ed-pm-grid { display: grid; grid-template-columns: 1fr; gap: 14px; }
     @media (min-width: 768px) { .ed-pm-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; } }
     @media (min-width: 1024px) { .ed-pm-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
-    .ed-pm-card { display: flex; flex-direction: column; justify-content: space-between; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 18px; transition: box-shadow 0.15s, border-color 0.15s; }
-    .ed-pm-card:hover { border-color: #cbd5e1; box-shadow: 0 6px 18px rgba(15,23,42,0.06); }
+    .ed-pm-card { display: flex; flex-direction: column; justify-content: space-between; background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 18px; }
+    @media (hover: hover) {
+      .ed-pm-card:hover { border-color: #94a3b8; }
+    }
     #discussModal.discuss-modal-expanded { padding: 0 !important; }
     #discussDialogBox.discuss-expanded { width: 100vw !important; max-width: 100vw !important; height: 100dvh !important; max-height: 100dvh !important; border-radius: 0 !important; border: none !important; }
     @media (max-width: 640px) {
@@ -134,7 +136,7 @@
     ::-webkit-scrollbar-thumb:hover { background: #94a3b8; }
   </style>
 </head>
-<body class="min-h-screen flex flex-col">
+<body class="min-h-screen">
 
   <!-- 상단 고정 헤더 & 알약 탭 & 줄바꿈 날짜 칩 행 -->
   <header class="ed-header">
@@ -1207,19 +1209,19 @@ create policy "Allow anon all" on public.news_app_state
       const dot = document.getElementById('cloudDot');
       if (!dot) return;
       if (!cfg.url || !cfg.key) {
-        dot.className = 'w-2 h-2 rounded-full bg-slate-300';
+        dot.style.backgroundColor = '#cbd5e1';
         dot.title = '로컬 저장 모드';
       } else if (cloudSyncState === 'syncing') {
-        dot.className = 'w-2 h-2 rounded-full bg-amber-400';
+        dot.style.backgroundColor = '#fbbf24';
         dot.title = '클라우드 동기화 중...';
       } else if (cloudSyncState === 'error') {
-        dot.className = 'w-2 h-2 rounded-full bg-rose-500';
+        dot.style.backgroundColor = '#f43f5e';
         dot.title = '클라우드 연결 오류';
       } else if (cloudSyncState === 'ok') {
-        dot.className = 'w-2 h-2 rounded-full bg-emerald-500';
+        dot.style.backgroundColor = '#10b981';
         dot.title = '클라우드 동기화 완료';
       } else {
-        dot.className = 'w-2 h-2 rounded-full bg-blue-400';
+        dot.style.backgroundColor = '#60a5fa';
         dot.title = '클라우드 설정됨 (동기화 대기)';
       }
     }
@@ -1228,9 +1230,189 @@ create policy "Allow anon all" on public.news_app_state
       return appState.annotations.filter(a => !a.blockKey || !a.blockKey.startsWith('disc_'));
     }
 
+    function getArticleBlockPlainText(art, blockKey) {
+      if (!art || !blockKey) return null;
+      if (blockKey === 'title') return art.title || '';
+      if (blockKey === 'titleKo') return art.titleKo || '';
+      if (blockKey === 'summary') return art.summary || '';
+      if (blockKey === 'summaryKo') return art.summaryKo || '';
+      if (blockKey === 'pmPoint') return art.pmPoint || '';
+      const m = blockKey.match(/^(p|en|ko)_(\d+)$/);
+      if (m) {
+        const idx = Number(m[2]);
+        if (m[1] === 'p') return (art.paragraphs || [])[idx] ?? null;
+        if (m[1] === 'en') return (art.paragraphsEn || art.paragraphs || [])[idx] ?? null;
+        if (m[1] === 'ko') return (art.paragraphsKo || [])[idx] ?? null;
+      }
+      return null;
+    }
+
+    function renderClusterExcerptHtml(plainText, clusterStart, clusterEnd, items) {
+      const sliceLen = clusterEnd - clusterStart;
+      if (sliceLen <= 0) return '';
+      const relItems = items.map(it => ({
+        ...it,
+        rs: Math.max(0, it.s - clusterStart),
+        re: Math.min(sliceLen, it.e - clusterStart)
+      })).filter(it => it.re > it.rs);
+
+      const excerpt = plainText.slice(clusterStart, clusterEnd);
+      const ptsSet = new Set([0, excerpt.length]);
+      relItems.forEach(a => { ptsSet.add(a.rs); ptsSet.add(a.re); });
+      const pts = Array.from(ptsSet).sort((a, b) => a - b);
+
+      let html = '';
+      for (let i = 0; i < pts.length - 1; i++) {
+        const segS = pts[i];
+        const segE = pts[i + 1];
+        if (segE <= segS) continue;
+        const segment = escapeHtml(excerpt.slice(segS, segE));
+        const covering = relItems
+          .filter(a => a.rs <= segS && a.re >= segE)
+          .sort((a, b) => (a.updatedAt || 0) - (b.updatedAt || 0));
+        if (!covering.length) {
+          html += segment;
+          continue;
+        }
+        const colored = covering.filter(a => a.color && a.color !== 'transparent');
+        const rawBg = colored.length ? colored[colored.length - 1].color : 'transparent';
+        const bgColor = /^(#[0-9a-fA-F]{3,8}|transparent)$/.test(String(rawBg)) ? rawBg : '#fef08a';
+        const hasWavy = covering.some(a => a.wavy);
+        const cls = [];
+        if (hasWavy) cls.push('wavy-underline');
+        const isFirst = (i === 0);
+        const isLast = (i === pts.length - 2);
+        const padL = isFirst ? '2px' : '0';
+        const padR = isLast ? '2px' : '0';
+        const radL = isFirst ? '3px' : '0';
+        const radR = isLast ? '3px' : '0';
+        const bgStyle = bgColor !== 'transparent' ? `background-color:${bgColor};` : 'background-color:transparent;';
+        html += `<span class="${cls.join(' ')}" style="${bgStyle}padding:1px ${padR} 1px ${padL};border-radius:${radL} ${radR} ${radR} ${radL};">${segment}</span>`;
+      }
+      return html;
+    }
+
+    function buildMergedCollectClusters(annotations) {
+      const byBlock = new Map();
+      annotations.forEach(ann => {
+        const key = `${ann.articleId}::${ann.blockKey || ''}`;
+        if (!byBlock.has(key)) byBlock.set(key, []);
+        byBlock.get(key).push(ann);
+      });
+
+      const clusters = [];
+      for (const list of byBlock.values()) {
+        const first = list[0];
+        const art = appState.articles.find(a => a.id === first.articleId);
+        const plainText = getArticleBlockPlainText(art, first.blockKey);
+
+        if (typeof plainText === 'string' && plainText.length > 0) {
+          const positioned = list.map(a => {
+            let s = typeof a.start === 'number' ? a.start : -1;
+            let e = typeof a.end === 'number' ? a.end : -1;
+            if (s < 0 || e <= s || e > plainText.length || plainText.slice(s, e) !== a.quote) {
+              const idx = a.quote ? plainText.indexOf(a.quote) : -1;
+              if (idx >= 0) { s = idx; e = idx + a.quote.length; }
+              else { s = -1; e = -1; }
+            }
+            return { ...a, s, e };
+          });
+
+          const valid = positioned.filter(a => a.s >= 0 && a.e > a.s).sort((a, b) => a.s - b.s || b.e - a.e);
+          const fallback = positioned.filter(a => !(a.s >= 0 && a.e > a.s));
+
+          const merged = [];
+          for (const item of valid) {
+            const last = merged[merged.length - 1];
+            if (last && item.s <= last.end) {
+              last.end = Math.max(last.end, item.e);
+              last.items.push(item);
+              last.latestUpdated = Math.max(last.latestUpdated, item.updatedAt || item.createdAt || 0);
+            } else {
+              merged.push({
+                articleId: item.articleId,
+                blockKey: item.blockKey,
+                start: item.s,
+                end: item.e,
+                latestUpdated: item.updatedAt || item.createdAt || 0,
+                items: [item]
+              });
+            }
+          }
+
+          merged.forEach(c => {
+            const sortedByTime = [...c.items].sort((a, b) => (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0));
+            const excerptText = plainText.slice(c.start, c.end);
+            const memos = sortedByTime.filter(x => x.memo && x.memo.trim()).map(x => ({ id: x.id, text: x.memo.trim() }));
+            clusters.push({
+              articleId: c.articleId,
+              blockKey: c.blockKey,
+              primaryAnnId: sortedByTime[0].id,
+              annIds: c.items.map(x => x.id),
+              latestUpdated: c.latestUpdated,
+              searchableText: excerptText + ' ' + c.items.map(x => x.quote + ' ' + (x.memo || '')).join(' '),
+              renderedHtml: renderClusterExcerptHtml(plainText, c.start, c.end, c.items),
+              memos
+            });
+          });
+
+          fallback.forEach(item => {
+            const bgColor = item.color === 'transparent' ? 'transparent' : (item.color || '#fef08a');
+            clusters.push({
+              articleId: item.articleId,
+              blockKey: item.blockKey,
+              primaryAnnId: item.id,
+              annIds: [item.id],
+              latestUpdated: item.updatedAt || item.createdAt || 0,
+              searchableText: item.quote + ' ' + (item.memo || ''),
+              renderedHtml: `<span class="px-1 py-0.5 rounded ${item.wavy ? 'wavy-underline' : ''}" style="background-color:${bgColor};">${escapeHtml(item.quote)}</span>`,
+              memos: item.memo && item.memo.trim() ? [{ id: item.id, text: item.memo.trim() }] : []
+            });
+          });
+        } else {
+          // 원문을 찾을 수 없는 경우: 인용문 포함 관계로 겹치는 항목 합병
+          const sortedByLen = [...list].sort((a, b) => String(b.quote || '').length - String(a.quote || '').length);
+          const quoteClusters = [];
+          for (const item of sortedByLen) {
+            const parent = quoteClusters.find(c => item.quote && c.baseText.includes(item.quote));
+            if (parent) {
+              const idx = parent.baseText.indexOf(item.quote);
+              parent.items.push({ ...item, s: idx, e: idx + item.quote.length });
+              parent.latestUpdated = Math.max(parent.latestUpdated, item.updatedAt || item.createdAt || 0);
+            } else {
+              const qStr = String(item.quote || '');
+              quoteClusters.push({
+                articleId: item.articleId,
+                blockKey: item.blockKey,
+                baseText: qStr,
+                latestUpdated: item.updatedAt || item.createdAt || 0,
+                items: [{ ...item, s: 0, e: qStr.length }]
+              });
+            }
+          }
+          quoteClusters.forEach(c => {
+            const sortedByTime = [...c.items].sort((a, b) => (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0));
+            const memos = sortedByTime.filter(x => x.memo && x.memo.trim()).map(x => ({ id: x.id, text: x.memo.trim() }));
+            clusters.push({
+              articleId: c.articleId,
+              blockKey: c.blockKey,
+              primaryAnnId: sortedByTime[0].id,
+              annIds: c.items.map(x => x.id),
+              latestUpdated: c.latestUpdated,
+              searchableText: c.baseText + ' ' + c.items.map(x => x.memo || '').join(' '),
+              renderedHtml: renderClusterExcerptHtml(c.baseText, 0, c.baseText.length, c.items),
+              memos
+            });
+          });
+        }
+      }
+
+      return clusters;
+    }
+
     function updateFloatingCollectCount() {
       const badge = document.getElementById('collectBadgeCount');
-      if (badge) badge.textContent = String(getCollectAnnotations().length);
+      if (badge) badge.textContent = String(buildMergedCollectClusters(getCollectAnnotations()).length);
     }
 
     function showToast(msg) {
@@ -2365,11 +2547,12 @@ create policy "Allow anon all" on public.news_app_state
       const body = document.getElementById('collectModalBody');
       const q = uiState.collectSearch.trim().toLowerCase();
 
-      const filtered = getCollectAnnotations().filter(ann => {
+      const allClusters = buildMergedCollectClusters(getCollectAnnotations());
+      const filtered = allClusters.filter(cluster => {
         if (!q) return true;
-        const art = appState.articles.find(a => a.id === ann.articleId);
-        const title = art ? art.title : '';
-        return (ann.quote + ' ' + (ann.memo || '') + ' ' + title).toLowerCase().includes(q);
+        const art = appState.articles.find(a => a.id === cluster.articleId);
+        const title = art ? (art.title + ' ' + (art.titleKo || '')) : '';
+        return (cluster.searchableText + ' ' + title).toLowerCase().includes(q);
       });
 
       if (!filtered.length) {
@@ -2379,21 +2562,21 @@ create policy "Allow anon all" on public.news_app_state
 
       // 기사별 그룹핑 (최근 변경된 기사 순 정렬)
       const groupsMap = new Map();
-      filtered.forEach(ann => {
-        if (!groupsMap.has(ann.articleId)) {
-          const art = appState.articles.find(a => a.id === ann.articleId);
-          groupsMap.set(ann.articleId, {
-            articleId: ann.articleId,
+      filtered.forEach(cluster => {
+        if (!groupsMap.has(cluster.articleId)) {
+          const art = appState.articles.find(a => a.id === cluster.articleId);
+          groupsMap.set(cluster.articleId, {
+            articleId: cluster.articleId,
             title: art ? art.title : '저장된 기사',
             source: art ? art.source : '',
             date: art ? art.date : '',
-            latestUpdated: ann.updatedAt || ann.createdAt || 0,
+            latestUpdated: cluster.latestUpdated || 0,
             items: []
           });
         }
-        const g = groupsMap.get(ann.articleId);
-        g.latestUpdated = Math.max(g.latestUpdated, ann.updatedAt || ann.createdAt || 0);
-        g.items.push(ann);
+        const g = groupsMap.get(cluster.articleId);
+        g.latestUpdated = Math.max(g.latestUpdated, cluster.latestUpdated || 0);
+        g.items.push(cluster);
       });
 
       const groups = Array.from(groupsMap.values()).sort((a, b) => b.latestUpdated - a.latestUpdated);
@@ -2409,20 +2592,20 @@ create policy "Allow anon all" on public.news_app_state
             <span class="text-xs font-semibold text-slate-500 shrink-0">${group.items.length}개</span>
           </div>
           <div class="space-y-2.5">
-            ${group.items.sort((a, b) => (b.updatedAt || b.createdAt || 0) - (a.updatedAt || a.createdAt || 0)).map(item => `
+            ${group.items.sort((a, b) => (b.latestUpdated || 0) - (a.latestUpdated || 0)).map(item => `
               <div class="p-3 rounded-xl bg-slate-50 hover:bg-slate-100/80 transition flex items-start justify-between gap-2">
-                <div data-jump-article-ann="${group.articleId}::${item.id}" class="flex-1 cursor-pointer">
+                <div data-jump-article-ann="${group.articleId}::${escapeHtml(item.primaryAnnId)}" class="flex-1 cursor-pointer">
                   <div class="text-sm text-slate-800 leading-relaxed">
-                    <span class="px-1 py-0.5 rounded ${item.wavy ? 'wavy-underline' : ''}" style="background-color:${item.color === 'transparent' ? 'transparent' : (item.color || '#fef08a')};">${escapeHtml(item.quote)}</span>
+                    ${item.renderedHtml}
                   </div>
-                  ${item.memo && item.memo.trim() ? `
+                  ${item.memos.length ? item.memos.map(m => `
                     <div class="mt-2 px-3 py-2 rounded-lg bg-[#F0FDFA] border-l-4 border-[#0D9488] text-xs sm:text-sm font-semibold text-[#0F766E] flex items-start gap-1.5">
                       <span class="shrink-0">✎</span>
-                      <span>${escapeHtml(item.memo)}</span>
+                      <span>${escapeHtml(m.text)}</span>
                     </div>
-                  ` : ''}
+                  `).join('') : ''}
                 </div>
-                <button type="button" data-collect-delete-ann="${item.id}" class="text-slate-400 hover:text-rose-600 text-xs px-1.5 py-0.5 rounded shrink-0" title="삭제">✕</button>
+                <button type="button" data-collect-delete-ann="${escapeHtml(item.annIds.join(','))}" class="text-slate-400 hover:text-rose-600 text-xs px-1.5 py-0.5 rounded shrink-0" title="삭제">✕</button>
               </div>
             `).join('')}
           </div>
@@ -3156,7 +3339,10 @@ create policy "Allow anon all" on public.news_app_state
           saveAppState(false);
           const active = document.activeElement;
           const isTyping = active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA');
-          if (!isTyping) {
+          const discussOpen = !document.getElementById('discussModal').classList.contains('hidden');
+          if (discussOpen) {
+            uiState.needsRenderOnDiscussClose = true;
+          } else if (!isTyping) {
             renderApp();
             if (silent && prevScrollY > 0) {
               requestAnimationFrame(() => window.scrollTo(0, prevScrollY));
@@ -3641,10 +3827,11 @@ create policy "Allow anon all" on public.news_app_state
     document.getElementById('collectModalBody').addEventListener('click', (e) => {
       const delBtn = e.target.closest('[data-collect-delete-ann]');
       if (delBtn) {
-        const annId = delBtn.dataset.collectDeleteAnn;
+        const idsToDelete = new Set(String(delBtn.dataset.collectDeleteAnn || '').split(',').filter(Boolean));
         if (!appState.deletedIds) appState.deletedIds = {};
-        appState.deletedIds[annId] = Date.now();
-        appState.annotations = appState.annotations.filter(a => a.id !== annId);
+        const now = Date.now();
+        idsToDelete.forEach(id => { appState.deletedIds[id] = now; });
+        appState.annotations = appState.annotations.filter(a => !idsToDelete.has(a.id));
         saveAppState(true);
         renderCollectModal();
         renderApp();
