@@ -975,11 +975,27 @@ create policy "Allow anon all" on public.news_app_state
     }
 
 
+    function getLocalDateStr(d = new Date()) {
+      const pad = (n) => String(n).padStart(2, '0');
+      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    }
+
+    function getDefaultTargetDate(articles) {
+      const dates = Array.from(new Set(
+        (articles || []).map(a => a?.date).filter(d => d && /^\d{4}-\d{2}-\d{2}$/.test(d))
+      )).sort((a, b) => b.localeCompare(a));
+      if (!dates.length) return 'all';
+      const today = getLocalDateStr();
+      if (dates.includes(today)) return today;
+      return dates[0];
+    }
+
     let appState = loadAppState();
     let uiState = {
       activeTab: 'mk',
       selectedArticleId: null,
-      selectedDate: 'all',
+      selectedDate: getDefaultTargetDate(appState.articles),
+      userPickedDate: false,
       selectedCategory: 'all',
       bookmarkOnly: false,
       pmCategoryFilter: 'all',
@@ -996,11 +1012,6 @@ create policy "Allow anon all" on public.news_app_state
       discussStreaming: false,
       needsRenderOnDiscussClose: false
     };
-
-    function getLocalDateStr(d = new Date()) {
-      const pad = (n) => String(n).padStart(2, '0');
-      return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-    }
 
     function makeUniqueId(prefix) {
       return `${prefix}-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
@@ -1554,7 +1565,7 @@ create policy "Allow anon all" on public.news_app_state
       });
       const dates = Array.from(dateCounts.keys()).sort((a, b) => b.localeCompare(a));
       if (uiState.selectedDate !== 'all' && !dateCounts.has(uiState.selectedDate)) {
-        uiState.selectedDate = 'all';
+        uiState.selectedDate = getDefaultTargetDate(appState.articles);
       }
       const allActive = uiState.selectedDate === 'all';
       bar.innerHTML =
@@ -1601,9 +1612,13 @@ create policy "Allow anon all" on public.news_app_state
       if (art) art.updatedAt = ts;
     }
 
-    function getArticleSortTime(art) {
-      const baseDate = art.date ? (Date.parse(art.date) || 0) : 0;
-      return Math.max(art.updatedAt || 0, baseDate);
+    function compareArticlesLatestFirst(a, b) {
+      const dateA = String(a?.date || '');
+      const dateB = String(b?.date || '');
+      if (dateA !== dateB) return dateB.localeCompare(dateA);
+      const updDiff = (b?.updatedAt || 0) - (a?.updatedAt || 0);
+      if (updDiff !== 0) return updDiff;
+      return String(b?.id || '').localeCompare(String(a?.id || ''));
     }
 
     function renderArticleRowHtml(art, tab) {
@@ -1668,7 +1683,7 @@ create policy "Allow anon all" on public.news_app_state
     function renderArticleList(container, tab) {
       let dateFiltered = appState.articles
         .filter(a => a.tab === tab && (uiState.selectedDate === 'all' || a.date === uiState.selectedDate))
-        .sort((a, b) => getArticleSortTime(b) - getArticleSortTime(a));
+        .sort(compareArticlesLatestFirst);
       if (uiState.bookmarkOnly) {
         dateFiltered = dateFiltered.filter(a => a.bookmarked);
       }
@@ -1761,7 +1776,7 @@ create policy "Allow anon all" on public.news_app_state
           if (q && !(a.pmPoint + ' ' + a.title + ' ' + (a.titleKo || '') + ' ' + cat).toLowerCase().includes(q)) return false;
           return true;
         })
-        .sort((a, b) => getArticleSortTime(b) - getArticleSortTime(a));
+        .sort(compareArticlesLatestFirst);
 
       container.innerHTML = `
         <div class="mb-4">
@@ -3378,6 +3393,9 @@ create policy "Allow anon all" on public.news_app_state
         appState = mergeRemoteState(remotePayload);
         const afterSig = getStateContentSignature(appState);
         if (beforeSig !== afterSig) {
+          if (!uiState.userPickedDate) {
+            uiState.selectedDate = getDefaultTargetDate(appState.articles);
+          }
           saveAppState(false);
           const active = document.activeElement;
           const isTyping = active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA');
@@ -3533,6 +3551,7 @@ create policy "Allow anon all" on public.news_app_state
       const chip = e.target.closest('[data-date-chip]');
       if (!chip) return;
       uiState.selectedDate = chip.dataset.dateChip;
+      uiState.userPickedDate = true;
       uiState.selectedCategory = 'all';
       uiState.selectedArticleId = null;
       pushNavState(null);
@@ -3593,8 +3612,15 @@ create policy "Allow anon all" on public.news_app_state
         }
         appState.articles = Array.from(existingMap.values());
         const deduped = dedupeArticlesInState(appState);
-        if (addedCount > 0 || updatedCount > 0 || deduped) {
-          saveAppState(updatedCount > 0 || deduped);
+        const latestDateChanged = !uiState.userPickedDate && uiState.selectedDate !== getDefaultTargetDate(appState.articles);
+        if (latestDateChanged) {
+          uiState.selectedDate = getDefaultTargetDate(appState.articles);
+          replaceNavState(null);
+        }
+        if (addedCount > 0 || updatedCount > 0 || deduped || latestDateChanged) {
+          if (addedCount > 0 || updatedCount > 0 || deduped) {
+            saveAppState(updatedCount > 0 || deduped);
+          }
           const active = document.activeElement;
           const isTyping = active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA');
           if (!isTyping) renderApp();
