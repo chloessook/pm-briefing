@@ -277,49 +277,33 @@
       </div>
 
       <div class="space-y-3.5">
-        <div>
-          <label for="sbUrlInput" class="block text-xs font-semibold text-slate-700 mb-1">Project URL</label>
-          <input id="sbUrlInput" type="url" placeholder="https://xxxx.supabase.co" class="w-full text-sm border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-slate-900" />
+        <div class="rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-3 space-y-2.5">
+          <p id="authStatusText" class="text-xs text-slate-600 leading-relaxed">로그인하면 이 기기에서 클라우드 동기화를 사용할 수 있습니다.</p>
+          <div id="authLoginRow" class="flex flex-wrap items-center gap-2">
+            <input id="authEmailInput" type="email" autocomplete="email" placeholder="이메일 주소" class="flex-1 min-w-[180px] text-sm border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-slate-900" />
+            <button id="sendMagicLinkBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition">로그인 링크 보내기</button>
+          </div>
+          <div id="authLogoutRow" class="hidden">
+            <button id="signOutBtn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs sm:text-sm font-medium text-slate-700 transition">로그아웃</button>
+          </div>
+          <p class="text-[11px] text-slate-500">메일로 온 링크를 누르면 로그인됩니다. 기기마다 한 번씩 로그인해 주세요.</p>
         </div>
-        <div>
-          <label for="sbKeyInput" class="block text-xs font-semibold text-slate-700 mb-1">Publishable Key (또는 anon public key)</label>
-          <input id="sbKeyInput" type="text" placeholder="sb_publishable_... 또는 eyJ..." class="w-full text-sm border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-slate-900" />
-        </div>
-        <div>
-          <label for="sbUserKeyInput" class="block text-xs font-semibold text-slate-700 mb-1">동기화 키 (user_key · 선택사항)</label>
-          <input id="sbUserKeyInput" type="text" placeholder="비워두면 default-user 로 자동 연결" class="w-full text-sm border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-slate-900" />
-          <p class="text-[11px] text-slate-500 mt-1">다른 기기에서도 똑같은 단어를 적으면 같은 데이터로 연결됩니다.</p>
-        </div>
+        <details class="rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-xs text-slate-600">
+          <summary class="cursor-pointer font-semibold text-slate-700 select-none">고급 설정 (Publishable Key)</summary>
+          <p class="mt-2 text-[11px] text-slate-500">키가 코드에 고정되기 전까지, 기존에 저장된 키가 없는 기기에서만 한 번 입력하면 됩니다.</p>
+          <input id="sbKeyInput" type="text" placeholder="sb_publishable_... 또는 eyJ..." class="mt-2 w-full text-sm border border-slate-200 rounded-xl px-3 py-2 focus:outline-none focus:border-slate-900" />
+        </details>
 
         <div class="flex flex-wrap items-center gap-2 pt-1">
           <button id="saveAndSyncCloudBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition">저장 및 동기화</button>
           <button id="pullFromCloudBtn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs sm:text-sm font-medium text-slate-700 transition">클라우드 불러오기</button>
           <button id="testCloudBtn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs sm:text-sm font-medium text-slate-700 transition">연결 테스트</button>
-          <button id="copyMobileLinkBtn" type="button" class="px-3.5 py-2 rounded-xl border border-blue-200 bg-blue-50 hover:bg-blue-100 text-xs sm:text-sm font-semibold text-blue-700 transition">📱 모바일 연결 링크 복사</button>
         </div>
 
         <!-- 즉시 피드백 상태 박스 -->
         <div id="cloudStatusBox" class="rounded-xl bg-slate-50 border border-slate-200 px-3.5 py-2.5 text-xs text-slate-600 leading-relaxed">
-          연결 대기 중 · URL과 Publishable Key를 입력한 뒤 <strong>저장 및 동기화</strong>를 누르세요.
+          로그인한 뒤 <strong>저장 및 동기화</strong>를 누르세요.
         </div>
-
-        <!-- Supabase 테이블 생성 SQL 가이드 -->
-        <details class="rounded-xl border border-slate-200 bg-slate-50/70 px-3.5 py-2.5 text-xs text-slate-600">
-          <summary class="cursor-pointer font-semibold text-slate-700 select-none">Supabase 테이블(news_app_state) SQL 설정 보기</summary>
-          <p class="mt-2 text-[11px] text-slate-500">처음 연결할 때 Supabase SQL Editor에서 아래 쿼리를 한 번 실행하세요.</p>
-          <pre id="supabaseSqlCode" class="mt-2 p-2.5 rounded-lg bg-slate-900 text-slate-100 text-[11px] overflow-x-auto leading-relaxed">create table if not exists public.news_app_state (
-  user_key text primary key,
-  payload jsonb not null,
-  updated_at timestamptz not null default now()
-);
-alter table public.news_app_state enable row level security;
-drop policy if exists "Allow anon all" on public.news_app_state;
-create policy "Allow anon all" on public.news_app_state
-  for all using (true) with check (true);</pre>
-          <div class="mt-2 flex justify-end">
-            <button id="copySqlBtn" type="button" class="px-2.5 py-1 rounded-md border border-slate-300 bg-white hover:bg-slate-100 text-[11px] font-semibold text-slate-700">SQL 복사</button>
-          </div>
-        </details>
 
         <!-- AI 토론 설정 (Gemini API) -->
         <div class="pt-3 border-t border-slate-100 space-y-2.5">
@@ -1205,8 +1189,7 @@ create policy "Allow anon all" on public.news_app_state
       updateFloatingCollectCount();
 
       if (triggerCloud) {
-        const cfg = getCloudConfig();
-        if (cfg.url && cfg.key) {
+        if (getAuthSession()) {
           clearTimeout(syncDebounceTimer);
           syncDebounceTimer = setTimeout(() => {
             syncDebounceTimer = null;
@@ -1233,12 +1216,11 @@ create policy "Allow anon all" on public.news_app_state
     let cloudSyncState = 'idle'; // 'idle' | 'syncing' | 'ok' | 'error'
 
     function updateCloudIndicator() {
-      const cfg = getCloudConfig();
       const dot = document.getElementById('cloudDot');
       if (!dot) return;
-      if (!cfg.url || !cfg.key) {
+      if (!getAuthSession()) {
         dot.style.backgroundColor = '#cbd5e1';
-        dot.title = '로컬 저장 모드';
+        dot.title = '로그인 필요 (로컬 저장 모드)';
       } else if (cloudSyncState === 'syncing') {
         dot.style.backgroundColor = '#fbbf24';
         dot.title = '클라우드 동기화 중...';
@@ -1250,7 +1232,7 @@ create policy "Allow anon all" on public.news_app_state
         dot.title = '클라우드 동기화 완료';
       } else {
         dot.style.backgroundColor = '#60a5fa';
-        dot.title = '클라우드 설정됨 (동기화 대기)';
+        dot.title = '로그인됨 (동기화 대기)';
       }
     }
 
@@ -3056,6 +3038,138 @@ create policy "Allow anon all" on public.news_app_state
       return `말씀하신 관점을 "${article.title}"의 맥락과 연결해 보면 다음과 같이 정리할 수 있습니다.\n\n• 핵심 판단 기준: ${article.pmPoint}\n• 실행 제안: 전사 확장이나 복잡한 설정 화면을 만들기 전에, 가장 자주 일어나는 사용자 여정 1곳에 이 기능을 배치하고 완료율과 재방문율 변화를 먼저 측정해 보세요.\n\n이 기능에서 가장 먼저 검증하고 싶은 가설 한 줄을 적어주시면 스펙을 더 구체화해 드릴게요.`;
     }
 
+
+    // =========================================================================
+    // Supabase Auth (이메일 매직링크) — 라이브러리 없이 REST 직접 호출
+    // =========================================================================
+    function getSbUrl() { return 'https://zjytwwstanzdtacephtf.supabase.co'; }
+    function getPublishableKey() {
+      const FIXED_PUBLISHABLE_KEY = ''; // TODO: Supabase 대시보드에서 확인한 publishable 키를 여기에 고정
+      return FIXED_PUBLISHABLE_KEY || String(getCloudConfig().key || '').trim();
+    }
+    function getAuthSession() {
+      try { return JSON.parse(window.localStorage.getItem('editorial_pm_auth_session_v1') || 'null'); } catch (e) { return null; }
+    }
+    function saveAuthSession(session) {
+      try {
+        if (session) window.localStorage.setItem('editorial_pm_auth_session_v1', JSON.stringify(session));
+        else window.localStorage.removeItem('editorial_pm_auth_session_v1');
+      } catch (e) {}
+      updateCloudIndicator();
+      updateAuthUi();
+    }
+    function updateAuthUi() {
+      const session = getAuthSession();
+      const status = document.getElementById('authStatusText');
+      const loginRow = document.getElementById('authLoginRow');
+      const logoutRow = document.getElementById('authLogoutRow');
+      if (!status || !loginRow || !logoutRow) return;
+      if (session) {
+        status.innerHTML = `✅ <strong>${escapeHtml(session.email || '')}</strong> 계정으로 로그인되어 있습니다.`;
+        loginRow.classList.add('hidden');
+        logoutRow.classList.remove('hidden');
+      } else {
+        status.textContent = '로그인하면 이 기기에서 클라우드 동기화를 사용할 수 있습니다.';
+        loginRow.classList.remove('hidden');
+        logoutRow.classList.add('hidden');
+      }
+    }
+    async function sendMagicLink(email) {
+      const key = getPublishableKey();
+      if (!key) throw new Error('Publishable Key가 아직 설정되지 않았습니다. 고급 설정에서 한 번 입력해 주세요.');
+      const redirect = encodeURIComponent('https://chloessook.github.io/pm-briefing/');
+      const res = await fetch(`${getSbUrl()}/auth/v1/otp?redirect_to=${redirect}`, {
+        method: 'POST',
+        headers: { apikey: key, 'Content-Type': 'application/json' },
+        body: JSON.stringify({ email, create_user: true })
+      });
+      if (!res.ok) throw new Error(`로그인 메일 발송 실패 HTTP ${res.status}`);
+    }
+    function handleAuthCallback() {
+      const hash = window.location.hash || '';
+      if (hash.includes('error=')) {
+        const p = new URLSearchParams(hash.slice(1));
+        history.replaceState(null, '', location.pathname + location.search);
+        setTimeout(() => showToast('로그인 링크가 만료됐거나 잘못됐습니다. 다시 요청해 주세요.'), 300);
+        return false;
+      }
+      if (!hash.includes('access_token=')) return false;
+      const p = new URLSearchParams(hash.slice(1));
+      const accessToken = p.get('access_token');
+      if (!accessToken) return false;
+      try {
+        const payload = JSON.parse(atob(accessToken.split('.')[1].replace(/-/g, '+').replace(/_/g, '/')));
+        saveAuthSession({
+          access_token: accessToken,
+          refresh_token: p.get('refresh_token'),
+          user_id: payload.sub,
+          email: payload.email,
+          expires_at: Date.now() + Number(p.get('expires_in') || 3600) * 1000
+        });
+      } catch (e) { return false; }
+      history.replaceState(null, '', location.pathname + location.search);
+      setTimeout(() => showToast('로그인되었습니다.'), 300);
+      return true;
+    }
+    async function ensureFreshSession() {
+      const session = getAuthSession();
+      if (!session) return null;
+      if (Date.now() < session.expires_at - 60000) return session;
+      const key = getPublishableKey();
+      if (!key || !session.refresh_token) { saveAuthSession(null); return null; }
+      try {
+        const res = await fetch(`${getSbUrl()}/auth/v1/token?grant_type=refresh_token`, {
+          method: 'POST',
+          headers: { apikey: key, 'Content-Type': 'application/json' },
+          body: JSON.stringify({ refresh_token: session.refresh_token })
+        });
+        if (!res.ok) { saveAuthSession(null); return null; }
+        const d = await res.json();
+        const next = {
+          access_token: d.access_token,
+          refresh_token: d.refresh_token,
+          user_id: d.user.id,
+          email: d.user.email,
+          expires_at: Date.now() + d.expires_in * 1000
+        };
+        saveAuthSession(next);
+        return next;
+      } catch (e) { return null; }
+    }
+    async function signOutAuth() {
+      const session = getAuthSession();
+      const key = getPublishableKey();
+      if (session && key) {
+        await fetch(`${getSbUrl()}/auth/v1/logout`, {
+          method: 'POST',
+          headers: { apikey: key, Authorization: `Bearer ${session.access_token}` }
+        }).catch(() => {});
+      }
+      saveAuthSession(null);
+    }
+    // 첫 로그인 마이그레이션: 기존 동기화 키 행 -> uid 행 복사 (옛 행은 그대로 둠)
+    async function migrateLegacyRowIfNeeded(session) {
+      const flagKey = 'editorial_pm_auth_migrated_' + session.user_id;
+      try { if (window.localStorage.getItem(flagKey)) return; } catch (e) {}
+      const headers = buildSupabaseHeaders(null);
+      const uidRes = await fetch(`${getSbUrl()}/rest/v1/news_app_state?user_key=eq.${encodeURIComponent(session.user_id)}&select=user_key`, { headers });
+      if (!uidRes.ok) return;
+      const uidRows = await uidRes.json();
+      if (Array.isArray(uidRows) && uidRows.length > 0) { try { window.localStorage.setItem(flagKey, '1'); } catch (e) {} return; }
+      const legacyKey = String(getCloudConfig().userKey || '').trim() || 'default-user';
+      if (legacyKey === session.user_id) { try { window.localStorage.setItem(flagKey, '1'); } catch (e) {} return; }
+      const legacyRes = await fetch(`${getSbUrl()}/rest/v1/news_app_state?user_key=eq.${encodeURIComponent(legacyKey)}&select=payload`, { headers });
+      if (!legacyRes.ok) return;
+      const legacyRows = await legacyRes.json();
+      if (!Array.isArray(legacyRows) || !legacyRows.length || !legacyRows[0].payload) { try { window.localStorage.setItem(flagKey, '1'); } catch (e) {} return; }
+      const copyRes = await fetch(`${getSbUrl()}/rest/v1/news_app_state?on_conflict=user_key`, {
+        method: 'POST',
+        headers: buildSupabaseHeaders(null, { 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates' }),
+        body: JSON.stringify([{ user_key: session.user_id, payload: legacyRows[0].payload, updated_at: new Date().toISOString() }])
+      });
+      if (copyRes.ok) try { window.localStorage.setItem(flagKey, '1'); } catch (e) {}
+    }
+
     // =========================================================================
     // 9. Supabase 클라우드 REST API 동기화 (저장·불러오기·연결 테스트)
     // =========================================================================
@@ -3075,11 +3189,10 @@ create policy "Allow anon all" on public.news_app_state
     }
 
     function buildSupabaseHeaders(apiKey, extra = {}) {
-      const key = String(apiKey || '').trim();
-      const headers = { 'apikey': key, ...extra };
-      // sb_publishable_ 키는 JWT가 아니므로 Authorization: Bearer 헤더를 보내면 401 오류가 발생함
-      if (key.split('.').length === 3) {
-        headers['Authorization'] = `Bearer ${key}`;
+      const headers = { 'apikey': getPublishableKey(), ...extra };
+      const session = getAuthSession();
+      if (session && session.access_token) {
+        headers['Authorization'] = `Bearer ${session.access_token}`;
       }
       return headers;
     }
@@ -3256,22 +3369,14 @@ create policy "Allow anon all" on public.news_app_state
     async function pushStateToSupabase(silent = false) {
       clearTimeout(syncDebounceTimer);
       syncDebounceTimer = null;
-      const cfg = getCloudConfig();
-      if (!cfg.url || !cfg.key) {
-        if (!silent) {
-          setCloudStatus('Project URL과 Publishable Key를 모두 입력해 주세요.', true);
-        }
+      const session = await ensureFreshSession();
+      if (!session) {
+        if (!silent) setCloudStatus('먼저 이메일로 로그인해 주세요.', true);
         return false;
       }
-
-      const cleanUrl = normalizeSupabaseUrl(cfg.url);
-      if (!/^https:\/\//i.test(cleanUrl)) {
-        cloudSyncState = 'error';
-        updateCloudIndicator();
-        if (!silent) setCloudStatus('Project URL은 https:// 로 시작해야 합니다.', true);
-        return false;
-      }
-      const userKey = (cfg.userKey || '').trim() || 'default-user';
+      const cleanUrl = getSbUrl();
+      const userKey = session.user_id;
+      await migrateLegacyRowIfNeeded(session);
 
       cloudSyncState = 'syncing';
       updateCloudIndicator();
@@ -3282,7 +3387,7 @@ create policy "Allow anon all" on public.news_app_state
       try {
         // 1) 먼저 원격 최신 데이터를 받아와 로컬과 병합(다른 기기 데이터 덮어쓰기 방지)
         const getRes = await fetch(`${cleanUrl}/rest/v1/news_app_state?user_key=eq.${encodeURIComponent(userKey)}&select=payload,updated_at`, {
-          headers: buildSupabaseHeaders(cfg.key)
+          headers: buildSupabaseHeaders(null)
         });
         if (getRes.ok) {
           const rows = await getRes.json();
@@ -3310,7 +3415,7 @@ create policy "Allow anon all" on public.news_app_state
         // 2) 병합된 최신 상태를 Supabase에 저장
         const res = await fetch(`${cleanUrl}/rest/v1/news_app_state?on_conflict=user_key`, {
           method: 'POST',
-          headers: buildSupabaseHeaders(cfg.key, {
+          headers: buildSupabaseHeaders(null, {
             'Content-Type': 'application/json',
             'Prefer': 'resolution=merge-duplicates,return=representation'
           }),
@@ -3332,7 +3437,7 @@ create policy "Allow anon all" on public.news_app_state
         const annCnt = (appState.annotations || []).length;
         const memoCnt = (appState.annotations || []).filter(a => a.memo && a.memo.trim()).length;
         const discCnt = (appState.discussions || []).length;
-        setCloudStatus(`✅ <strong>클라우드 동기화 완료</strong> (${nowStr})<br><span class="text-[11px]">동기화 키: <code>${escapeHtml(userKey)}</code> · 형광펜 ${annCnt}개 · 메모 ${memoCnt}개 · 토론 ${discCnt}개</span>`);
+        setCloudStatus(`✅ <strong>클라우드 동기화 완료</strong> (${nowStr})<br><span class="text-[11px]">계정: <code>${escapeHtml(session.email || '')}</code> · 형광펜 ${annCnt}개 · 메모 ${memoCnt}개 · 토론 ${discCnt}개</span>`);
         if (!silent) {
           showToast('클라우드에 동기화되었습니다.');
         }
@@ -3346,20 +3451,14 @@ create policy "Allow anon all" on public.news_app_state
     }
 
     async function pullStateFromSupabase(silent = false) {
-      const cfg = getCloudConfig();
-      if (!cfg.url || !cfg.key) {
-        if (!silent) setCloudStatus('Project URL과 Publishable Key를 먼저 입력해 주세요.', true);
+      const session = await ensureFreshSession();
+      if (!session) {
+        if (!silent) setCloudStatus('먼저 이메일로 로그인해 주세요.', true);
         return false;
       }
-
-      const cleanUrl = normalizeSupabaseUrl(cfg.url);
-      if (!/^https:\/\//i.test(cleanUrl)) {
-        cloudSyncState = 'error';
-        updateCloudIndicator();
-        if (!silent) setCloudStatus('Project URL은 https:// 로 시작해야 합니다.', true);
-        return false;
-      }
-      const userKey = (cfg.userKey || '').trim() || 'default-user';
+      const cleanUrl = getSbUrl();
+      const userKey = session.user_id;
+      await migrateLegacyRowIfNeeded(session);
 
       cloudSyncState = 'syncing';
       updateCloudIndicator();
@@ -3367,7 +3466,7 @@ create policy "Allow anon all" on public.news_app_state
 
       try {
         const res = await fetch(`${cleanUrl}/rest/v1/news_app_state?user_key=eq.${encodeURIComponent(userKey)}&select=payload,updated_at`, {
-          headers: buildSupabaseHeaders(cfg.key)
+          headers: buildSupabaseHeaders(null)
         });
 
         if (!res.ok) {
@@ -3380,7 +3479,7 @@ create policy "Allow anon all" on public.news_app_state
           cloudSyncState = 'ok';
           updateCloudIndicator();
           if (!silent) {
-            setCloudStatus(`ℹ️ 해당 동기화 키(<code>${escapeHtml(userKey)}</code>)에 저장된 클라우드 데이터가 아직 없습니다. <strong>저장 및 동기화</strong>를 먼저 눌러 데이터를 올려주세요.`);
+            setCloudStatus(`ℹ️ 이 계정에 저장된 클라우드 데이터가 아직 없습니다. <strong>저장 및 동기화</strong>를 먼저 눌러 데이터를 올려주세요.`);
           }
           return true;
         }
@@ -3414,7 +3513,7 @@ create policy "Allow anon all" on public.news_app_state
         if (appState.annotations.length > remoteAnnCount || localAnnCount > remoteAnnCount) {
           fetch(`${cleanUrl}/rest/v1/news_app_state?on_conflict=user_key`, {
             method: 'POST',
-            headers: buildSupabaseHeaders(cfg.key, {
+            headers: buildSupabaseHeaders(null, {
               'Content-Type': 'application/json',
               'Prefer': 'resolution=merge-duplicates'
             }),
@@ -3431,7 +3530,7 @@ create policy "Allow anon all" on public.news_app_state
         const annCnt = (appState.annotations || []).length;
         const memoCnt = (appState.annotations || []).filter(a => a.memo && a.memo.trim()).length;
         const discCnt = (appState.discussions || []).length;
-        setCloudStatus(`✅ <strong>클라우드 데이터 동기화 완료</strong> (${new Date().toLocaleTimeString('ko-KR')})<br><span class="text-[11px]">동기화 키: <code>${escapeHtml(userKey)}</code> · 형광펜 ${annCnt}개 · 메모 ${memoCnt}개 · 토론 ${discCnt}개</span>`);
+        setCloudStatus(`✅ <strong>클라우드 데이터 동기화 완료</strong> (${new Date().toLocaleTimeString('ko-KR')})<br><span class="text-[11px]">계정: <code>${escapeHtml(session.email || '')}</code> · 형광펜 ${annCnt}개 · 메모 ${memoCnt}개 · 토론 ${discCnt}개</span>`);
         if (!silent) {
           showToast('클라우드에서 최신 데이터를 불러왔습니다.');
         }
@@ -3447,27 +3546,20 @@ create policy "Allow anon all" on public.news_app_state
     }
 
     async function testSupabaseConnection() {
-      const cfg = getCloudConfig();
-      if (!cfg.url || !cfg.key) {
-        setCloudStatus('Project URL과 Publishable Key를 먼저 입력해 주세요.', true);
+      const session = await ensureFreshSession();
+      if (!session) {
+        setCloudStatus('먼저 이메일로 로그인해 주세요.', true);
         return;
       }
-
-      const cleanUrl = normalizeSupabaseUrl(cfg.url);
-      if (!/^https:\/\//i.test(cleanUrl)) {
-        cloudSyncState = 'error';
-        updateCloudIndicator();
-        setCloudStatus('Project URL은 https:// 로 시작해야 합니다.', true);
-        return;
-      }
+      const cleanUrl = getSbUrl();
 
       cloudSyncState = 'syncing';
       updateCloudIndicator();
       setCloudStatus('⏳ Supabase 서버 연결 상태를 확인하는 중입니다...');
 
       try {
-        const res = await fetch(`${cleanUrl}/rest/v1/news_app_state?select=user_key&limit=1`, {
-          headers: buildSupabaseHeaders(cfg.key)
+        const res = await fetch(`${cleanUrl}/rest/v1/news_app_state?user_key=eq.${encodeURIComponent(session.user_id)}&select=user_key&limit=1`, {
+          headers: buildSupabaseHeaders(null)
         });
 
         if (!res.ok) {
@@ -3634,8 +3726,7 @@ create policy "Allow anon all" on public.news_app_state
 
     document.getElementById('updateNowBtn').addEventListener('click', async () => {
       const added = await loadDailyFeedArticles(true);
-      const cfg = getCloudConfig();
-      if (cfg.url && cfg.key) {
+      if (getAuthSession()) {
         showToast(added > 0 ? `새 기사 ${added}건 반영 · 클라우드 동기화 중...` : '클라우드와 동기화 중...');
         await pullStateFromSupabase(false);
       } else {
@@ -4040,9 +4131,8 @@ create policy "Allow anon all" on public.news_app_state
     // 클라우드 & AI 설정 모달 이벤트
     function openCloudModal(focusGemini = false) {
       const cfg = getCloudConfig();
-      document.getElementById('sbUrlInput').value = cfg.url || '';
       document.getElementById('sbKeyInput').value = cfg.key || '';
-      document.getElementById('sbUserKeyInput').value = cfg.userKey || '';
+      updateAuthUi();
       document.getElementById('geminiKeyInput').value = cfg.geminiKey || '';
       document.getElementById('geminiModelSelect').value = cfg.geminiModel || 'gemini-2.5-flash';
       if (cfg.geminiKey) {
@@ -4078,13 +4168,10 @@ create policy "Allow anon all" on public.news_app_state
       const prev = getCloudConfig();
       const cfg = {
         ...prev,
-        url: normalizeSupabaseUrl(document.getElementById('sbUrlInput').value),
-        key: document.getElementById('sbKeyInput').value.trim(),
-        userKey: document.getElementById('sbUserKeyInput').value.trim() || 'default-user',
+        key: document.getElementById('sbKeyInput').value.trim() || prev.key || '',
         geminiKey: (document.getElementById('geminiKeyInput')?.value || '').trim(),
         geminiModel: (document.getElementById('geminiModelSelect')?.value || 'gemini-2.5-flash').trim()
       };
-      document.getElementById('sbUrlInput').value = cfg.url;
       saveCloudConfig(cfg);
       return cfg;
     }
@@ -4110,15 +4197,6 @@ create policy "Allow anon all" on public.news_app_state
       await testGeminiConnection();
     });
 
-    document.getElementById('copySqlBtn').addEventListener('click', () => {
-      const sql = document.getElementById('supabaseSqlCode').textContent;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(sql).then(() => showToast('SQL을 복사했습니다.')).catch(() => fallbackCopy(sql));
-      } else {
-        fallbackCopy(sql);
-      }
-    });
-
     function fallbackCopy(text, msg = '복사했습니다.') {
       const ta = document.createElement('textarea');
       ta.value = text;
@@ -4135,35 +4213,25 @@ create policy "Allow anon all" on public.news_app_state
       document.body.removeChild(ta);
     }
 
-    document.getElementById('copyMobileLinkBtn').addEventListener('click', async () => {
-      const cfg = readCloudInputsAndSave();
-      if (!cfg.url || !cfg.key) {
-        setCloudStatus('먼저 Project URL과 Publishable Key를 입력해 주세요.', true);
+    document.getElementById('sendMagicLinkBtn').addEventListener('click', async () => {
+      readCloudInputsAndSave();
+      const email = document.getElementById('authEmailInput').value.trim();
+      if (!email) {
+        setCloudStatus('이메일 주소를 입력해 주세요.', true);
         return;
       }
-      pushStateToSupabase(true);
-      const payload = {
-        url: cfg.url,
-        key: cfg.key,
-        userKey: cfg.userKey || 'default-user',
-        geminiKey: cfg.geminiKey || '',
-        geminiModel: cfg.geminiModel || 'gemini-2.5-flash'
-      };
-      const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))))
-        .replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, '');
-      const base = window.location.href.split('#')[0];
-      const shareUrl = `${base}#cloud=${encoded}`;
-      const isLocalFile = window.location.protocol === 'file:';
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(shareUrl)
-          .then(() => showToast('모바일 연결 링크를 복사했습니다.'))
-          .catch(() => fallbackCopy(shareUrl, '모바일 연결 링크를 복사했습니다.'));
-      } else {
-        fallbackCopy(shareUrl, '모바일 연결 링크를 복사했습니다.');
+      try {
+        setCloudStatus('⏳ 로그인 링크를 보내는 중입니다...');
+        await sendMagicLink(email);
+        setCloudStatus(`✅ <strong>${escapeHtml(email)}</strong>로 로그인 링크를 보냈습니다. 메일에서 링크를 눌러 주세요.`);
+      } catch (err) {
+        setCloudStatus(`❌ <strong>발송 실패:</strong> ${escapeHtml(err.message)}`, true);
       }
-      setCloudStatus(isLocalFile
-        ? '⚠️ <strong>로컬 파일(file://) 링크가 복사되었습니다.</strong><br><span class="text-[11px]">모바일에서 열려면 이 HTML을 웹(GitHub Pages, Netlify 등)에 호스팅한 주소에서 링크를 복사해 주세요.</span>'
-        : '📱 <strong>모바일 연결 링크가 복사되었습니다!</strong><br><span class="text-[11px]">카카오톡 나에게 보내기 등으로 링크를 전송해 모바일에서 열면 별도 입력 없이 바로 동기화됩니다.</span>');
+    });
+    document.getElementById('signOutBtn').addEventListener('click', async () => {
+      await signOutAuth();
+      setCloudStatus('로그아웃했습니다. 이 기기에서는 클라우드 동기화가 멈춥니다.');
+      showToast('로그아웃했습니다.');
     });
 
     document.getElementById('saveAndSyncCloudBtn').addEventListener('click', async () => {
@@ -4655,29 +4723,7 @@ create policy "Allow anon all" on public.news_app_state
       }
     });
 
-    // URL 해시(#cloud=...)로 전달된 클라우드 설정 자동 적용 (모바일 원클릭 연결용)
-    (function applyCloudHashIfPresent() {
-      try {
-        const hash = window.location.hash || '';
-        if (!hash.startsWith('#cloud=')) return;
-        const b64 = hash.slice(7).replace(/-/g, '+').replace(/_/g, '/');
-        const pad = b64 + '='.repeat((4 - b64.length % 4) % 4);
-        const parsed = JSON.parse(decodeURIComponent(escape(atob(pad))));
-        if (parsed && ((parsed.url && parsed.key) || parsed.geminiKey)) {
-          const prev = getCloudConfig();
-          saveCloudConfig({
-            ...prev,
-            url: parsed.url ? normalizeSupabaseUrl(parsed.url) : (prev.url || ''),
-            key: parsed.key ? String(parsed.key).trim() : (prev.key || ''),
-            userKey: String(parsed.userKey || prev.userKey || '').trim() || 'default-user',
-            geminiKey: parsed.geminiKey ? String(parsed.geminiKey).trim() : (prev.geminiKey || ''),
-            geminiModel: parsed.geminiModel ? String(parsed.geminiModel).trim() : (prev.geminiModel || 'gemini-2.5-flash')
-          });
-          // 다른 브라우저로 열기(예: 카카오톡 -> 크롬) 시에도 설정이 유지되도록 #cloud= 해시를 유지함
-          setTimeout(() => showToast('모바일 클라우드·AI 설정이 자동 연결되었습니다!'), 300);
-        }
-      } catch (e) {}
-    })();
+    handleAuthCallback();
 
     // 초기 렌더링, 초기 히스토리 기준점 등록, 일일 자동 기사 피드 로드 및 클라우드 동기화
     replaceNavState(null);
@@ -4685,8 +4731,7 @@ create policy "Allow anon all" on public.news_app_state
     loadDailyFeedArticles(true);
     let lastAutoPullAt = 0;
     function triggerAutoPullIfReady() {
-      const cfg = getCloudConfig();
-      if (!cfg.url || !cfg.key) return;
+      if (!getAuthSession()) return;
       if (syncDebounceTimer) return;
       const active = document.activeElement;
       if (active && (active.tagName === 'INPUT' || active.tagName === 'TEXTAREA')) return;
@@ -4699,7 +4744,7 @@ create policy "Allow anon all" on public.news_app_state
       pullStateFromSupabase(true);
     }
 
-    if (getCloudConfig().url && getCloudConfig().key) {
+    if (getAuthSession()) {
       lastAutoPullAt = Date.now();
       pullStateFromSupabase(true);
     }
