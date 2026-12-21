@@ -3010,7 +3010,7 @@ create policy "Allow anon all" on public.news_app_state
     }
 
     async function testGeminiConnection() {
-      const cfg = readCloudInputsAndSave();
+      const cfg = readGeminiInputsAndSave();
       if (!cfg.geminiKey) {
         setGeminiStatus('Gemini API Key를 먼저 입력해 주세요.', true);
         return;
@@ -4038,7 +4038,7 @@ create policy "Allow anon all" on public.news_app_state
     });
 
     // 클라우드 & AI 설정 모달 이벤트
-    function openCloudModal(focusGemini = false) {
+    function openCloudModal(focusGemini = false, fromPopState = false) {
       const cfg = getCloudConfig();
       document.getElementById('sbUrlInput').value = cfg.url || '';
       document.getElementById('sbKeyInput').value = cfg.key || '';
@@ -4055,7 +4055,7 @@ create policy "Allow anon all" on public.news_app_state
         }
       }
       document.getElementById('cloudModal').classList.remove('hidden');
-      pushNavState('cloudModal');
+      if (!fromPopState) pushNavState('cloudModal');
       if (focusGemini) {
         setTimeout(() => {
           const gInput = document.getElementById('geminiKeyInput');
@@ -4076,21 +4076,38 @@ create policy "Allow anon all" on public.news_app_state
 
     function readCloudInputsAndSave() {
       const prev = getCloudConfig();
+      const rawUrl = normalizeSupabaseUrl(document.getElementById('sbUrlInput').value);
+      const rawKey = document.getElementById('sbKeyInput').value.trim();
+      const rawUserKey = document.getElementById('sbUserKeyInput').value.trim();
+      const rawGeminiKey = (document.getElementById('geminiKeyInput')?.value || '').trim();
+      const rawGeminiModel = (document.getElementById('geminiModelSelect')?.value || '').trim();
+
       const cfg = {
         ...prev,
-        url: normalizeSupabaseUrl(document.getElementById('sbUrlInput').value),
-        key: document.getElementById('sbKeyInput').value.trim(),
-        userKey: document.getElementById('sbUserKeyInput').value.trim() || 'default-user',
-        geminiKey: (document.getElementById('geminiKeyInput')?.value || '').trim(),
-        geminiModel: (document.getElementById('geminiModelSelect')?.value || 'gemini-2.5-flash').trim()
+        url: rawUrl || prev.url || '',
+        key: rawKey || prev.key || '',
+        userKey: rawUserKey || prev.userKey || 'default-user',
+        geminiKey: rawGeminiKey || prev.geminiKey || '',
+        geminiModel: rawGeminiModel || prev.geminiModel || 'gemini-2.5-flash'
       };
       document.getElementById('sbUrlInput').value = cfg.url;
       saveCloudConfig(cfg);
       return cfg;
     }
 
+    function readGeminiInputsAndSave() {
+      const prev = getCloudConfig();
+      const cfg = {
+        ...prev,
+        geminiKey: (document.getElementById('geminiKeyInput')?.value || '').trim(),
+        geminiModel: (document.getElementById('geminiModelSelect')?.value || 'gemini-2.5-flash').trim()
+      };
+      saveCloudConfig(cfg);
+      return cfg;
+    }
+
     document.getElementById('saveGeminiBtn').addEventListener('click', () => {
-      const cfg = readCloudInputsAndSave();
+      const cfg = readGeminiInputsAndSave();
       if (cfg.geminiKey) {
         setGeminiStatus(`✅ <strong>저장 완료!</strong> (<code>${escapeHtml(cfg.geminiModel)}</code>) 이제 토론에서 실제 Gemini AI가 답변합니다.`);
         showToast('Gemini AI 키를 저장했습니다.');
@@ -4646,7 +4663,7 @@ create policy "Allow anon all" on public.news_app_state
           renderCollectModal();
           document.getElementById('collectModal').classList.remove('hidden');
         } else if (targetModal === 'cloudModal') {
-          document.getElementById('cloudModal').classList.remove('hidden');
+          openCloudModal(false, true);
         } else if (targetModal === 'addArticleModal') {
           document.getElementById('addArticleModal').classList.remove('hidden');
         }
