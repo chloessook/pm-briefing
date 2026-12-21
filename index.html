@@ -1577,6 +1577,10 @@ create policy "Allow anon all" on public.news_app_state
     }
 
     function renderApp() {
+      const dateBar = document.getElementById('dateChipsBar');
+      if (dateBar) {
+        dateBar.classList.toggle('hidden', uiState.activeTab === 'notes' && !uiState.selectedArticleId);
+      }
       renderHeaderDateSelect();
       document.querySelectorAll('.tab-btn').forEach(btn => {
         const isActive = btn.dataset.tab === uiState.activeTab;
@@ -1996,17 +2000,14 @@ create policy "Allow anon all" on public.news_app_state
     }
 
     function renderMyNotesTab(container) {
-      const dateMatch = (art) => uiState.selectedDate === 'all' || (art && art.date === uiState.selectedDate);
-
+      // 내 기록 탭은 날짜 필터와 무관하게 전체 기간의 메모·내 번역·토론을 최근 기록순으로 모두 표시
       const memos = appState.annotations
         .filter(a => a.memo && a.memo.trim())
-        .map(a => ({ a, art: appState.articles.find(x => x.id === a.articleId) }))
-        .filter(({ art }) => dateMatch(art));
+        .map(a => ({ a, art: appState.articles.find(x => x.id === a.articleId) }));
 
       const translationsList = [];
       Object.entries(appState.translations || {}).forEach(([artId, val]) => {
         const art = appState.articles.find(x => x.id === artId);
-        if (!dateMatch(art)) return;
         if (val && typeof val === 'object') {
           Object.entries(val).forEach(([idx, entry]) => {
             if (idx === '_ts') return;
@@ -2022,8 +2023,7 @@ create policy "Allow anon all" on public.news_app_state
       });
 
       const discussions = (appState.discussions || [])
-        .map(d => ({ d, art: appState.articles.find(x => x.id === d.articleId) }))
-        .filter(({ art }) => dateMatch(art));
+        .map(d => ({ d, art: appState.articles.find(x => x.id === d.articleId) }));
 
       const q = uiState.notesSearch.trim().toLowerCase();
 
@@ -2053,7 +2053,7 @@ create policy "Allow anon all" on public.news_app_state
           if (q && !(a.memo + ' ' + a.quote + ' ' + (art ? art.title : '')).toLowerCase().includes(q)) return;
           const g = getGroup(a.articleId, art);
           g.memos.push(a);
-          g.latestUpdated = Math.max(g.latestUpdated, a.updatedAt || 0);
+          g.latestUpdated = Math.max(g.latestUpdated, a.updatedAt || a.createdAt || 0);
         });
       }
       if (uiState.notesFilter === 'all' || uiState.notesFilter === 'translation') {
@@ -2070,7 +2070,7 @@ create policy "Allow anon all" on public.news_app_state
           if (q && !(d.articleTitle + ' ' + d.pmPoint + ' ' + msgText).toLowerCase().includes(q)) return;
           const g = getGroup(d.articleId, art);
           g.discussions.push(d);
-          g.latestUpdated = Math.max(g.latestUpdated, d.updatedAt || 0);
+          g.latestUpdated = Math.max(g.latestUpdated, d.updatedAt || d.createdAt || 0);
         });
       }
 
@@ -3567,6 +3567,9 @@ create policy "Allow anon all" on public.news_app_state
       uiState.selectedArticleId = null;
       pushNavState(null);
       renderApp();
+      if (uiState.activeTab === 'notes') {
+        window.scrollTo({ top: 0, behavior: 'instant' });
+      }
     });
 
     document.getElementById('bookmarkFilterBtn').addEventListener('click', () => {
