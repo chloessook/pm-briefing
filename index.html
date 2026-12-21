@@ -413,7 +413,7 @@ create policy "Allow anon all" on public.news_app_state
           <div>
             <label class="block text-xs font-semibold text-slate-700 mb-1">탭 구분</label>
             <select id="newArtTab" class="w-full text-sm border border-slate-200 rounded-xl px-3 py-2 bg-white">
-              <option value="mk">매일경제</option>
+              <option value="mk">MK News</option>
               <option value="tech">Tech News</option>
             </select>
           </div>
@@ -922,15 +922,41 @@ create policy "Allow anon all" on public.news_app_state
     // 3. 상태 관리 & 병합 로직
     // =========================================================================
     const PM_CATEGORIES = [
-      { name: 'AI 제품·에이전트', desc: 'AI 기능·에이전트 제품 출시와 설계' },
-      { name: '신뢰·안전·규제', desc: '개인정보, 안전, 규제, 정책' },
-      { name: '사용자·UX', desc: '사용자 행동, 인터페이스, 경험 설계' },
-      { name: '플랫폼·생태계', desc: '플랫폼, API, 파트너, 생태계' },
-      { name: 'AI 모델·인프라', desc: '모델 성능, 비용, 인프라, 데이터' },
-      { name: '성장·지표', desc: '성장, 전환, 지표, 실험' },
-      { name: '조직·협업', desc: '팀 운영, 협업 방식, 채용' },
-      { name: '결제·커머스', desc: '결제, 커머스, 수익 모델' }
+      { name: 'AI 제품·에이전트', label: 'AI Product & Agents', desc: 'AI features, agent launches & product design' },
+      { name: '신뢰·안전·규제', label: 'Trust & Safety', desc: 'Privacy, safety, regulation & policy' },
+      { name: '사용자·UX', label: 'User & UX', desc: 'User behavior, interface & experience design' },
+      { name: '플랫폼·생태계', label: 'Platform & Ecosystem', desc: 'Platforms, APIs, partners & ecosystems' },
+      { name: 'AI 모델·인프라', label: 'AI Model & Infra', desc: 'Model performance, cost, infra & data' },
+      { name: '성장·지표', label: 'Growth & Metrics', desc: 'Growth, conversion, KPIs & experimentation' },
+      { name: '조직·협업', label: 'Org & Collab', desc: 'Team ops, workflows & hiring' },
+      { name: '결제·커머스', label: 'Payments & Commerce', desc: 'Payments, commerce & monetization' }
     ];
+
+    const PM_CATEGORY_EN_MAP = Object.fromEntries(PM_CATEGORIES.map(c => [c.name, c.label]));
+    const SECTION_EN_MAP = {
+      '종합': 'General',
+      '경제·AI': 'Economy & AI',
+      'IT·테크': 'IT & Tech',
+      '금융·핀테크': 'Finance & Fintech',
+      '반도체·인프라': 'Chips & Infra',
+      '유통·커머스': 'Retail & Commerce',
+      '스타트업·벤처': 'Startups & VC',
+      '정책·규제': 'Policy & Regulation',
+      '모빌리티·로보틱스': 'Mobility & Robotics',
+      '노동·조직문화': 'Work & Culture',
+      '증권': 'Markets',
+      '부동산': 'Real Estate',
+      '직접 추가': 'Custom',
+      '기타': 'Other'
+    };
+
+    function formatPmCategoryLabel(cat) {
+      return PM_CATEGORY_EN_MAP[cat] || cat || '';
+    }
+
+    function formatSectionLabel(sec) {
+      return SECTION_EN_MAP[sec] || sec || '';
+    }
 
     const ARTICLE_META_DEFAULTS = {
       'tech-201': { cefr: 'B2', pmCategory: '사용자·UX', titleKo: '기업용 AI 팀이 빈 채팅창 대신 가이드형 워크플로우 캔버스 UI를 택하는 이유' },
@@ -1651,7 +1677,7 @@ create policy "Allow anon all" on public.news_app_state
               <p data-annotatable="true" data-article-id="${art.id}" data-block-key="${art.summaryKo ? 'summaryKo' : 'summary'}" class="text-xs sm:text-sm text-slate-500 leading-relaxed line-clamp-3 mb-3">${renderAnnotatedText(summaryText, art.id, art.summaryKo ? 'summaryKo' : 'summary')}</p>
             </div>
             <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
-              <span class="px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 font-semibold text-[11px]">${escapeHtml(pmCategory)}</span>
+              <span class="px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 font-semibold text-[11px]">${escapeHtml(formatPmCategoryLabel(pmCategory))}</span>
               <span class="text-slate-400 font-semibold shrink-0">Read →</span>
             </div>
           </article>
@@ -1663,7 +1689,7 @@ create policy "Allow anon all" on public.news_app_state
           <div class="flex-1">
             <div class="flex items-start justify-between gap-2 mb-2.5">
               <div class="flex items-center gap-1.5 flex-wrap text-xs text-slate-500">
-                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold text-[11px]">${escapeHtml(art.section || '종합')}</span>
+                <span class="px-2 py-0.5 rounded bg-slate-100 text-slate-700 font-semibold text-[11px]">${escapeHtml(formatSectionLabel(art.section || '종합'))}</span>
                 <span>${escapeHtml(art.source)}</span>
                 <span>·</span>
                 <span>${escapeHtml(art.date)}</span>
@@ -1677,7 +1703,7 @@ create policy "Allow anon all" on public.news_app_state
             <p data-annotatable="true" data-article-id="${art.id}" data-block-key="summary" class="text-xs sm:text-sm text-slate-500 leading-relaxed line-clamp-3 mb-3">${summaryRendered}</p>
           </div>
           <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
-            <span class="px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 font-semibold text-[11px]">${escapeHtml(pmCategory)}</span>
+            <span class="px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 font-semibold text-[11px]">${escapeHtml(formatPmCategoryLabel(pmCategory))}</span>
             <span class="text-slate-400 font-semibold shrink-0">Read →</span>
           </div>
         </article>
@@ -1706,15 +1732,15 @@ create policy "Allow anon all" on public.news_app_state
         ? dateFiltered
         : dateFiltered.filter(a => (a.section || '기타') === uiState.selectedCategory);
 
-      const tabLabel = tab === 'mk' ? '매일경제' : 'Tech News';
-      const dateLabel = uiState.selectedDate === 'all' ? '전체 날짜' : uiState.selectedDate;
+      const tabLabel = tab === 'mk' ? 'MK News' : 'Tech News';
+      const dateLabel = uiState.selectedDate === 'all' ? 'All Dates' : uiState.selectedDate;
 
       const categoryChipsHtml = categories.length ? `
         <div class="ed-sec-chips">
           <button type="button" data-cat-filter="all" class="ed-sec-chip ${uiState.selectedCategory === 'all' ? 'active' : ''}">All (${dateFiltered.length})</button>
           ${categories.map(cat => {
             const active = uiState.selectedCategory === cat;
-            return `<button type="button" data-cat-filter="${escapeHtml(cat)}" class="ed-sec-chip ${active ? 'active' : ''}">${escapeHtml(cat)}</button>`;
+            return `<button type="button" data-cat-filter="${escapeHtml(cat)}" class="ed-sec-chip ${active ? 'active' : ''}">${escapeHtml(formatSectionLabel(cat))}</button>`;
           }).join('')}
         </div>
       ` : '';
@@ -1726,8 +1752,8 @@ create policy "Allow anon all" on public.news_app_state
         listBodyHtml = `
           <section>
             <div class="ed-section-head">
-              <h2 class="ed-section-title">${escapeHtml(tabLabel)} · 전체</h2>
-              <span class="ed-section-meta">${escapeHtml(dateLabel)} · ${items.length}개</span>
+              <h2 class="ed-section-title">${escapeHtml(tabLabel)} · All</h2>
+              <span class="ed-section-meta">${escapeHtml(dateLabel)} · ${items.length}</span>
             </div>
             <div class="ed-pm-grid mt-3">
               ${items.map(art => renderArticleRowHtml(art, tab)).join('')}
@@ -1738,8 +1764,8 @@ create policy "Allow anon all" on public.news_app_state
         listBodyHtml = `
           <section>
             <div class="ed-section-head">
-              <h2 class="ed-section-title">${escapeHtml(tabLabel)} · ${escapeHtml(uiState.selectedCategory)}</h2>
-              <span class="ed-section-meta">${escapeHtml(dateLabel)} · ${items.length}개</span>
+              <h2 class="ed-section-title">${escapeHtml(tabLabel)} · ${escapeHtml(formatSectionLabel(uiState.selectedCategory))}</h2>
+              <span class="ed-section-meta">${escapeHtml(dateLabel)} · ${items.length}</span>
             </div>
             <div class="ed-pm-grid mt-3">
               ${items.map(art => renderArticleRowHtml(art, tab)).join('')}
@@ -1768,7 +1794,7 @@ create policy "Allow anon all" on public.news_app_state
           ${PM_CATEGORIES.map(c => {
             const cnt = dateFiltered.filter(a => (a.pmCategory || classifyPmCategory(a.pmPoint, a.title)) === c.name).length;
             const active = uiState.pmCategoryFilter === c.name;
-            return `<button type="button" data-pm-cat="${escapeHtml(c.name)}" title="${escapeHtml(c.desc)}" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition ${active ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-200 hover:border-slate-400'}">${escapeHtml(c.name)} (${cnt})</button>`;
+            return `<button type="button" data-pm-cat="${escapeHtml(c.name)}" title="${escapeHtml(c.desc)}" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition ${active ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-200 hover:border-slate-400'}">${escapeHtml(c.label)} (${cnt})</button>`;
           }).join('')}
         </div>
       `;
@@ -1777,15 +1803,15 @@ create policy "Allow anon all" on public.news_app_state
         .filter(a => {
           const cat = a.pmCategory || classifyPmCategory(a.pmPoint, a.title);
           if (uiState.pmCategoryFilter !== 'all' && cat !== uiState.pmCategoryFilter) return false;
-          if (q && !(a.pmPoint + ' ' + a.title + ' ' + (a.titleKo || '') + ' ' + cat).toLowerCase().includes(q)) return false;
+          if (q && !(a.pmPoint + ' ' + a.title + ' ' + (a.titleKo || '') + ' ' + cat + ' ' + formatPmCategoryLabel(cat)).toLowerCase().includes(q)) return false;
           return true;
         })
         .sort(compareArticlesLatestFirst);
 
       container.innerHTML = `
         <div class="mb-4">
-          <h2 class="text-lg sm:text-xl font-bold text-slate-900">PM 포인트 아카이브</h2>
-          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">${uiState.selectedDate === 'all' ? '전체 날짜' : uiState.selectedDate} 실무 적용 시사점 · 8개 PM 카테고리별로 탐색하고 대화하세요.</p>
+          <h2 class="text-lg sm:text-xl font-bold text-slate-900">PM Insights</h2>
+          <p class="text-xs sm:text-sm text-slate-500 mt-0.5">${uiState.selectedDate === 'all' ? 'All Dates' : uiState.selectedDate} 실무 적용 시사점 · 8개 PM 카테고리별로 탐색하고 대화하세요.</p>
         </div>
         ${catChipsHtml}
         <div class="mb-5">
@@ -1798,7 +1824,7 @@ create policy "Allow anon all" on public.news_app_state
               <article class="ed-pm-card shadow-sm">
                 <div data-open-article="${art.id}" class="cursor-pointer flex-1">
                   <div class="flex items-center justify-between gap-2 text-[11px] text-slate-500 mb-2.5 flex-wrap">
-                    <span class="px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 font-semibold">${escapeHtml(cat)}</span>
+                    <span class="px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 font-semibold">${escapeHtml(formatPmCategoryLabel(cat))}</span>
                     <span>${escapeHtml(art.source)} · ${escapeHtml(art.date)}</span>
                   </div>
                   <p data-annotatable="true" data-article-id="${art.id}" data-block-key="pmPoint" class="text-sm font-semibold text-slate-900 leading-relaxed mb-3">${renderAnnotatedText(art.pmPoint, art.id, 'pmPoint')}</p>
@@ -1948,7 +1974,7 @@ create policy "Allow anon all" on public.news_app_state
           <article class="bg-white border border-slate-200 rounded-2xl p-6 sm:p-8 shadow-sm">
             <div class="flex items-center gap-2 text-xs text-slate-500 mb-2.5 flex-wrap">
               <span class="font-bold text-slate-800">${escapeHtml(article.source)}</span>
-              ${article.section ? `<span>·</span><span>${escapeHtml(article.section)}</span>` : ''}
+              ${article.section ? `<span>·</span><span>${escapeHtml(formatSectionLabel(article.section))}</span>` : ''}
               <span>·</span>
               <span>${escapeHtml(article.date)}</span>
               ${article.url && /^https?:\/\//i.test(article.url) ? `<span>·</span><a href="${escapeHtml(article.url)}" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-semibold hover:underline">Source ↗</a>` : ''}
@@ -2079,7 +2105,7 @@ create policy "Allow anon all" on public.news_app_state
 
       container.innerHTML = `
         <div class="ed-section-head mb-4">
-          <h2 class="ed-section-title">내 기록</h2>
+          <h2 class="ed-section-title">My Notes</h2>
           <span class="ed-section-meta">메모·내 번역·토론을 기사별로 모았어요</span>
         </div>
 
@@ -2108,7 +2134,7 @@ create policy "Allow anon all" on public.news_app_state
                     <div class="flex items-center gap-2 text-xs text-slate-500 mb-1.5 flex-wrap">
                       <span>${escapeHtml(g.date)}</span>
                       <span>${escapeHtml(g.source)}</span>
-                      ${g.category ? `<span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 font-semibold text-[11px]">${escapeHtml(g.category)}</span>` : ''}
+                      ${g.category ? `<span class="px-2 py-0.5 rounded-md bg-blue-50 text-blue-700 font-semibold text-[11px]">${escapeHtml(formatPmCategoryLabel(formatSectionLabel(g.category)))}</span>` : ''}
                       <span class="text-slate-400">기록 ${itemCount}개</span>
                     </div>
                     <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">${escapeHtml(primaryTitle)}</h3>
@@ -2751,7 +2777,7 @@ create policy "Allow anon all" on public.news_app_state
       document.getElementById('discussContextBox').innerHTML = `
         <div class="flex items-center justify-between gap-2 text-[11px] text-slate-500">
           <div class="flex items-center gap-1.5 flex-wrap min-w-0">
-            <span class="px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 font-semibold">${escapeHtml(cat)}</span>
+            <span class="px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 font-semibold">${escapeHtml(formatPmCategoryLabel(cat))}</span>
             <span>${escapeHtml(article.date)}</span>
             <span>·</span>
             <span class="truncate">${escapeHtml(article.source)}</span>
