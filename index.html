@@ -149,16 +149,16 @@
 
         <div class="ed-actions">
           <button id="bookmarkFilterBtn" type="button" class="ed-btn-pill">
-            <span>★ 북마크만</span>
+            <span>★ Saved</span>
           </button>
           <button id="updateNowBtn" type="button" class="ed-btn-blue">
-            <span>동기화</span>
+            <span>Sync</span>
           </button>
           <button id="openAddModalBtn" type="button" class="ed-btn-pill">
-            <span>+ 추가</span>
+            <span>+ Add</span>
           </button>
           <button id="openCloudModalBtn" type="button" class="ed-btn-pill">
-            <span>☁️ 클라우드</span>
+            <span>☁️ Cloud</span>
             <span id="cloudDot" class="w-2 h-2 rounded-full bg-slate-300 inline-block" title="클라우드 연결 상태"></span>
           </button>
         </div>
@@ -167,14 +167,14 @@
       <!-- 4개 메인 알약 탭 -->
       <nav id="mainTabs" class="ed-tabs-row" aria-label="카테고리 탭">
         <button type="button" data-tab="tech" class="tab-btn ed-tab-pill active">🌐 Tech News</button>
-        <button type="button" data-tab="mk" class="tab-btn ed-tab-pill">📰 매일경제</button>
-        <button type="button" data-tab="pm" class="tab-btn ed-tab-pill">💼 PM 포인트</button>
-        <button type="button" data-tab="notes" class="tab-btn ed-tab-pill">📝 내 기록</button>
+        <button type="button" data-tab="mk" class="tab-btn ed-tab-pill">📰 MK News</button>
+        <button type="button" data-tab="pm" class="tab-btn ed-tab-pill">💼 PM Insights</button>
+        <button type="button" data-tab="notes" class="tab-btn ed-tab-pill">📝 My Notes</button>
       </nav>
 
       <!-- 날짜 칩 별도 행 (모든 탭에서 항상 표시, 줄바꿈되어 전체 노출) -->
       <div id="dateChipsBar" class="ed-dates-row">
-        <span class="ed-date-label">날짜</span>
+        <span class="ed-date-label">Date</span>
         <div id="dateChipsContainer" class="flex flex-wrap items-center gap-1.5"></div>
       </div>
     </div>
@@ -186,7 +186,7 @@
   <!-- 우측 하단 플로팅 모아보기 버튼 (하단 24px 위, 크레용 아이콘 크기 라벨의 52%) -->
   <button id="openCollectBtn" type="button" class="ed-floating-collect">
     <svg style="width:0.52em;height:0.52em;color:#ef4444;" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.6 2.4a2.2 2.2 0 0 1 3.1 3.1l-1.9 1.9-3.1-3.1 1.9-1.9zm-3.3 3.3l3.1 3.1L8.1 19.1 4 20l.9-4.1L15.3 5.7z"/></svg>
-    <span>모아보기</span>
+    <span>Highlights</span>
     <span id="collectBadgeCount" class="tabular-nums">0</span>
   </button>
 
@@ -200,7 +200,7 @@
     <div class="flex items-center justify-between pb-2 mb-2 border-b border-slate-100">
       <div id="paletteDragHandle" class="flex items-center gap-1.5 text-xs font-semibold text-slate-500 cursor-move px-1 py-0.5 rounded hover:bg-slate-100" title="드래그하여 이동">
         <span>⋮⋮</span>
-        <span>형광펜 · 메모</span>
+        <span>Highlight · Note</span>
       </div>
       <button id="closePaletteBtn" type="button" class="text-slate-400 hover:text-slate-700 text-xs px-1.5 py-0.5 rounded">✕</button>
     </div>
@@ -209,31 +209,31 @@
     <div class="grid grid-cols-7 gap-1 items-start mb-2.5">
       <button type="button" data-hl-color="#fef08a" class="hl-color-btn flex flex-col items-center gap-1 py-1 rounded-lg hover:bg-slate-100" title="핵심·흐름 — 기사 결론, 큰 트렌드">
         <span class="hl-dot w-6 h-6 rounded-full border border-slate-300 block" style="background:#fef08a"></span>
-        <span class="hl-lbl text-[11px] leading-none font-semibold text-slate-600">핵심</span>
+        <span class="hl-lbl text-[11px] leading-none font-semibold text-slate-600">Core</span>
       </button>
       <button type="button" data-hl-color="#bbf7d0" class="hl-color-btn flex flex-col items-center gap-1 py-1 rounded-lg hover:bg-slate-100" title="기회·적용 — 새 BM, 우리 제품·업무 적용 전략">
         <span class="hl-dot w-6 h-6 rounded-full border border-slate-300 block" style="background:#bbf7d0"></span>
-        <span class="hl-lbl text-[11px] leading-none font-semibold text-slate-600">적용</span>
+        <span class="hl-lbl text-[11px] leading-none font-semibold text-slate-600">Apply</span>
       </button>
       <button type="button" data-hl-color="#bae6fd" class="hl-color-btn flex flex-col items-center gap-1 py-1 rounded-lg hover:bg-slate-100" title="수치·지표 — 매출·점유율·투자 규모 등 근거 팩트">
         <span class="hl-dot w-6 h-6 rounded-full border border-slate-300 block" style="background:#bae6fd"></span>
-        <span class="hl-lbl text-[11px] leading-none font-semibold text-slate-600">수치</span>
+        <span class="hl-lbl text-[11px] leading-none font-semibold text-slate-600">Data</span>
       </button>
       <button type="button" data-hl-color="#fbcfe8" class="hl-color-btn flex flex-col items-center gap-1 py-1 rounded-lg hover:bg-slate-100" title="리스크·변수 — 규제·비용·한계·우려 신호">
         <span class="hl-dot w-6 h-6 rounded-full border border-slate-300 block" style="background:#fbcfe8"></span>
-        <span class="hl-lbl text-[11px] leading-none font-semibold text-slate-600">리스크</span>
+        <span class="hl-lbl text-[11px] leading-none font-semibold text-slate-600">Risk</span>
       </button>
       <button type="button" data-hl-color="#e9d5ff" class="hl-color-btn flex flex-col items-center gap-1 py-1 rounded-lg hover:bg-slate-100" title="질문·연결 — 내 반론·AI 토론거리·연결 인사이트">
         <span class="hl-dot w-6 h-6 rounded-full border border-slate-300 block" style="background:#e9d5ff"></span>
-        <span class="hl-lbl text-[11px] leading-none font-semibold text-slate-600">질문</span>
+        <span class="hl-lbl text-[11px] leading-none font-semibold text-slate-600">Ask</span>
       </button>
       <button type="button" data-hl-color="transparent" class="hl-color-btn flex flex-col items-center gap-1 py-1 rounded-lg hover:bg-slate-100" title="형광펜 색 없음">
         <span class="hl-dot w-6 h-6 rounded-full border border-slate-300 bg-white text-[11px] font-bold text-slate-400 flex items-center justify-center">⊘</span>
-        <span class="hl-lbl text-[11px] leading-none font-medium text-slate-400">없음</span>
+        <span class="hl-lbl text-[11px] leading-none font-medium text-slate-400">None</span>
       </button>
       <button id="toggleWavyBtn" type="button" class="flex flex-col items-center gap-1 py-1 rounded-lg hover:bg-slate-100" title="용어·키워드 밑줄 (따로 찾아볼 기술·경제 용어)">
         <span id="wavyIconBox" class="w-6 h-6 rounded-md border border-slate-300 bg-white text-xs font-bold text-slate-700 flex items-center justify-center"><span class="wavy-underline">U</span></span>
-        <span id="wavyLbl" class="text-[11px] leading-none font-semibold text-slate-600">용어</span>
+        <span id="wavyLbl" class="text-[11px] leading-none font-semibold text-slate-600">Term</span>
       </button>
     </div>
 
@@ -241,22 +241,22 @@
     <div class="space-y-2">
       <textarea id="paletteMemoInput" rows="2" placeholder="이 문장에 대한 PM 인사이트나 메모를 남기세요..." class="w-full text-xs rounded-lg border border-slate-200 px-2.5 py-2 focus:outline-none focus:border-teal-600 resize-none"></textarea>
       <div class="flex items-center justify-between gap-2">
-        <button id="deleteHighlightBtn" type="button" class="hidden px-2.5 py-1.5 rounded-lg text-xs font-medium text-rose-600 hover:bg-rose-50">표시 삭제</button>
+        <button id="deleteHighlightBtn" type="button" class="hidden px-2.5 py-1.5 rounded-lg text-xs font-medium text-rose-600 hover:bg-rose-50">Remove</button>
         <div class="flex-1"></div>
-        <button id="saveHighlightBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">적용 및 저장</button>
+        <button id="saveHighlightBtn" type="button" class="px-3 py-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold">Save</button>
       </div>
     </div>
   </div>
 
   <!-- 경량 모아보기 모달 (내부 개수 배지 없음, 최근 변경 기사 순) -->
-  <div id="collectModal" role="dialog" aria-modal="true" aria-label="모아보기" class="fixed inset-0 z-40 hidden bg-slate-900/45 flex items-center justify-center p-4">
+  <div id="collectModal" role="dialog" aria-modal="true" aria-label="Highlights" class="fixed inset-0 z-40 hidden bg-slate-900/45 flex items-center justify-center p-4">
     <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-2xl max-h-[84vh] flex flex-col shadow-2xl overflow-hidden">
       <div class="flex items-center justify-between px-5 py-4 border-b border-slate-100">
         <div>
-          <h2 class="text-base font-bold text-slate-900">모아보기</h2>
+          <h2 class="text-base font-bold text-slate-900">Highlights</h2>
           <p class="text-xs text-slate-500 mt-0.5">형광펜 · 밑줄 · 내 메모 (최근 변경순)</p>
         </div>
-        <button id="closeCollectModalBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50">닫기</button>
+        <button id="closeCollectModalBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50">Close</button>
       </div>
       <div class="px-5 py-3 border-b border-slate-100 bg-slate-50/60">
         <input id="collectSearchInput" type="text" placeholder="표시한 문장, 메모, 기사 제목 검색..." class="w-full text-sm bg-white border border-slate-200 rounded-xl px-3.5 py-2 focus:outline-none focus:border-slate-400" />
@@ -273,7 +273,7 @@
           <h2 class="text-base font-bold text-slate-900">☁️ 클라우드 동기화 (Supabase)</h2>
           <p class="text-xs text-slate-500 mt-0.5">PC와 모바일에서 동일한 기사·형광펜·메모·노트를 유지합니다.</p>
         </div>
-        <button id="closeCloudModalBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50">닫기</button>
+        <button id="closeCloudModalBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50">Close</button>
       </div>
 
       <div class="space-y-3.5">
@@ -292,10 +292,10 @@
         </div>
 
         <div class="flex flex-wrap items-center gap-2 pt-1">
-          <button id="saveAndSyncCloudBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition">저장 및 동기화</button>
-          <button id="pullFromCloudBtn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs sm:text-sm font-medium text-slate-700 transition">클라우드 불러오기</button>
-          <button id="testCloudBtn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs sm:text-sm font-medium text-slate-700 transition">연결 테스트</button>
-          <button id="copyMobileLinkBtn" type="button" class="px-3.5 py-2 rounded-xl border border-blue-200 bg-blue-50 hover:bg-blue-100 text-xs sm:text-sm font-semibold text-blue-700 transition">📱 모바일 연결 링크 복사</button>
+          <button id="saveAndSyncCloudBtn" type="button" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-xs sm:text-sm font-semibold transition">Save &amp; Sync</button>
+          <button id="pullFromCloudBtn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs sm:text-sm font-medium text-slate-700 transition">Pull Cloud</button>
+          <button id="testCloudBtn" type="button" class="px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs sm:text-sm font-medium text-slate-700 transition">Test</button>
+          <button id="copyMobileLinkBtn" type="button" class="px-3.5 py-2 rounded-xl border border-blue-200 bg-blue-50 hover:bg-blue-100 text-xs sm:text-sm font-semibold text-blue-700 transition">📱 Copy Mobile Link</button>
         </div>
 
         <!-- 즉시 피드백 상태 박스 -->
@@ -317,7 +317,7 @@ drop policy if exists "Allow anon all" on public.news_app_state;
 create policy "Allow anon all" on public.news_app_state
   for all using (true) with check (true);</pre>
           <div class="mt-2 flex justify-end">
-            <button id="copySqlBtn" type="button" class="px-2.5 py-1 rounded-md border border-slate-300 bg-white hover:bg-slate-100 text-[11px] font-semibold text-slate-700">SQL 복사</button>
+            <button id="copySqlBtn" type="button" class="px-2.5 py-1 rounded-md border border-slate-300 bg-white hover:bg-slate-100 text-[11px] font-semibold text-slate-700">Copy SQL</button>
           </div>
         </details>
 
@@ -340,8 +340,8 @@ create policy "Allow anon all" on public.news_app_state
             </select>
           </div>
           <div class="flex flex-wrap items-center gap-2">
-            <button id="saveGeminiBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">AI 키 저장</button>
-            <button id="testGeminiBtn" type="button" class="px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-medium text-slate-700 transition">AI 연결 테스트</button>
+            <button id="saveGeminiBtn" type="button" class="px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-semibold transition">Save AI Key</button>
+            <button id="testGeminiBtn" type="button" class="px-3 py-1.5 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-medium text-slate-700 transition">Test AI</button>
           </div>
           <div id="geminiStatusBox" class="rounded-xl bg-slate-50 border border-slate-200 px-3 py-2 text-[11px] text-slate-600 leading-relaxed">
             미설정 · 키를 입력하지 않으면 기본 PM 템플릿으로 답변합니다.
@@ -352,9 +352,9 @@ create policy "Allow anon all" on public.news_app_state
         <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 flex-wrap">
           <span class="text-xs font-semibold text-slate-600">로컬 백업 · 복원</span>
           <div class="flex items-center gap-2">
-            <button id="exportJsonBtn" type="button" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-medium text-slate-700">JSON 내보내기</button>
+            <button id="exportJsonBtn" type="button" class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-medium text-slate-700">Export JSON</button>
             <label class="px-3 py-1.5 rounded-lg border border-slate-200 hover:bg-slate-50 text-xs font-medium text-slate-700 cursor-pointer">
-              JSON 가져오기
+              Import JSON
               <input id="importJsonInput" type="file" accept=".json,application/json" class="hidden" />
             </label>
           </div>
@@ -372,11 +372,11 @@ create policy "Allow anon all" on public.news_app_state
           <h2 id="discussModalTitle" class="text-sm sm:text-base font-bold text-slate-900 truncate">이 항목으로 대화</h2>
         </div>
         <div class="flex items-center gap-1.5 sm:gap-2 shrink-0 flex-wrap justify-end">
-          <button id="exportDiscussMdBtn" type="button" class="px-2 sm:px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50 whitespace-nowrap" title="Markdown(.md) 파일로 다운로드">MD</button>
-          <button id="exportDiscussPdfBtn" type="button" class="px-2 sm:px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50 whitespace-nowrap" title="PDF로 저장/인쇄">PDF</button>
-          <button id="toggleDiscussExpandBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50 whitespace-nowrap" title="전체 화면으로 보기">⤢ 확대</button>
-          <button id="saveDiscussToNotesBtn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold transition whitespace-nowrap">내 노트에 저장</button>
-          <button id="closeDiscussModalBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50 whitespace-nowrap">닫기</button>
+          <button id="exportDiscussMdBtn" type="button" class="px-2 sm:px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50 whitespace-nowrap" title="Download as Markdown (.md)">MD</button>
+          <button id="exportDiscussPdfBtn" type="button" class="px-2 sm:px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50 whitespace-nowrap" title="Save or Print as PDF">PDF</button>
+          <button id="toggleDiscussExpandBtn" type="button" class="inline-flex items-center gap-1 px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50 whitespace-nowrap" title="Expand to full screen">⤢ Expand</button>
+          <button id="saveDiscussToNotesBtn" type="button" class="px-2.5 sm:px-3 py-1.5 rounded-lg bg-teal-700 hover:bg-teal-800 text-white text-xs font-semibold transition whitespace-nowrap">Save Note</button>
+          <button id="closeDiscussModalBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50 whitespace-nowrap">Close</button>
         </div>
       </div>
 
@@ -389,13 +389,13 @@ create policy "Allow anon all" on public.news_app_state
       <!-- 빠른 질문 칩 & 입력창 -->
       <div class="p-3 sm:p-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] border-t border-slate-100 bg-slate-50/70 space-y-2 shrink-0">
         <div class="flex items-center gap-1.5 overflow-x-auto pb-1">
-          <button type="button" data-prompt-chip="우리 제품 로드맵에 적용할 때 가장 먼저 검증할 핵심 지표(KPI)와 가드레일 지표는?" class="prompt-chip shrink-0 px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-slate-400 text-[11px] font-medium text-slate-700">핵심 KPI·가드레일 설계</button>
-          <button type="button" data-prompt-chip="이 전략을 도입할 때 예상되는 UX 마찰과 반론(리스크)을 짚어줘." class="prompt-chip shrink-0 px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-slate-400 text-[11px] font-medium text-slate-700">UX 마찰·리스크 점검</button>
-          <button type="button" data-prompt-chip="2주짜리 MVP 실험으로 작게 검증한다면 어떤 스펙으로 자를까?" class="prompt-chip shrink-0 px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-slate-400 text-[11px] font-medium text-slate-700">2주 MVP 실험 스펙</button>
+          <button type="button" data-prompt-chip="우리 제품 로드맵에 적용할 때 가장 먼저 검증할 핵심 지표(KPI)와 가드레일 지표는?" class="prompt-chip shrink-0 px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-slate-400 text-[11px] font-medium text-slate-700">KPIs &amp; Guardrails</button>
+          <button type="button" data-prompt-chip="이 전략을 도입할 때 예상되는 UX 마찰과 반론(리스크)을 짚어줘." class="prompt-chip shrink-0 px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-slate-400 text-[11px] font-medium text-slate-700">UX Friction &amp; Risks</button>
+          <button type="button" data-prompt-chip="2주짜리 MVP 실험으로 작게 검증한다면 어떤 스펙으로 자를까?" class="prompt-chip shrink-0 px-2.5 py-1 rounded-full bg-white border border-slate-200 hover:border-slate-400 text-[11px] font-medium text-slate-700">2-Week MVP Spec</button>
         </div>
         <form id="discussForm" class="flex items-center gap-2 w-full">
           <input id="discussInput" type="text" placeholder="PM 관점의 질문이나 내 의견을 입력하세요..." class="flex-1 min-w-0 w-full text-sm bg-white border border-slate-200 rounded-xl px-3 sm:px-3.5 py-2.5 focus:outline-none focus:border-slate-900" />
-          <button id="discussSubmitBtn" type="submit" class="px-3.5 sm:px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-50 text-white text-sm font-semibold shrink-0 whitespace-nowrap">전송</button>
+          <button id="discussSubmitBtn" type="submit" class="px-3.5 sm:px-4 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 disabled:opacity-50 text-white text-sm font-semibold shrink-0 whitespace-nowrap">Send</button>
         </form>
       </div>
     </div>
@@ -405,8 +405,8 @@ create policy "Allow anon all" on public.news_app_state
   <div id="addArticleModal" role="dialog" aria-modal="true" aria-label="새 기사 추가" class="fixed inset-0 z-40 hidden bg-slate-900/45 flex items-center justify-center p-4">
     <div class="bg-white border border-slate-200 rounded-2xl w-full max-w-lg max-h-[88vh] overflow-y-auto p-5 sm:p-6 shadow-2xl">
       <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-100">
-        <h2 class="text-base font-bold text-slate-900">+ 새 기사 추가</h2>
-        <button id="closeAddModalBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50">닫기</button>
+        <h2 class="text-base font-bold text-slate-900">+ Add Article</h2>
+        <button id="closeAddModalBtn" type="button" class="px-2.5 py-1.5 rounded-lg border border-slate-200 text-xs font-medium text-slate-600 hover:bg-slate-50">Close</button>
       </div>
       <form id="addArticleForm" class="space-y-3.5">
         <div class="grid grid-cols-2 gap-3">
@@ -449,7 +449,7 @@ create policy "Allow anon all" on public.news_app_state
           <textarea id="newArtPmPoint" rows="2" required placeholder="제품 전략, UX, 지표, 과금 관점의 시사점" class="w-full text-sm border border-slate-200 rounded-xl px-3 py-2"></textarea>
         </div>
         <div class="flex justify-end gap-2 pt-2">
-          <button type="submit" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold">기사 저장</button>
+          <button type="submit" class="px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-white text-sm font-semibold">Save Article</button>
         </div>
       </form>
     </div>
@@ -1552,7 +1552,7 @@ create policy "Allow anon all" on public.news_app_state
       const m = d.match(/^\d{4}-(\d{2})-(\d{2})$/);
       if (!m) return d;
       const short = `${Number(m[1])}/${Number(m[2])}`;
-      return d === getLocalDateStr() ? `${short} 오늘` : short;
+      return d === getLocalDateStr() ? `${short} Today` : short;
     }
 
     function renderHeaderDateSelect() {
@@ -1573,7 +1573,7 @@ create policy "Allow anon all" on public.news_app_state
           const active = uiState.selectedDate === d;
           return `<button type="button" data-date-chip="${escapeHtml(d)}" class="ed-date-chip ${active ? 'active' : ''}">${escapeHtml(formatShortDateLabel(d))}</button>`;
         }).join('') +
-        `<button type="button" data-date-chip="all" class="ed-date-chip ${allActive ? 'active' : ''}">전체 (${appState.articles.length})</button>`;
+        `<button type="button" data-date-chip="all" class="ed-date-chip ${allActive ? 'active' : ''}">All (${appState.articles.length})</button>`;
     }
 
     function renderApp() {
@@ -1640,9 +1640,9 @@ create policy "Allow anon all" on public.news_app_state
                   ${art.cefr ? `<span class="px-1.5 py-0.5 rounded bg-indigo-50 text-indigo-700 font-bold text-[10px]">${escapeHtml(art.cefr)}</span>` : ''}
                   <span>·</span>
                   <span>${escapeHtml(art.date)}</span>
-                  ${art.read ? '<span class="ed-read-tag">읽음</span>' : ''}
+                  ${art.read ? '<span class="ed-read-tag">Read</span>' : ''}
                 </div>
-                <button type="button" data-toggle-bookmark="${art.id}" class="ed-star-btn ${art.bookmarked ? 'bookmarked' : ''}" style="width:30px;height:30px;font-size:13px;" title="북마크">
+                <button type="button" data-toggle-bookmark="${art.id}" class="ed-star-btn ${art.bookmarked ? 'bookmarked' : ''}" style="width:30px;height:30px;font-size:13px;" title="Save">
                   ${art.bookmarked ? '★' : '☆'}
                 </button>
               </div>
@@ -1652,7 +1652,7 @@ create policy "Allow anon all" on public.news_app_state
             </div>
             <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
               <span class="px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 font-semibold text-[11px]">${escapeHtml(pmCategory)}</span>
-              <span class="text-slate-400 font-semibold shrink-0">읽기 →</span>
+              <span class="text-slate-400 font-semibold shrink-0">Read →</span>
             </div>
           </article>
         `;
@@ -1667,9 +1667,9 @@ create policy "Allow anon all" on public.news_app_state
                 <span>${escapeHtml(art.source)}</span>
                 <span>·</span>
                 <span>${escapeHtml(art.date)}</span>
-                ${art.read ? '<span class="ed-read-tag">읽음</span>' : ''}
+                ${art.read ? '<span class="ed-read-tag">Read</span>' : ''}
               </div>
-              <button type="button" data-toggle-bookmark="${art.id}" class="ed-star-btn ${art.bookmarked ? 'bookmarked' : ''}" style="width:30px;height:30px;font-size:13px;" title="북마크">
+              <button type="button" data-toggle-bookmark="${art.id}" class="ed-star-btn ${art.bookmarked ? 'bookmarked' : ''}" style="width:30px;height:30px;font-size:13px;" title="Save">
                 ${art.bookmarked ? '★' : '☆'}
               </button>
             </div>
@@ -1678,7 +1678,7 @@ create policy "Allow anon all" on public.news_app_state
           </div>
           <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
             <span class="px-2 py-0.5 rounded-full bg-teal-50 text-teal-800 font-semibold text-[11px]">${escapeHtml(pmCategory)}</span>
-            <span class="text-slate-400 font-semibold shrink-0">읽기 →</span>
+            <span class="text-slate-400 font-semibold shrink-0">Read →</span>
           </div>
         </article>
       `;
@@ -1711,7 +1711,7 @@ create policy "Allow anon all" on public.news_app_state
 
       const categoryChipsHtml = categories.length ? `
         <div class="ed-sec-chips">
-          <button type="button" data-cat-filter="all" class="ed-sec-chip ${uiState.selectedCategory === 'all' ? 'active' : ''}">전체 (${dateFiltered.length})</button>
+          <button type="button" data-cat-filter="all" class="ed-sec-chip ${uiState.selectedCategory === 'all' ? 'active' : ''}">All (${dateFiltered.length})</button>
           ${categories.map(cat => {
             const active = uiState.selectedCategory === cat;
             return `<button type="button" data-cat-filter="${escapeHtml(cat)}" class="ed-sec-chip ${active ? 'active' : ''}">${escapeHtml(cat)}</button>`;
@@ -1764,7 +1764,7 @@ create policy "Allow anon all" on public.news_app_state
 
       const catChipsHtml = `
         <div class="flex flex-wrap items-center gap-1.5 mb-4">
-          <button type="button" data-pm-cat="all" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition ${uiState.pmCategoryFilter === 'all' ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-200 hover:border-slate-400'}">전체 (${dateFiltered.length})</button>
+          <button type="button" data-pm-cat="all" class="px-3 py-1.5 rounded-full text-xs font-semibold border transition ${uiState.pmCategoryFilter === 'all' ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-600 border-slate-200 hover:border-slate-400'}">All (${dateFiltered.length})</button>
           ${PM_CATEGORIES.map(c => {
             const cnt = dateFiltered.filter(a => (a.pmCategory || classifyPmCategory(a.pmPoint, a.title)) === c.name).length;
             const active = uiState.pmCategoryFilter === c.name;
@@ -1806,9 +1806,9 @@ create policy "Allow anon all" on public.news_app_state
                 </div>
                 <div class="pt-3 border-t border-slate-100 flex items-center justify-between gap-2">
                   <button type="button" data-discuss-article="${art.id}" class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition">
-                    <span>💬 이 항목으로 대화</span>
+                    <span>💬 Discuss</span>
                   </button>
-                  <button type="button" data-open-article="${art.id}" class="text-xs font-medium text-slate-400 hover:text-slate-700 shrink-0">원문 →</button>
+                  <button type="button" data-open-article="${art.id}" class="text-xs font-medium text-slate-400 hover:text-slate-700 shrink-0">Open Article →</button>
                 </div>
               </article>
             `;
@@ -1858,11 +1858,11 @@ create policy "Allow anon all" on public.news_app_state
           ${techSummaryHtml}
           <div class="flex items-center justify-between flex-wrap gap-2 mb-5 pb-3 border-b border-slate-100">
             <div class="inline-flex rounded-xl bg-slate-100 p-1" role="group">
-              <button type="button" data-tech-lang="en" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${mode === 'en' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'}">영문만</button>
-              <button type="button" data-tech-lang="en+ko" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${mode === 'en+ko' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'}">영문+한글</button>
-              <button type="button" data-tech-lang="ko" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${mode === 'ko' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'}">한글만</button>
+              <button type="button" data-tech-lang="en" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${mode === 'en' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'}">EN</button>
+              <button type="button" data-tech-lang="en+ko" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${mode === 'en+ko' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'}">EN + KO</button>
+              <button type="button" data-tech-lang="ko" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${mode === 'ko' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600 hover:text-slate-900'}">KO</button>
             </div>
-            <span class="text-xs text-slate-400">${mode === 'en' ? '문단마다 내 번역을 입력하면 자동 저장됩니다' : '내 번역 입력란은 "영문만" 모드에서 나옵니다'}</span>
+            <span class="text-xs text-slate-400">${mode === 'en' ? '문단마다 내 번역을 입력하면 자동 저장됩니다' : '내 번역 입력란은 "EN" 모드에서 나옵니다'}</span>
           </div>
         `;
 
@@ -1884,8 +1884,8 @@ create policy "Allow anon all" on public.news_app_state
                         class="w-full text-sm bg-slate-50/70 border border-slate-200 focus:bg-white focus:border-blue-500 rounded-xl px-3 py-2 pr-16 focus:outline-none resize-y transition"
                       >${escapeHtml(pVal)}</textarea>
                       <div class="flex items-center justify-between mt-1">
-                        <span data-para-saved="${article.id}::${idx}" class="text-[11px] font-medium text-emerald-600 ${pVal.trim() ? '' : 'opacity-0'}">저장됨</span>
-                        <button type="button" data-clear-para-trans="${article.id}::${idx}" class="text-[11px] text-slate-400 hover:text-rose-600 px-1.5 py-0.5 rounded ${pVal.trim() ? '' : 'hidden'}">✕ 지우기</button>
+                        <span data-para-saved="${article.id}::${idx}" class="text-[11px] font-medium text-emerald-600 ${pVal.trim() ? '' : 'opacity-0'}">Saved</span>
+                        <button type="button" data-clear-para-trans="${article.id}::${idx}" class="text-[11px] text-slate-400 hover:text-rose-600 px-1.5 py-0.5 rounded ${pVal.trim() ? '' : 'hidden'}">✕ Clear</button>
                       </div>
                     </div>
                   </div>
@@ -1930,17 +1930,17 @@ create policy "Allow anon all" on public.news_app_state
         <div class="max-w-3xl mx-auto">
           <div class="mb-4 flex items-center justify-between gap-2">
             <button id="backToListBtn" type="button" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg border border-slate-200 bg-white hover:bg-slate-50 text-xs sm:text-sm font-medium text-slate-700 transition">
-              <span>← 목록으로</span>
+              <span>← Back</span>
             </button>
             <div class="flex items-center gap-1.5 sm:gap-2">
               <button type="button" data-toggle-read="${article.id}" class="px-2.5 sm:px-3 py-1.5 rounded-lg border text-xs font-semibold transition ${article.read ? 'bg-slate-900 text-white border-slate-900' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">
-                ${article.read ? '✓ 읽음' : '읽음 표시'}
+                ${article.read ? '✓ Read' : 'Mark Read'}
               </button>
               <button type="button" data-toggle-bookmark="${article.id}" class="px-2.5 sm:px-3 py-1.5 rounded-lg border text-xs font-semibold transition ${article.bookmarked ? 'bg-amber-50 text-amber-700 border-amber-300' : 'bg-white text-slate-700 border-slate-200 hover:bg-slate-50'}">
-                ${article.bookmarked ? '★ 북마크됨' : '☆ 북마크'}
+                ${article.bookmarked ? '★ Saved' : '☆ Save'}
               </button>
-              <button type="button" data-delete-article="${article.id}" class="px-2.5 py-1.5 rounded-lg border border-rose-200 bg-white hover:bg-rose-50 text-xs font-semibold text-rose-600 transition" title="기사 삭제">
-                삭제
+              <button type="button" data-delete-article="${article.id}" class="px-2.5 py-1.5 rounded-lg border border-rose-200 bg-white hover:bg-rose-50 text-xs font-semibold text-rose-600 transition" title="Delete article">
+                Delete
               </button>
             </div>
           </div>
@@ -1951,7 +1951,7 @@ create policy "Allow anon all" on public.news_app_state
               ${article.section ? `<span>·</span><span>${escapeHtml(article.section)}</span>` : ''}
               <span>·</span>
               <span>${escapeHtml(article.date)}</span>
-              ${article.url && /^https?:\/\//i.test(article.url) ? `<span>·</span><a href="${escapeHtml(article.url)}" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-semibold hover:underline">원문 보기 ↗</a>` : ''}
+              ${article.url && /^https?:\/\//i.test(article.url) ? `<span>·</span><a href="${escapeHtml(article.url)}" target="_blank" rel="noopener noreferrer" class="text-blue-600 font-semibold hover:underline">Source ↗</a>` : ''}
             </div>
 
             <h1 data-annotatable="true" data-article-id="${article.id}" data-block-key="title" class="text-xl sm:text-2xl font-bold text-slate-900 leading-snug ${article.tab === 'tech' && article.titleKo ? 'mb-1.5' : 'mb-5'}">${renderAnnotatedText(article.title, article.id, 'title')}</h1>
@@ -1965,7 +1965,7 @@ create policy "Allow anon all" on public.news_app_state
               <p data-annotatable="true" data-article-id="${article.id}" data-block-key="pmPoint" class="text-sm sm:text-[15px] font-medium text-slate-900 leading-relaxed">${renderAnnotatedText(article.pmPoint, article.id, 'pmPoint')}</p>
               <div class="mt-3.5 pt-3 border-t border-slate-200/70 flex justify-start">
                 <button id="openDiscussBtn" type="button" data-discuss-article="${article.id}" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full bg-slate-900 hover:bg-slate-800 text-white text-xs font-semibold transition shadow-sm">
-                  <span>💬 이 항목으로 대화</span>
+                  <span>💬 Discuss</span>
                 </button>
               </div>
             </div>
@@ -2085,10 +2085,10 @@ create policy "Allow anon all" on public.news_app_state
 
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-5">
           <div class="inline-flex flex-wrap rounded-xl bg-slate-100 p-1 self-start gap-0.5 border border-slate-200">
-            <button type="button" data-notes-filter="all" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${uiState.notesFilter === 'all' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'}">전체 (${totalCount})</button>
-            <button type="button" data-notes-filter="memo" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${uiState.notesFilter === 'memo' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'}">메모 (${memos.length})</button>
-            <button type="button" data-notes-filter="translation" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${uiState.notesFilter === 'translation' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'}">내 번역 (${translationsList.length})</button>
-            <button type="button" data-notes-filter="discussion" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${uiState.notesFilter === 'discussion' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'}">토론 (${discussions.length})</button>
+            <button type="button" data-notes-filter="all" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${uiState.notesFilter === 'all' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'}">All (${totalCount})</button>
+            <button type="button" data-notes-filter="memo" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${uiState.notesFilter === 'memo' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'}">Memos (${memos.length})</button>
+            <button type="button" data-notes-filter="translation" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${uiState.notesFilter === 'translation' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'}">Translations (${translationsList.length})</button>
+            <button type="button" data-notes-filter="discussion" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition ${uiState.notesFilter === 'discussion' ? 'bg-white text-slate-900 shadow-sm' : 'text-slate-600'}">Chats (${discussions.length})</button>
           </div>
           <input id="notesSearchInput" type="text" value="${escapeHtml(uiState.notesSearch)}" placeholder="내 메모, 내 번역, 토론 검색..." class="w-full sm:w-64 text-sm bg-white border border-slate-200 rounded-xl px-3.5 py-2 focus:outline-none focus:border-slate-400" />
         </div>
@@ -2114,7 +2114,7 @@ create policy "Allow anon all" on public.news_app_state
                     <h3 class="text-base sm:text-lg font-bold text-slate-900 leading-snug">${escapeHtml(primaryTitle)}</h3>
                     ${subTitle ? `<p class="text-xs sm:text-sm text-slate-500 mt-0.5">${escapeHtml(subTitle)}</p>` : ''}
                     <button type="button" data-open-article="${g.articleId}" class="mt-2 inline-flex items-center gap-1 text-xs font-semibold text-blue-600 hover:underline">
-                      <span>기사 보기 →</span>
+                      <span>Open Article →</span>
                     </button>
                   </div>
 
@@ -2150,14 +2150,14 @@ create policy "Allow anon all" on public.news_app_state
                                 <span class="font-semibold text-slate-700">토론 · 메시지 ${msgs.length}개</span>
                                 <span>${formatDateTime(d.updatedAt)}</span>
                               </div>
-                              <button type="button" data-delete-discussion="${d.id}" class="text-rose-500 hover:underline text-xs">삭제</button>
+                              <button type="button" data-delete-discussion="${d.id}" class="text-rose-500 hover:underline text-xs">Delete</button>
                             </div>
                             ${(d.pmPoint || g.pmPoint) ? `
                               <div class="rounded-xl bg-blue-50 border border-blue-100 px-3.5 py-2.5">
                                 <div class="flex items-center justify-between gap-2">
                                   <button type="button" data-toggle-note-pm="notePm_${d.id}" class="w-full flex items-center justify-between gap-2 text-left">
-                                    <span class="text-[11px] font-bold text-teal-800">💡 PM 포인트</span>
-                                    <span data-toggle-note-pm-label="notePm_${d.id}" class="text-[11px] font-semibold text-blue-700 px-1.5 py-0.5 rounded">접기 ▴</span>
+                                    <span class="text-[11px] font-bold text-teal-800">💡 PM Insight</span>
+                                    <span data-toggle-note-pm-label="notePm_${d.id}" class="text-[11px] font-semibold text-blue-700 px-1.5 py-0.5 rounded">Hide ▴</span>
                                   </button>
                                 </div>
                                 <div id="notePm_${d.id}" data-annotatable="true" data-article-id="${g.articleId}" data-block-key="disc_pm_${d.id}" class="mt-1.5 text-xs sm:text-sm text-slate-800 leading-relaxed">
@@ -2174,13 +2174,13 @@ create policy "Allow anon all" on public.news_app_state
                               </div>
                               <div>
                                 <button type="button" data-toggle-disc-more="discMore_${d.id}" data-more-count="${hiddenMsgs.length}" class="px-3 py-1.5 rounded-lg border border-slate-200 bg-slate-50 hover:bg-slate-100 text-xs font-semibold text-slate-700 transition">
-                                  나머지 대화 ${hiddenMsgs.length}개 더보기 ▾
+                                  Show ${hiddenMsgs.length} more ▾
                                 </button>
                               </div>
                             ` : ''}
                             <div>
                               <button type="button" data-continue-discussion="${d.id}" class="text-xs font-semibold text-blue-600 hover:underline">
-                                토론 이어서 하기 →
+                                Continue Chat →
                               </button>
                             </div>
                           </div>
@@ -2211,8 +2211,8 @@ create policy "Allow anon all" on public.news_app_state
                               <span>${formatDateTime(m.updatedAt)}</span>
                             </div>
                             <div class="flex items-center gap-2">
-                              <button type="button" data-jump-article-ann="${g.articleId}::${m.id}" class="px-3 py-1 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700">수정</button>
-                              <button type="button" data-delete-note-memo="${m.id}" class="text-xs text-rose-500 hover:underline">삭제</button>
+                              <button type="button" data-jump-article-ann="${g.articleId}::${m.id}" class="px-3 py-1 rounded-full border border-slate-200 bg-white hover:bg-slate-50 text-xs font-semibold text-slate-700">Edit</button>
+                              <button type="button" data-delete-note-memo="${m.id}" class="text-xs text-rose-500 hover:underline">Delete</button>
                             </div>
                           </div>
                           <div data-jump-article-ann="${g.articleId}::${m.id}" class="cursor-pointer space-y-2">
@@ -2691,7 +2691,7 @@ create policy "Allow anon all" on public.news_app_state
             if (pmEl && pmEl.classList.contains('hidden')) {
               pmEl.classList.remove('hidden');
               const pmLabel = document.querySelector(`[data-toggle-note-pm-label="notePm_${discId}"]`);
-              if (pmLabel) pmLabel.textContent = '접기 ▴';
+              if (pmLabel) pmLabel.textContent = 'Hide ▴';
             }
           } else if (parts.length >= 3) {
             const discId = parts.slice(1, -1).join('_');
@@ -2699,7 +2699,7 @@ create policy "Allow anon all" on public.news_app_state
             if (moreEl && moreEl.classList.contains('hidden')) {
               moreEl.classList.remove('hidden');
               const toggleBtn = document.querySelector(`[data-toggle-disc-more="discMore_${discId}"]`);
-              if (toggleBtn) toggleBtn.textContent = '대화 접기 ▴';
+              if (toggleBtn) toggleBtn.textContent = 'Collapse ▴';
             }
           }
           const el = document.querySelector(`[data-ann-id="${annId}"]`);
@@ -2758,18 +2758,18 @@ create policy "Allow anon all" on public.news_app_state
           </div>
           <div class="flex items-center gap-1.5 shrink-0">
             <button id="openAiSettingFromDiscussBtn" type="button" class="px-2 py-0.5 rounded-md border text-[11px] font-semibold transition ${hasAiKey ? 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100' : 'border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100'}">
-              ${hasAiKey ? '🤖 Gemini' : '⚙️ AI 키 설정'}
+              ${hasAiKey ? '🤖 Gemini' : '⚙️ AI Key'}
             </button>
             <button id="toggleDiscussPmBtn" type="button" class="px-2 py-0.5 rounded-md border border-slate-200 bg-white hover:bg-slate-100 text-[11px] font-semibold text-slate-700">
-              PM 포인트 ▴
+              PM Insight ▴
             </button>
           </div>
         </div>
         <div id="discussPmBody" class="space-y-2">
           <div><strong class="text-teal-800">PM 포인트:</strong> ${escapeHtml(article.pmPoint)}</div>
           <div class="flex items-center justify-between gap-2 pt-0.5">
-            <button id="copyStarterBtn" type="button" data-starter="${escapeHtml(starterSentence)}" class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-[11px] font-semibold text-slate-700">문장 복사</button>
-            <button id="clearDiscussBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-medium text-rose-600 hover:bg-rose-50">대화 지우기</button>
+            <button id="copyStarterBtn" type="button" data-starter="${escapeHtml(starterSentence)}" class="px-2.5 py-1 rounded-lg border border-slate-200 bg-white hover:bg-slate-100 text-[11px] font-semibold text-slate-700">Copy Prompt</button>
+            <button id="clearDiscussBtn" type="button" class="px-2.5 py-1 rounded-lg text-[11px] font-medium text-rose-600 hover:bg-rose-50">Clear Chat</button>
           </div>
         </div>
       `;
@@ -3527,7 +3527,7 @@ create policy "Allow anon all" on public.news_app_state
         const aiBtn = document.getElementById('openAiSettingFromDiscussBtn');
         if (aiBtn) {
           const hasAiKey = !!(getCloudConfig().geminiKey || '').trim();
-          aiBtn.textContent = hasAiKey ? '🤖 Gemini' : '⚙️ AI 키 설정';
+          aiBtn.textContent = hasAiKey ? '🤖 Gemini' : '⚙️ AI Key';
           aiBtn.className = `px-2 py-0.5 rounded-md border text-[11px] font-semibold transition ${hasAiKey ? 'border-emerald-200 bg-emerald-50 text-emerald-700 hover:bg-emerald-100' : 'border-amber-200 bg-amber-50 text-amber-800 hover:bg-amber-100'}`;
         }
       }
@@ -3870,7 +3870,7 @@ create policy "Allow anon all" on public.news_app_state
         if (targetEl) {
           const isHidden = targetEl.classList.toggle('hidden');
           const labelEl = toggleNotePmBtn.querySelector(`[data-toggle-note-pm-label="${targetId}"]`);
-          if (labelEl) labelEl.textContent = isHidden ? '펼치기 ▾' : '접기 ▴';
+          if (labelEl) labelEl.textContent = isHidden ? 'Show ▾' : 'Hide ▴';
         }
         return;
       }
@@ -3882,7 +3882,7 @@ create policy "Allow anon all" on public.news_app_state
         if (targetEl) {
           const isHidden = targetEl.classList.toggle('hidden');
           const cnt = toggleMoreBtn.dataset.moreCount || '';
-          toggleMoreBtn.textContent = isHidden ? `나머지 대화 ${cnt}개 더보기 ▾` : '대화 접기 ▴';
+          toggleMoreBtn.textContent = isHidden ? `Show ${cnt} more ▾` : 'Collapse ▴';
         }
         return;
       }
@@ -4000,7 +4000,7 @@ create policy "Allow anon all" on public.news_app_state
         const pmBody = document.getElementById('discussPmBody');
         if (pmBody) {
           const isHidden = pmBody.classList.toggle('hidden');
-          togglePmBtn.textContent = isHidden ? 'PM 포인트 ▾' : 'PM 포인트 ▴';
+          togglePmBtn.textContent = isHidden ? 'PM Insight ▾' : 'PM Insight ▴';
         }
         return;
       }
@@ -4012,8 +4012,8 @@ create policy "Allow anon all" on public.news_app_state
         } else {
           fallbackCopy(txt);
         }
-        copyBtn.textContent = '복사됨 ✓';
-        setTimeout(() => { copyBtn.textContent = '문장 복사'; }, 1800);
+        copyBtn.textContent = 'Copied ✓';
+        setTimeout(() => { copyBtn.textContent = 'Copy Prompt'; }, 1800);
         return;
       }
       if (e.target.closest('#clearDiscussBtn')) {
@@ -4398,8 +4398,8 @@ create policy "Allow anon all" on public.news_app_state
       if (!modal || !box || !btn) return;
       const expanded = box.classList.toggle('discuss-expanded');
       modal.classList.toggle('discuss-modal-expanded', expanded);
-      btn.textContent = expanded ? '⤡ 축소' : '⤢ 확대';
-      btn.title = expanded ? '기본 크기로 축소' : '전체 화면으로 보기';
+      btn.textContent = expanded ? '⤡ Collapse' : '⤢ Expand';
+      btn.title = expanded ? 'Restore default size' : 'Expand to full screen';
     });
     function closeDiscussModal(fromPopState = false) {
       if (!fromPopState) {
@@ -4511,7 +4511,7 @@ create policy "Allow anon all" on public.news_app_state
         uiState.discussStreaming = false;
         const replyText = result.usedApi
           ? result.text
-          : `${result.text}\n\n(※ 실제 AI 답변을 받으려면 상단 "⚙️ AI 키 설정"에서 Gemini API 키를 입력해 주세요.)`;
+          : `${result.text}\n\n(※ 실제 AI 답변을 받으려면 상단 "⚙️ AI Key"에서 Gemini API 키를 입력해 주세요.)`;
         if (streamingMsgIdx >= 0) {
           uiState.discussDraftMessages[streamingMsgIdx].text = replyText;
         } else {
@@ -4525,7 +4525,7 @@ create policy "Allow anon all" on public.news_app_state
         uiState.discussStreaming = false;
         uiState.discussDraftMessages.push({
           role: 'ai',
-          text: `⚠️ Gemini AI 호출에 실패했습니다: ${err.message}\n\n상단 "⚙️ AI 키 설정"에서 API 키와 모델을 확인해 주세요.`
+          text: `⚠️ Gemini AI 호출에 실패했습니다: ${err.message}\n\n상단 "⚙️ AI Key"에서 API 키와 모델을 확인해 주세요.`
         });
         renderDiscussMessages();
         showToast('AI 호출 오류가 발생했습니다.');
