@@ -1,7 +1,307 @@
 {
-  "updatedAt": "2026-12-21T19:37:02.141Z",
-  "date": "2026-12-22",
+  "updatedAt": "2026-12-22T19:43:59.490Z",
+  "date": "2026-12-23",
   "articles": [
+    {
+      "id": "mk-20261223-01",
+      "tab": "mk",
+      "section": "종합",
+      "source": "매일경제",
+      "date": "2026-12-23",
+      "url": "https://www.mk.co.kr/news/society/12240809",
+      "title": "[속보] 기상청 “충남 서천 동쪽 지진 규모 3.6으로 하향조정”",
+      "summary": "기상청이 충남 서천에서 발생한 지진의 규모를 당초 4.2에서 3.6으로 하향 조정했습니다. 이로 인해 전국 10개 시도에서 흔들림이 감지되어 긴급재난문자가 발송되었습니다.",
+      "paragraphs": [
+        "기상청은 22일 자정을 앞두고 충남 서천 동쪽 지역에서 발생한 지진의 초기 규모를 4.2의 긴급재난문자로 발송했으나 정밀 분석 후 규모 3.6으로 하향 조정했습니다.",
+        "이번 지진으로 인해 충남을 비롯해 전국 10개 시도에서 실제 흔들림이 감지되어 다수의 시민들이 불안감을 겪고 대피 소동이 벌어졌습니다.",
+        "초기 자동 분석 시스템의 측정 오차로 인해 발생한 이번 하향 조정은 신속성과 정확성 사이의 트레이드오프를 보여주는 사례입니다."
+      ],
+      "pmPoint": "초기 지진 관측 시 자동 분석 알고리즘의 오차로 인해 긴급재난문자 발급 규모가 하향 조정되면서 대국민 혼선과 불안감이 동시에 가중되는 운영 병목이 나타나고 있습니다. PM 관점의 점검 포인트는 ① 초기 계기 데이터 수신 즉시 대시보드 화면에 신뢰도 등급과 불확실성 범위를 실시간 시각화하는 모니터링 UX, ② 센서 노이즈 필터링 지연 최소화와 오발송에 따른 피로도 및 인명 안전 골든타임 사수를 동시에 통제하는 핵심 KPI 및 가드레일 지표, ③ 긴급 방송 연동 시 오작동 엣지 케이스를 방어하기 위한 단계별 승인 및 장애 복구 아키텍처 설계입니다. 현재는 광역 단위 재난 알림 자동 발송과 수동 검증 프로세스의 이원화가 즉시 프로덕션 적용 범위이며, 인공지능 기반 실시간 진앙지 및 규모 초정밀 예측은 오탐지 리스크 제어가 완벽히 검증되기 전까지 초기 제한 검증 단계로 구분해야 합니다.",
+      "pmCategory": "AI 제품·에이전트",
+      "updatedAt": 1797968535320
+    },
+    {
+      "id": "mk-20261223-02",
+      "tab": "mk",
+      "section": "종합",
+      "source": "매일경제",
+      "date": "2026-12-23",
+      "url": "https://www.mk.co.kr/news/society/12240808",
+      "title": "[속보] 서울대 학생총회서 대법원장 탄핵소추 규탄 결의안 가결",
+      "summary": "서울대 학생총회에서 대법원장 탄핵소추를 규탄하는 결의안이 가결되었습니다. 학내 구성원들의 정치적 의사 표현과 관련된 안건이 학생총회를 통과했습니다.",
+      "paragraphs": [
+        "서울대학교 학생들은 전체학생총회를 소집하여 국회의 조희대 대법원장 탄핵소추를 규탄하는 안건을 상정하고 논의를 진행했습니다.",
+        "학내 구성원들의 열띤 토론과 투표를 거쳐 해당 규탄 결의안이 최종 가결되며 대학 사회 내 현안에 대한 목소리가 표출되었습니다.",
+        "이번 학생총회 가결은 주요 대학들의 연이은 학내 의사결정 흐름과 맞물려 사회적 주목을 받고 있습니다."
+      ],
+      "pmPoint": "대학생 총회의 안건 상정 및 투표 과정에서 대규모 동시 접속과 현장 의사결정 마찰로 인해 정족수 충족 여부 확인과 투표 무결성 검증 병목이 동시에 나타나고 있습니다. PM 관점의 점검 포인트는 ① 모바일 웹 환경에서 실시간 참석자 인증과 안건별 찬반 투표를 직관적으로 처리하는 온보딩 UX, ② 초당 거래 처리량 보장과 투표 데이터 변조 방지를 위한 블록체인 기반 데이터 흐름 및 투표 참여율 KPI와 중복 투표 방지 가드레일, ③ 분산 환경에서의 서버 부하 분산 및 권한별 감사 로그로 부정 투표 엣지 케이스를 차단하는 거버넌스 설계입니다. 현재는 학내 구성원 인증 기반 온라인 투표 집계와 결과 대시보드가 즉시 프로덕션 적용 범위이며, 전면적인 전자 의결 법적 구속력 확보는 보안 인증 체계가 정립되기 전까지 초기 제한 검증 단계로 구분해야 합니다.",
+      "pmCategory": "플랫폼·생태계",
+      "updatedAt": 1797968535320
+    },
+    {
+      "id": "mk-20261223-03",
+      "tab": "mk",
+      "section": "종합",
+      "source": "매일경제",
+      "date": "2026-12-23",
+      "url": "https://www.mk.co.kr/news/society/12240807",
+      "title": "[속보] 서울대·서강대도 대법원장 탄핵소추 규탄 결의…이대·경희대도 가세",
+      "summary": "서울대와 서강대 학생총회에서 대법원장 탄핵소추 규탄 결의안이 각각 95.9%와 91%의 압도적인 찬성으로 가결되었습니다. 이대와 경희대 등 다른 대학들도 정족수를 충족하며 동참했습니다.",
+      "paragraphs": [
+        "고려대와 연세대에 이어 서울대와 서강대에서도 전체학생총회가 개최되어 국회의 조희대 대법원장 탄핵소추를 규탄하는 결의안이 높은 찬성률로 통과되었습니다.",
+        "서울대는 95.9%, 서강대는 91%의 찬성률을 기록했으며 이화여대와 경희대 등 주요 대학들 역시 자정 무렵 정족수를 극적으로 충족했습니다.",
+        "이처럼 전국 주요 대학가로 확산되는 학생총회와 규탄 결의는 학계 전반의 연대 움직임으로 이어지고 있습니다."
+      ],
+      "pmPoint": "다수 대학에서 동시에 비대면 및 대면 혼합 형태의 학생총회가 개최되면서 서버 트래픽 폭증과 실시간 정족수 집계 지연으로 인한 의사결정 마찰이 발생하고 있습니다. PM 관점의 점검 포인트는 ① 실시간 투표 현황과 정족수 달성률을 시각적으로 명확히 노출하는 대시보드 화면 및 접속 에러 발생 시 자동 재시도 워크플로우 UX, ② 동시 접속자 급증에 대비한 탄력적 아키텍처와 투표 참여율 및 시스템 응답 속도 KPI 및 과부하 방지 가드레일, ③ 학번 인증 기반 권한 제어와 투표 결과의 위변조를 원천 차단하는 보안 및 감사 로그 거버넌스 설계입니다. 현재는 분산 대학별 투표 현황 집계와 결과 리포트 자동 생성 기능이 즉시 프로덕션 적용 범위이며, 다대학 연합 중앙 통합 투표 시스템 구축은 각 대학별 학사 DB 연동 표준화가 완료되기 전까지 초기 제한 검증 단계로 구분해야 합니다.",
+      "pmCategory": "플랫폼·생태계",
+      "updatedAt": 1797968535320
+    },
+    {
+      "id": "mk-20261223-04",
+      "tab": "mk",
+      "section": "종합",
+      "source": "매일경제",
+      "date": "2026-12-23",
+      "url": "https://www.mk.co.kr/news/world/12240786",
+      "title": "美, 동맹국에 '국방기술 이전' 장벽 낮춘다 … 한국도 포함",
+      "summary": "미국 국무부가 한국을 포함한 주요 동맹국과 안보 협력국을 대상으로 국방 기술 이전 규제를 완화합니다. 이는 국방교역통제국 홈페이지에 공개된 국제무기규정 개정을 통해 이루어졌습니다.",
+      "paragraphs": [
+        "미국 국무부는 21일 홈페이지를 통해 한국을 포함한 주요 우방국에 대한 국방 기술 이전 장벽을 낮추는 국제무기규정 개정안을 공개했습니다.",
+        "이번 규제 완화 조치는 동맹국과의 방산 협력을 강화하고 첨단 국방 기술의 공유 및 공동 개발을 촉진하기 위한 전략적 결정입니다.",
+        "한국은 이번 조치로 인해 미국과의 국방 R&D 및 방산 교역에서 보다 원활한 기술 협력 기반을 확보하게 되었습니다."
+      ],
+      "pmPoint": "국방 기술 이전 규제 완화에 따라 방산 기업들의 기술 도입 절차와 승인 워크플로우에서 복잡한 컴플라이언스 검증 병목이 동시에 나타나고 있습니다. PM 관점의 점검 포인트는 ① 방산 기술 라이선스 신청부터 승인까지의 단계를 시각화하고 필수 문서 누락을 실시간 안내하는 온보딩 UX, ② 데이터 전송 암호화 아키텍처와 기술 이전 승인 소요 시간 단축 KPI 및 보안 유출 방지 가드레일, ③ 엄격한 사용자 권한 분리와 접근 로그 추적으로 규정 위반 엣지 케이스를 차단하는 거버넌스 설계입니다. 현재는 규제 완화 대상 기술 목록 조회 및 사전 적격성 검토 대시보드가 즉시 프로덕션 적용 범위이며, 실시간 민감 국방 기술 자산의 완전 자동 이전 및 클라우드 공유는 국가 간 보안 프로토콜 합의가 완벽히 정립되기 전까지 초기 제한 검증 단계로 구분해야 합니다.",
+      "pmCategory": "신뢰·안전·규제",
+      "updatedAt": 1797968535320
+    },
+    {
+      "id": "mk-20261223-05",
+      "tab": "mk",
+      "section": "경제·AI",
+      "source": "매일경제",
+      "date": "2026-12-23",
+      "url": "https://www.mk.co.kr/news/business/12240747",
+      "title": "美, 한국 등 동맹국에 방산 기술이전 문턱 낮춘다…내년 2월 시행",
+      "summary": "미국 국무부가 국제무기거래규정(ITAR)을 개정하여 한국 등 동맹국에 대한 방산 기술이전 및 사전 승인 면제 대상 부품을 확대합니다. 이에 따라 국내 방산 기업 및 인수 자산의 수혜와 글로벌 공급망 협력 강화가 기대됩니다.",
+      "paragraphs": [
+        "미국 국무부가 한국을 포함한 주요 동맹국에 대한 방산 수출 규제를 완화하는 국제무기거래규정 개정을 추진합니다.",
+        "이번 개정으로 미국산 부품이 포함된 방산 물자의 사전 승인 면제 대상이 대폭 확대될 예정입니다.",
+        "국내 조선 및 방산 기업들의 글로벌 수주 경쟁력 제고와 함께 현지 자산 활용도 다각화될 전망입니다."
+      ],
+      "pmPoint": "미국 국무부의 국제무기거래규정 개정으로 한국 등 동맹국 대상 방산 기술이전 및 사전 승인 면제 부품 범위가 확대되면서, 국내 방산·조선 생태계의 글로벌 공급망 진입 마찰이 크게 해소되고 있습니다. PM 관점의 점검 포인트는 ① 해외 파트너사와의 공동 개발 워크플로우 내 실시간 규제 준수 여부를 검증하는 온보딩 UX, ② 부품 조달 리드타임 단축 및 수출 허가 승인율 핵심 KPI와 규정 위반 방지 가드레일, ③ 다국적 협업 프로젝트 간 엄격한 보안 등급 관리와 감사 로그를 보장하는 권한·거버넌스 설계입니다. 현재는 주요 동맹국 간 표준화된 부품 거래 프로세스 자동화가 즉시 프로덕션 적용 범위이며, 민감 군사 기술의 전면 개방형 플랫폼 연동은 각국 법적 승인 체계가 완비되기 전까지 초기 제한 검증 단계로 구분해야 합니다.",
+      "pmCategory": "신뢰·안전·규제",
+      "updatedAt": 1797968574662
+    },
+    {
+      "id": "mk-20261223-06",
+      "tab": "mk",
+      "section": "경제·AI",
+      "source": "매일경제",
+      "date": "2026-12-23",
+      "url": "https://www.mk.co.kr/news/economy/12240680",
+      "title": "\"석유 최고가격 할수만 있다면 빨리 종료할 것\"",
+      "summary": "김정관 산업통상부 장관이 중동전쟁 발발 이후 시행 중인 석유 최고가격제를 시장 상황이 허락하는 대로 조기 종료하겠다는 입장을 밝혔습니다. 민생 안정을 위해 도입되었으나 시장 왜곡 우려에 따라 출구 전략을 모색하고 있습니다.",
+      "paragraphs": [
+        "산업통상자원부가 중동전쟁 여파로 도입한 석유 최고가격제의 조기 종료 가능성을 공식 언급했습니다.",
+        "초기 민생 안정을 위해 불가피하게 시행되었으나, 장기화될 경우 시장 기능 저해 및 수급 왜곡 우려가 제기되어 왔습니다.",
+        "정부는 유가 변동성 모니터링을 강화하며 가격 통제 해제를 위한 단계적 출구 전략을 검토 중입니다."
+      ],
+      "pmPoint": "중동전쟁 발발 이후 시행된 석유 최고가격제의 조기 종료 검토가 시작되면서, 물가 안정이라는 정책 목적과 시장 자율 가격 기능 회복 사이의 트레이드오프 조정이 시급해졌습니다. PM 관점의 점검 포인트는 ① 가격 규제 해제 시 주유소 및 유통 파트너사의 가격 입력 UI 변경과 실시간 가격 변동 안내 온보딩 워크플로우, ② 에너지 수급 안정성 지표 및 가격 급등 가드레일 설정, ③ 원가 변동 폭과 소비자 부담 한도를 제어하는 과금 정책 및 예외 상황 비상 복구 설계입니다. 현재는 정유·유통사 간 표준 가격 데이터 연동 및 모니터링 대시보드가 즉시 프로덕션 적용 범위이며, 수급 불안정에 대응한 완전 자율 시장 가격 조정 메커니즘은 가격 변동성 완충 장치가 확립될 때까지 초기 제한 검증 단계로 구분해야 합니다.",
+      "pmCategory": "성장·지표",
+      "updatedAt": 1797968574662
+    },
+    {
+      "id": "mk-20261223-07",
+      "tab": "mk",
+      "section": "경제·AI",
+      "source": "매일경제",
+      "date": "2026-12-23",
+      "url": "https://www.mk.co.kr/news/economy/12240627",
+      "title": "반도체로 번 돈, 50조 풀어 양극화 해소",
+      "summary": "반도체 초호황에 힘입어 강력한 경제 성장을 이룬 정부가 내년에는 50조 원 규모의 재정을 투입해 양극화 해소에 나섭니다. AI 등 핵심 미래 산업 육성을 지속하는 동시에 성장의 온기가 민생 전반으로 확산되도록 역량을 집중합니다.",
+      "paragraphs": [
+        "올해 반도체 산업의 초호황으로 탄탄한 경제 성장을 달성한 정부가 내년도 경제 정책의 최우선 과제로 K양극화 해소를 설정했습니다.",
+        "인공지능 등 미래 먹거리 산업에 대한 전략적 투자는 흔들림 없이 이어갈 방침입니다.",
+        "확보된 재정을 바탕으로 취약계층 지원과 지역 경제 활성화 등 성장의 과실을 나누는 분배 정책을 대폭 강화합니다."
+      ],
+      "pmPoint": "반도체 초호황에 따른 재정 여력을 활용해 50조 원 규모의 자금을 양극화 해소와 AI 핵심 산업 육성에 동시 투입하면서, 정책 집행 속도와 수혜 대상 타겟팅 정밀도의 균형이 핵심 과제로 부각되고 있습니다. PM 관점의 점검 포인트는 ① 지원금 신청 및 대상자 자격 검증 과정의 마찰을 줄이는 디지털 온보딩 UX와 간소화된 제출 워크플로우, ② 재정 집행률 및 취약계층 체감 수혜 지표와 예산 누수 방지 가드레일, ③ 대규모 자금 흐름의 투명성을 확보하는 블록체인 기반 감사 로그 및 권한 거버넌스 설계입니다. 현재는 정형화된 취약계층 대상 바우처 지급 시스템과 정책 효과 대시보드가 즉시 프로덕션 적용 범위이며, AI 기반 맞춤형 복지 자동 매칭의 완전 자율 실행은 오배정 리스크 검증이 완료되기 전까지 초기 제한 검증 단계로 구분해야 합니다.",
+      "pmCategory": "성장·지표",
+      "updatedAt": 1797968574662
+    },
+    {
+      "id": "mk-20261223-08",
+      "tab": "mk",
+      "section": "경제·AI",
+      "source": "매일경제",
+      "date": "2026-12-23",
+      "url": "https://www.mk.co.kr/news/economy/12240626",
+      "title": "[포토] 2026년을 빛낸 금융인들",
+      "summary": "2026년을 빛낸 금융인들의 활약상을 담은 포토 뉴스 섹션입니다.",
+      "paragraphs": [
+        "한 해 동안 국내 금융 산업의 혁신과 성장을 이끈 주역들의 모습이 포착되었습니다.",
+        "급변하는 글로벌 금융 환경 속에서 탁월한 리더십을 발휘한 금융인들의 공로를 기립니다.",
+        "시상식 현장 및 주요 금융 리더들의 기념 촬영 순간이 생생하게 기록되었습니다."
+      ],
+      "pmPoint": "2026년을 빛낸 금융인 포토 뉴스 발행과 관련하여, 시각적 콘텐츠 아카이빙과 사용자 참여형 이벤트 페이지의 운영 효율화가 요구됩니다. PM 관점의 점검 포인트는 ① 고해상도 인물 사진 로딩 속도 최적화 및 모바일 무한 스크롤 UX 워크플로우, ② 페이지뷰 및 체류 시간 지표와 서버 트래픽 폭주 방지 가드레일, ③ 콘텐츠 무단 도용 방지를 위한 저작권 보호 및 관리자 권한 거버넌스 설계입니다. 현재는 정적 이미지 렌더링 및 소셜 공유 기능은 즉시 프로덕션 적용 범위이며, AI 기반 인물 자동 태깅 및 실시간 반응형 인터랙션은 초기 검증 단계로 구분해야 합니다.",
+      "pmCategory": "사용자·UX",
+      "updatedAt": 1797968574662
+    },
+    {
+      "id": "tech-20261223-01",
+      "tab": "tech",
+      "section": "AI & Startups",
+      "source": "TechCrunch",
+      "date": "2026-12-23",
+      "url": "https://techcrunch.com/2026/12/22/uber-and-weride-expand-self-driving-vehicle-partnership-to-london/",
+      "title": "Uber and WeRide expand self-driving vehicle partnership to London",
+      "titleKo": "우버와 위라이드, 런던으로 자율주행 차량 파트너십 확대",
+      "cefr": "B2",
+      "summaryEn": "Uber and WeRide are expanding their autonomous vehicle partnership, bringing WeRide's GXR self-driving cars to the streets of London in the upcoming weeks. This move marks another milestone in the commercial deployment of robotaxis in major urban centers.",
+      "summaryKo": "우버와 위라이드가 자율주행 차량 파트너십을 확대하여 수주 내로 위라이드의 GXR 자율주행차를 런던 시내에 도입할 예정이다. 이번 조치는 주요 도심에서 로보택시의 상용화 배치를 위한 또 하나의 중요한 이정표가 된다.",
+      "paragraphsEn": [
+        "Uber and autonomous vehicle company WeRide are significantly scaling up their ongoing partnership by introducing self-driving technology to a major European market. Starting in the coming weeks, WeRide's GXR autonomous vehicles will begin operating on London streets through the Uber platform. This expansion demonstrates the growing confidence of mobility giants in mature autonomous systems.",
+        "Bringing robotaxis to a complex metropolitan area like London introduces severe regulatory, routing, and operational challenges compared to smaller testbed cities. WeRide's GXR models have been rigorously tested across various global markets to ensure compliance with local transportation standards. By leveraging Uber's massive existing user base, the partnership aims to lower the barrier to entry for everyday riders wanting to experience autonomous transit.",
+        "Industry analysts view this London rollout as a critical test for international robotaxi expansion under strict European traffic laws. Safety drivers or remote monitoring systems will likely play a transitional role as operations scale up to meet peak commuting demands. If successful, this deployment could accelerate regulatory approvals for driverless fleets across other densely populated European capitals."
+      ],
+      "paragraphsKo": [
+        "우버와 자율주행 기업 위라이드는 주요 유럽 시장에 자율주행 기술을 도입함으로써 기존 파트너십을 대폭 확대하고 있다. 다가오는 몇 주 내로 위라이드의 GXR 자율주행 차량이 우버 플랫폼을 통해 런던 시내에서 운행을 시작할 예정이다. 이번 확장은 성숙한 자율주행 시스템에 대한 모빌리티 거인들의 신뢰가 커지고 있음을 보여준다.",
+        "런던과 같은 복잡한 대도시 지역에 로보택시를 도입하는 것은 소규모 테스트베드 도시에 비해 엄격한 규제, 경로 설정 및 운영상의 과제를 안겨준다. 위라이드의 GXR 모델은 현지 교통 표준 준수를 보장하기 위해 다양한 글로벌 시장에서 엄격한 테스트를 거쳤다. 우버의 거대한 기존 사용자 기반을 활용함으로써, 이번 파트너십은 자율주행 대중교통을 경험하고자 하는 일반 승객들의 진입 장벽을 낮추는 것을 목표로 한다.",
+        "업계 분석가들은 이번 런던 출시를 엄격한 유럽 교통법규 하에서 이루어지는 국제 로보택시 확장의 중대한 시험대로 보고 있다. 최고 출퇴근 수요를 충족하기 위해 운영 규모가 커짐에 따라 안전 운전자나 원격 모니터링 시스템이 과도기적 역할을 할 것으로 보인다. 성공할 경우, 이번 배치는 인구밀도가 높은 다른 유럽 수도에서의 무인 차량 플릿에 대한 규제 승인을 가속화할 수 있다."
+      ],
+      "pmPoint": "우버가 위라이드의 GXR 자율주행차를 런던에 도입하며 도심 모빌리티 상용화를 추진하는 과정에서, 복잡한 도로 환경과 현지 규제를 극복하는 실시간 예외 상황 처리 UX가 핵심 병목으로 작용합니다. PM 관점의 점검 포인트는 ① 승객 탑승·하차 지점 지정, 경로 이탈 시 원격 지원 연동, 긴급 정차 비상 팝업을 포함하는 모바일 승차 앱 UI와 엣지 케이스 복구 흐름, ② 차량 가동률·평균 대기 시간·주행 안전성 지표와 클라우드-차량 간 통신 지연 시간 및 서버 비용 최적화, ③ 돌발 상황 시 원격 제어 권한 전환, 현지 교통 당국 감사 로그, 사고 책임 소재를 규정하는 거버넌스 프레임워크입니다. 현재는 정해진 노선과 제한된 구역 내 실증 테스트 및 보조 운전자 동승 형태의 상용 적용이 즉시 가능하며, 완전 무인 상태의 도심 전역 상용화는 각국 규제 기관의 승인과 정밀 지도 파이프라인 안정화가 선행되어야 합니다.",
+      "pmCategory": "AI 제품·에이전트",
+      "updatedAt": 1797968584446
+    },
+    {
+      "id": "tech-20261223-02",
+      "tab": "tech",
+      "section": "AI & Startups",
+      "source": "TechCrunch",
+      "date": "2026-12-23",
+      "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
+      "title": "Cognition brings its AI coding agent Devin to iPhone and iPad",
+      "titleKo": "코그니션, AI 코딩 에이전트 '데빈'을 아이폰과 아이패드로 출시",
+      "cefr": "B2",
+      "summaryEn": "Cognition has made its AI coding agent Devin accessible on iOS devices like the iPhone and iPad. Developers can now manage coding workflows, review pull requests, and approve code merges directly from mobile form factors.",
+      "summaryKo": "코그니션이 자사의 AI 코딩 에이전트 데빈을 아이폰 및 아이패드 같은 iOS 기기에서 사용할 수 있도록 출시했다. 개발자들은 이제 모바일 폼팩터를 통해 직접 코딩 워크플로우를 관리하고, 풀 리퀘스트를 검토하며, 코드 병합을 승인할 수 있다.",
+      "paragraphsEn": [
+        "Cognition is expanding the accessibility of its flagship AI software engineer, Devin, by introducing a mobile-friendly interface for iOS devices. Developers are no longer chained to their desktop IDEs when they need to delegate coding tasks, inspect ongoing builds, or handle urgent code reviews. This shift acknowledges the reality of modern software engineering, where decision-making and project management happen continuously on the move.",
+        "The mobile experience is specifically designed to handle high-level oversight rather than heavy code authoring on small screens. Users can review pull requests, monitor autonomous agent progress, and authorize final merges with a few taps. By bringing these orchestration capabilities to iPads and iPhones, Cognition bridges the gap between passive notifications and active engineering management.",
+        "As mobile AI coding agents become more prevalent, maintaining strict security guardrails and authentication protocols becomes paramount. Engineering teams must ensure that reviewing and merging code from mobile networks does not introduce vulnerabilities or bypass internal compliance checks. This release sets a new benchmark for how developer tools can integrate into agile workflows outside traditional desktop environments."
+      ],
+      "paragraphsKo": [
+        "코그니션은 iOS 기기를 위한 모바일 친화적 인터페이스를 도입함으로써 플래그십 AI 소프트웨어 엔지니어인 데빈의 접근성을 확대하고 있다. 개발자들은 이제 코딩 작업을 위임하거나, 진행 중인 빌드를 검토하거나, 긴급한 코드 리뷰를 처리할 때 데스크톱 IDE에 얽매일 필요가 없다. 이러한 변화는 의사결정과 프로젝트 관리가 이동 중에 끊임없이 일어나는 현대 소프트웨어 엔지니어링의 현실을 반영한다.",
+        "모바일 경험은 작은 화면에서 직접 코드를 작성하는 것보다 고수준의 감독을 처리하도록 특별히 설계되었다. 사용자는 몇 번의 탭만으로 풀 리퀘스트를 검토하고, 자율 에이전트의 진행 상황을 모니터링하며, 최종 병합을 승인할 수 있다. 이러한 오케스트레이션 기능을 아이패드와 아이폰에 도입함으로써, 코그니션은 수동적인 알림과 능동적인 엔지니어링 관리 사이의 간극을 메운다.",
+        "모바일 AI 코딩 에이전트가 더욱 보편화됨에 따라 엄격한 보안 가드레일과 인증 프로토콜을 유지하는 것이 가장 중요하다. 엔지니어링 팀은 모바일 네트워크를 통한 코드 검토 및 병합이 취약성을 유발하거나 내부 준법 검사를 우회하지 않도록 해야 한다. 이번 표시는 개발자 도구가 전통적인 데스크톱 환경 외의 애자일 워크플로우에 어떻게 통합될 수 있는지에 대한 새로운 기준을 세운다."
+      ],
+      "pmPoint": "데빈이 아이폰과 아이패드 등 모바일 환경으로 확장되면서, 작은 화면에서의 복잡한 코드 비교 및 승인 과정에서 발생하는 UI 마찰과 오조작 위험이 주요 과제로 대두됩니다. PM 관점의 점검 포인트는 ① 터치 인터페이스에서 Diff 가독성을 높인 모바일 코드 뷰어와 실수 방지를 위한 2단계 승인 UX 흐름, ② 모바일 네트워크 환경에서의 API 응답 지연 시간, LLM 토큰 처리 비용, 그리고 PR 처리 완료율 KPI, ③ 외부 기기 접속 시 강력한 2단계 인증 및 기업 시크릿 유출을 차단하는 모바일 권한 거버넌스입니다. 현재는 알림 수신, 상태 모니터링, 단순 승인 등의 관리형 작업이 즉시 상용 적용 가능한 수준이며, 모바일 환경에서의 본격적인 디버깅 및 복잡한 코드 수정은 추가적인 UX 검증이 필요합니다.",
+      "pmCategory": "AI 제품·에이전트",
+      "updatedAt": 1797968584446
+    },
+    {
+      "id": "tech-20261223-03",
+      "tab": "tech",
+      "section": "AI & Startups",
+      "source": "TechCrunch",
+      "date": "2026-12-23",
+      "url": "https://techcrunch.com/2026/12/22/ftc-sues-roblox-for-allegedly-deceiving-parents-about-child-safety/",
+      "title": "FTC sues Roblox for allegedly deceiving parents about child safety",
+      "titleKo": "FTC, 아동 안전 관련 부모를 기만한 혐의로 로블록스 제소",
+      "cefr": "B1",
+      "summaryEn": "The U.S. Federal Trade Commission has filed a lawsuit against Roblox in a federal court, alleging that the platform misled parents regarding child safety controls and protection from predators.",
+      "summaryKo": "미 연방거래위원회(FTC)가 아동 안전 통제 및 포식자 보호 기능과 관련해 부모를 기만한 혐의로 로블록스를 연방법원에 제소했습니다.",
+      "paragraphsEn": [
+        "The U.S. Federal Trade Commission recently filed a lawsuit against Roblox in a federal court located in Utah. The legal action centers on allegations that the popular gaming platform misled parents about how effectively they could prevent children from interacting with adult users.",
+        "According to the regulatory agency, the platform's parental control features were inadequate and fell short of advertised safety guarantees. This created a false sense of security for families relying on the system to safeguard young players online.",
+        "Industry analysts note that this high-profile case underscores growing regulatory scrutiny over child safety practices in digital spaces. Companies operating metaverses and multiplayer platforms face increasing pressure to enforce rigorous protection mechanisms."
+      ],
+      "paragraphsKo": [
+        "미 연방거래위원회(FTC)는 최근 유타주 연방법원에 로블록스를 상대로 소송을 제기했습니다. 이번 소송은 인기 게임 플랫폼인 로블록스가 어린이가 성인 사용자와 상호작용하는 것을 부모가 얼마나 효과적으로 차단할 수 있는지에 대해 부모들을 오인하게 만들었다는 의혹에 초점을 맞추고 있습니다.",
+        "규제 당국에 따르면, 해당 플랫폼의 자녀 보호 기능은 미흡했으며 광고된 안전 보장 수준에 미치지 못했습니다. 이로 인해 온라인상에서 어린 플레이어들을 보호하기 위해 시스템을 신뢰하는 가족들에게 그릇된 안정감을 심어주었습니다.",
+        "업계 전문가들은 이번 주요 사건이 디지털 공간에서의 아동 안전 관행에 대한 규제 당국의 감시가 강화되고 있음을 보여준다고 지적합니다. 메타버스 및 멀티플레이어 플랫폼을 운영하는 기업들은 엄격한 보호 메커니즘을 시행해야 한다는 압박에 직면해 있습니다."
+      ],
+      "pmPoint": "로블록스가 아동 안전 및 부모 통제 기능과 관련해 FTC로부터 제소당한 사태는 메타버스 플랫폼의 신뢰성과 투명성 부재가 법적 리스크로 직결됨을 보여줍니다. PM 관점의 점검 포인트는 ① 부모 통제 설정 및 성인 접촉 차단 기능의 활성화 여부를 명확히 시각화하여 정보 비대칭을 없애는 온보딩 UX와 안전 가시성 파이프라인, ② 아동 보호 조치 이행률뿐 아니라 미성년자 신고 대응 시간·오탐지율·규정 준수 비용을 함께 트래킹하는 신뢰 가드레일과 SLA, ③ 플랫폼 내 사용자 간 커뮤니케이션 제어 및 연령 인증 실패 시 즉각적인 계정 제한·에스컬레이션을 강제하는 예외 복구 거버넌스입니다. 현재는 핵심 소셜 및 결제 기능의 기본 차단 수준 강화가 즉시 상용 적용 가능한 영역이며, 전역 실시간 모더레이션과 고도화된 연령 검증 아키텍처 구축은 법적 검토를 전제한 단계적 도입으로 범위를 제한해야 합니다.",
+      "pmCategory": "신뢰·안전·규제",
+      "updatedAt": 1797968623837
+    },
+    {
+      "id": "tech-20261223-04",
+      "tab": "tech",
+      "section": "AI & Startups",
+      "source": "TechCrunch",
+      "date": "2026-12-23",
+      "url": "https://techcrunch.com/2026/12/22/have-your-muse-talk-to-my-muse-and-well-get-something-on-the-calendar/",
+      "title": "Have your Muse talk to my Muse, and we’ll get something on the calendar",
+      "titleKo": "당신의 AI와 친구의 AI가 대화하여 일정을 잡는 메타의 소셜 네트워킹 비전",
+      "cefr": "B2",
+      "summaryEn": "Meta is developing a vision for social networking where autonomous AI agents representing individuals communicate with each other to manage connections and schedule meetings. This concept shifts the social media paradigm from direct human-to-human interaction to agent-mediated coordination.",
+      "summaryKo": "메타는 개인을 대변하는 자율형 AI 에이전트들이 서로 소통하며 인맥을 관리하고 일정을 조율하는 소셜 네트워킹 비전을 개발하고 있습니다. 이 개념은 소셜 미디어의 패러다임을 직접적인 인간 간 상호작용에서 에이전트 중개형 조율로 전환합니다.",
+      "paragraphsEn": [
+        "Meta has outlined an ambitious future for social networking where users deploy personal AI agents, often referred to as muses, to interact with the digital avatars of friends and family. Instead of manually coordinating schedules or browsing feeds, individuals would delegate social maintenance tasks to their dedicated AI representatives.",
+        "The core utility of this approach lies in reducing the friction of modern communication, such as finding a mutually agreeable time for a gathering or sharing relevant life updates across multiple platforms. By handling the preliminary negotiation phases, the AI aims to make maintaining relationships feel less like a chore.",
+        "However, this agent-to-agent communication model raises significant questions regarding privacy, data sharing, and user consent in social interactions. Ensuring that these autonomous entities accurately reflect personal boundaries and communication styles remains a major engineering and product challenge."
+      ],
+      "paragraphsKo": [
+        "메타는 사용자가 개인용 AI 에이전트(뮤즈라고도 함)를 배치하여 친구나 가족의 디지털 아바타와 상호작용하는 야심 찬 소셜 네트워킹의 미래를 제시했습니다. 사용자는 수동으로 일정을 조율하거나 피드를 탐색하는 대신, 전담 AI 대행자에게 사회적 유지 관리 작업을 위임하게 됩니다.",
+        "이 접근 방식의 핵심 효용은 모임에 상호 합의된 시간을 찾거나 여러 플랫폼에 걸쳐 관련 생활 업데이트를 공유하는 등 현대 커뮤니케이션의 마찰을 줄이는 데 있습니다. AI는 예비 협상 단계를 처리함으로써 관계 유지를 번거롭지 않게 만드는 것을 목표로 합니다.",
+        "그러나 이러한 에이전트 간 통신 모델은 소셜 상호작용에서의 프라이버시, 데이터 공유 및 사용자 동의와 관련하여 중요한 질문을 제기합니다. 이러한 자율 주체들이 개인의 경계와 커뮤니케이션 스타일을 정확히 반영하도록 보장하는 것은 여전히 주요 엔지니어링 및 제품 과제입니다."
+      ],
+      "pmPoint": "메타가 제시한 AI 에이전트 간 소셜 조율 비전은 사용자 간 직접적인 연결을 넘어 자율 에이전트가 일정을 잡는 패러다임 전환을 시도하지만, 자동화된 상호작용 과정에서의 권한 남용과 프라이버시 침해 우려가 존재합니다. PM 관점의 점검 포인트는 ① 에이전트가 타인의 AI와 협상할 때 사용자의 명시적 동의와 세부 프라이버시 경계를 설정하는 온보딩 및 권한 거버넌스 UX, ② 에이전트 간 통신 실패율·일정 조율 성공률·불필요한 메시지 발생량을 추적하는 가드레일 메트릭과 비용 효율성, ③ 악의적 에이전트의 스팸이나 사생활 침해 시도 시 즉시 세션을 차단하고 상태를 복구하는 예외 처리 아키텍처입니다. 현재는 단순한 1대1 일정 조율이나 기본 프로필 기반 선호도 매칭이 즉시 상용 적용 가능한 영역이며, 복잡한 맥락의 다자간 교섭이나 민감한 개인 정보가 연동된 자동 예약은 인간 승인을 거치는 초기 보조 단계로 제한해야 합니다.",
+      "pmCategory": "AI 제품·에이전트",
+      "updatedAt": 1797968631406
+    },
+    {
+      "id": "tech-20261223-05",
+      "tab": "tech",
+      "section": "Frontend & UX",
+      "source": "Smashing Magazine",
+      "date": "2026-12-23",
+      "url": "https://smashingmagazine.com/2026/12/designing-ai-recommendations-users-can-own/",
+      "title": "Designing AI Recommendations Users Can Own",
+      "titleKo": "사용자가 직접 소유할 수 있는 AI 추천 시스템 디자인하기",
+      "cefr": "B2",
+      "summaryEn": "AI recommendations are most effective when interfaces provide the necessary information for users to make informed decisions and take control. The article proposes a five-question diagnostic framework focusing on evidence, assumptions, impacts, controls, and rationales for UX design.",
+      "summaryKo": "AI 추천은 인터페이스가 사용자가 정보에 입각한 결정을 내리고 통제권을 가질 수 있는 필수 정보를 제공할 때 가장 효과적입니다. 본 기사는 증거, 가정, 영향, 제어, 근거에 초점을 맞춘 5가지 질문 진단 프레임워크를 제안합니다.",
+      "paragraphsEn": [
+        "Artificial intelligence recommendations often fail when they operate as black boxes, delivering final answers without context. Users need more than just a suggested output; they require visibility into the underlying logic to trust the system. Designing effective decision-support interfaces means shifting the goal from automation to empowerment.",
+        "To bridge this gap, UX practitioners can utilize a specialized five-question diagnostic framework. This approach evaluates how clearly the interface presents supporting evidence, underlying assumptions, potential impacts, user controls, and structural rationales. By answering these questions, designers can build transparent experiences that reduce user hesitation.",
+        "Ultimately, giving users ownership over AI recommendations transforms the tool from an intrusive oracle into a collaborative assistant. When people understand why a suggestion was made and how to adjust it, engagement and satisfaction naturally increase. This shift is critical for long-term product adoption in complex domains."
+      ],
+      "paragraphsKo": [
+        "인공지능 추천은 맥락 없이 최종 답변을 전달하는 블랙박스로 작동할 때 종종 실패합니다. 사용자는 단순히 제안된 결과물 그 이상이 필요하며, 시스템을 신뢰하기 위해 기저의 논리에 대한 가시성이 요구됩니다. 효과적인 의사결정 지원 인터페이스를 설계하는 것은 자동화에서 권한 부여로 목표를 전환하는 것을 의미합니다.",
+        "이러한 간극을 메우기 위해 UX 실무자는 특화된 5가지 질문 진단 프레임워크를 활용할 수 있습니다. 이 접근법은 인터페이스가 뒷받침하는 증거, 기저의 가정, 잠재적 영향, 사용자 제어 및 구조적 근거를 얼마나 명확하게 제시하는지 평가합니다. 이러한 질문에 답함으로써 디자이너는 사용자의 망설임을 줄이는 투명한 경험을 구축할 수 있습니다.",
+        "궁극적으로 사용자가 AI 추천에 대한 소유권을 갖도록 하는 것은 도구를 침해적인 오라클에서 협력적 어시스턴트로 탈바꿈시킵니다. 사람들이 제안이 이루어진 이유와 이를 조정하는 방법을 이해할 때 참여도와 만족도는 자연스럽게 증가합니다. 이러한 전환은 복잡한 도메인에서 장기적인 제품 채택을 위해 매우 중요합니다."
+      ],
+      "pmPoint": "블랙박스형 AI 추천은 최종 결과물만 제시해 사용자 수용성을 떨어뜨리고 의사결정 오류를 유발합니다. PM 관점의 점검 포인트는 ① 증거와 근거 데이터를 직관적으로 시각화해 프롬프트 입력 및 결과 해석 마찰을 없애는 설명 가능 UX와 컨텍스트 파이프라인, ② 추천 수락률뿐 아니라 수정 빈도·사용자 개입 소요 시간·오인식률을 함께 보는 품질 가드레일과 SLA, ③ 사용자 임계치 조정을 허용하면서도 예외 상황 발생 시 수동 모드로 즉시 전환하는 실패 복구 거버넌스입니다. 현재는 단순 필터링 및 정적 추천 결과에 대한 근거 표시가 즉시 상용 적용 가능한 영역이며, 복잡한 실시간 추론 제어나 자율적 의사결정 자동화는 사용자 검증을 전제한 초기 보조 단계로 범위를 제한해야 합니다.",
+      "pmCategory": "사용자·UX",
+      "updatedAt": 1797968639490
+    },
+    {
+      "id": "tech-20261223-06",
+      "tab": "tech",
+      "section": "Tech & Product",
+      "source": "The Verge",
+      "date": "2026-12-23",
+      "url": "https://www.theverge.com/gadgets/1059105/cheap-gadgets-tech-under-50-controllers-chargers-bluetooth-trackers",
+      "title": "Cheap stuff that doesn’t suck, take 4",
+      "titleKo": "싸구려지만 쓸만한 제품들, 시즌 4",
+      "cefr": "B1",
+      "summaryEn": "The market is flooded with inexpensive goods, most of which are poor quality, yet occasional hidden gems emerge. Reviewers often encounter these surprisingly fantastic items through everyday needs and hobbies.",
+      "summaryKo": "시장은 저렴한 제품들로 넘쳐나며 대부분 품질이 떨어지지만, 가끔 숨겨진 보석 같은 제품들이 등장합니다. 리뷰어들은 일상적인 필요와 취미를 통해 이러한 놀랍도록 훌륭한 아이템들을 종종 마주하게 됩니다.",
+      "paragraphsEn": [
+        "The modern consumer landscape is saturated with inexpensive goods, ranging from disposable gadgets to low-cost everyday items. While the overwhelming majority of these products fail to meet basic durability standards, rare exceptions manage to surprise consumers. Finding these items requires separating clever marketing from genuine utility.",
+        "Reviewers often stumble upon these high-value budget items organically through daily hobbies and practical necessities. Rather than actively seeking out cheap alternatives, technology and lifestyle journalists evaluate them based on real-world performance. This firsthand usage helps identify products that punch well above their weight class.",
+        "Highlighting affordable gear that actually works serves a vital role for budget-conscious consumers overwhelmed by choices. It cuts through the noise of low-quality mass production and directs attention to sustainable, cost-effective purchases. Ultimately, value is defined by longevity and reliability, not just a low initial price tag."
+      ],
+      "paragraphsKo": [
+        "현대 소비재 시장은 일회용 가젯부터 저렴한 생필품에 이르기까지 저렴한 상품들로 포화상태입니다. 대다수의 제품이 기본적인 내구성 기준을 충족하지 못하지만, 드문 예외들은 소비자를 놀라게 하곤 합니다. 이러한 제품들을 찾는 것은 영리한 마케팅과 진정한 효용을 구별하는 것을 요구합니다.",
+        "리뷰어들은 일상적인 취미와 실용적인 필요를 통해 자연스럽게 이러한 높은 가치의 가성비 아이템들을 우연히 발견하곤 합니다. 저렴한 대안을 적극적으로 찾는 것 대신, 기술 및 라이프스타일 저널리스트들은 실제 성능을 바탕으로 이들을 평가합니다. 이러한 직접적인 사용 경험은 제원보다 훨씬 뛰어난 성능을 발휘하는 제품을 식별하는 데 도움을 줍니다.",
+        "실제로 작동하는 합리적인 가격의 장비를 조명하는 것은 선택의 홍수 속에서 예산에 민감한 소비자들에게 중요한 역할을 합니다. 이는 저품질 대량 생산의 소음을 뚫고 지속 가능하고 비용 효율적인 구매로 관심을 유도합니다. 궁극적으로 가치는 낮은 초기 가격표가 아니라 수명과 신뢰성에 의해 정의됩니다."
+      ],
+      "pmPoint": "저가 제품 시장은 물량 중심의 마케팅과 실제 내구성 간의 괴리로 인해 고객 신뢰 저하와 반품률 증가라는 병목을 겪습니다. PM 관점의 점검 포인트는 ① 가격 대비 성능 지표와 실사용 리뷰를 직관적으로 비교해 구매 결정 마찰을 없애는 탐색 UX와 정보 아키텍처, ② 초기 판매량뿐 아니라 반품율·고객 만족도·원가 대비 마진율을 함께 보는 수익성 가드레일과 품질 SLA, ③ 불량률 급증 시 즉시 판매를 중단하고 공급망을 차단하는 재고 및 품질 실패 복구 거버넌스입니다. 현재는 단발성 소모품 및 저관여 액세서리 라인업 확장이 즉시 상용 적용 가능한 영역이며, 장기 신뢰가 필요한 핵심 내구재 영역은 엄격한 품질 검증을 전제한 초기 테스트 단계로 범위를 제한해야 합니다.",
+      "pmCategory": "결제·커머스",
+      "updatedAt": 1797968639490
+    },
     {
       "id": "mk-20261222-01",
       "tab": "mk",
