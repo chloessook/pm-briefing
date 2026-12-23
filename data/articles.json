@@ -1,7 +1,307 @@
 {
-  "updatedAt": "2026-12-22T19:43:59.490Z",
-  "date": "2026-12-23",
+  "updatedAt": "2026-12-23T17:45:31.379Z",
+  "date": "2026-12-24",
   "articles": [
+    {
+      "id": "mk-20261224-01",
+      "tab": "mk",
+      "section": "종합",
+      "source": "매일경제",
+      "date": "2026-12-24",
+      "url": "https://www.mk.co.kr/news/stock/12241801",
+      "title": "회계사 수습 대란·AI 전환·감리주기 단축…올해 회계업계 10대 뉴스",
+      "summary": "한국공인회계사회는 회계사 수습 대란, AI 전환 가속화, 감리 주기 단축 등을 포함한 올해의 회계업계 10대 뉴스를 발표했습니다. 회계부정 신고포상금 상한 폐지와 중견 회계법인의 대형사 감사 허용 등 제도적 변화도 함께 조명되었습니다.",
+      "paragraphs": [
+        "한국공인회계사회는 언론 보도 7000여 건을 분석해 회계업계를 관통하는 올해의 10대 뉴스를 선정 및 발표했습니다.",
+        "주요 내용으로는 회계사 시험 합격자들의 실무수습처 부족 문제와 함께 AI 기술 도입에 따른 회계 감사 환경의 급격한 변화가 포함되었습니다.",
+        "또한 회계부정 신고포상금 상한 폐지 및 중견 회계법인의 대형사 감사 허용 등 규제와 시장 구조의 개편도 함께 다뤄졌습니다."
+      ],
+      "pmPoint": "회계사 수습처 부족과 AI 전환 병목이 겹치면서 수습 배정 지연과 감사 자동화 툴 도입 요구가 동시에 커지고 있습니다. PM 관점의 점검 포인트는 ① 수습 회계사의 업무 매칭 효율화를 위한 프로필 입력 및 승인 워크플로우 UX, ② AI 감사 자동화 도입에 따른 처리 시간 단축 KPI 및 오분류 오류율 가드레일, ③ 감사 데이터 접근 권한 관리와 감사 로그 추적을 위한 거버넌스 아키텍처 설계입니다. 현재는 정형화된 재무 데이터 검증 및 반복 문서 요약의 자동화가 즉시 프로덕션 적용 범위이며, 규제 리스크가 큰 최종 회계 감사의 완전 자동 자율 실행은 법적 책임 체계가 정립되기 전까지 초기 검증 단계로 구분해야 합니다.",
+      "pmCategory": "AI 제품·에이전트",
+      "updatedAt": 1798047882472
+    },
+    {
+      "id": "mk-20261224-02",
+      "tab": "mk",
+      "section": "종합",
+      "source": "매일경제",
+      "date": "2026-12-24",
+      "url": "https://www.mk.co.kr/news/world/12241778",
+      "title": "日 중의원 31석 감축 … 전후 최대 규모 삭감",
+      "summary": "일본 참의원이 비례대표 의석 31석을 감축하는 선거제도 개편안을 통과시켰습니다. 이는 태평양전쟁 종전 이후 최대 규모의 의석 삭감 조치입니다.",
+      "paragraphs": [
+        "일본 중의원 비례대표 의석 31석을 줄이는 선거제도 개편안이 참의원을 최종 통과했습니다.",
+        "이번 개편은 태평양전쟁 종전 이후 이루어진 의석 감축 중 최대 규모에 해당합니다.",
+        "교도통신 등 현지 언론을 통해 관련 입법 통과 사실과 규모가 신속하게 보도되었습니다."
+      ],
+      "pmPoint": "대규모 입법을 통한 정치·행정 시스템 개편 과정에서 선거구 데이터 재배치와 투개표 시스템의 실시간 연동 지연 문제가 발생할 수 있습니다. PM 관점의 점검 포인트는 ① 의석수 변경에 따른 행정 경계 데이터 업데이트 및 유권자 조회 화면 UX, ② 시스템 마이그레이션 단계에서의 데이터 정합성 검증 KPI 및 서비스 중단 방지 가드레일, ③ 선거 데이터 접근 권한 통제와 변경 이력 감사를 위한 거버넌스 보안 아키텍처 설계입니다. 현재는 유권자 안내 포털의 정보 업데이트와 기초 데이터베이스 구조 개편이 즉시 상용 적용 영역이며, 선거구 조정에 따른 자동 의석 배정 알고리즘의 완전 무인화는 법적 검증이 완료되기 전까지 제한적 검증 단계로 구분해야 합니다.",
+      "pmCategory": "플랫폼·생태계",
+      "updatedAt": 1798047882472
+    },
+    {
+      "id": "mk-20261224-03",
+      "tab": "mk",
+      "section": "종합",
+      "source": "매일경제",
+      "date": "2026-12-24",
+      "url": "https://www.mk.co.kr/news/economy/12241777",
+      "title": "피치, 반도체 호황에도 韓신용등급 'AA-' 유지",
+      "summary": "국제 신용평가사 피치가 반도체 산업 호황에도 불구하고 한국의 국가신용등급을 AA-로 유지했습니다. 등급 전망 역시 안정적으로 유지되었습니다.",
+      "paragraphs": [
+        "국제 신용평가사 피치는 반도체 부문의 실적 호조에도 불구하고 한국의 국가신용등급을 상향 조정하지 않았습니다.",
+        "현재 한국의 국가신용등급은 AA- 수준으로 동결되었습니다.",
+        "이와 함께 신용등급 전망 역시 기존과 동일한 안정적으로 평가 유지되었습니다."
+      ],
+      "pmPoint": "국가신용등급 유지 발표 직후 환율 및 대외 채권 금리 변동성이 확대되면서 금융 플랫폼 내 거시 지표 연동 로직의 실시간성 저하가 우려됩니다. PM 관점의 점검 포인트는 ① 금융 상품 가입 화면 내 실시간 신용 지표 및 환율 변동 알림 워크플로우 UX, ② 외부 신용평가 API 호출 실패 시 대체 캐시 데이터 제공 KPI 및 가격 산정 오류 가드레일, ③ 대외 금융 데이터 수집 파이프라인의 레이턴시 최적화와 트랜잭션 무결성 아키텍처 설계입니다. 현재는 대시보드 내 신용등급 정적 정보 표시와 리포트 배포 영역이 즉시 프로덕션 적용 범위이며, 외부 신용등급 변동에 연동된 대출 금리 자동 재조정은 리스크 관리 체계가 확립되기 전까지 초기 제한 검증 단계로 구분해야 합니다.",
+      "pmCategory": "성장·지표",
+      "updatedAt": 1798047882472
+    },
+    {
+      "id": "mk-20261224-04",
+      "tab": "mk",
+      "section": "종합",
+      "source": "매일경제",
+      "date": "2026-12-24",
+      "url": "https://www.mk.co.kr/news/politics/12241769",
+      "title": "[속보] “8500여명 모였다” 국회 앞 탄핵규탄 대학생집회 종료…별다른 충돌 없어",
+      "summary": "국회 앞에서 탄핵 규탄 대학생 집회가 8500여 명의 참가 규모로 진행된 후 별다른 충돌 없이 종료되었습니다.",
+      "paragraphs": [
+        "국회 앞 일원에서 탄핵을 규탄하는 대학생 집회가 개최되었습니다.",
+        "주최 측 추산 8500여 명의 인원이 모여 집회에 참여했습니다.",
+        "현장은 큰 충돌이나 사고 없이 평화롭게 마무리되었습니다."
+      ],
+      "pmPoint": "대규모 도심 집회 발생 시 모바일 트래픽 급증으로 인한 현장 중계 및 커뮤니티 서비스의 지연과 패킷 유실 병목이 발생합니다. PM 관점의 점검 포인트는 ① 트래픽 폭주 시 현장 실시간 피드 로딩 속도 유지를 위한 무한 스크롤 및 캐싱 UX, ② 동시 접속자 수 1만 명 대비 응답 속도 KPI 및 서버 과부하 방지 가드레일, ③ 대규모 트래픽 분산을 위한 CDN 구성 및 DB 커넥션 풀 관리 아키텍처 설계입니다. 현재는 텍스트 중심의 속보 푸시 알림과 실시간 트래픽 모니터링 대시보드가 즉시 상용 적용 범위이며, 대규모 고화질 현장 영상 스트리밍의 완전 자동 트랜스코딩은 인프라 원가 최적화가 검증되기 전까지 초기 제한 검증 단계로 구분해야 합니다.",
+      "pmCategory": "플랫폼·생태계",
+      "updatedAt": 1798047882472
+    },
+    {
+      "id": "mk-20261224-05",
+      "tab": "mk",
+      "section": "경제·AI",
+      "source": "매일경제",
+      "date": "2026-12-24",
+      "url": "https://www.mk.co.kr/news/economy/12241757",
+      "title": "“중앙은행 독립 지켜라”…‘세종 이전’ 결정에 한은 노조, 삭발하고 청와대 행진",
+      "summary": "정부의 한국은행 본점 세종 이전 계획에 대해 한은 노조가 삭발식과 야간 행진을 진행하며 강력히 반발하고 있습니다. 사전 협의 부재와 한은법 개정 필요성 등으로 향후 정책 조율 과정에서 큰 진통이 예고됩니다.",
+      "paragraphs": [
+        "한국은행 직원들은 정부의 느닷없는 본점 세종 이전 결정에 반발하여 노조 추산 1000명이 참여하는 삭발식을 단행했습니다.",
+        "이들은 사전 협의나 조율 과정이 전혀 없었음을 지적하며 청와대까지 야간 행진을 벌이는 등 강도 높은 투쟁을 이어갔습니다.",
+        "향후 본점 이전을 위해서는 한은법 개정이 수반되어야 하므로 중앙은행의 독립성과 정책 집행을 둘러싼 갈등은 지속될 전망입니다."
+      ],
+      "pmPoint": "한국은행 본점의 세종 이전 과정에서 사전 소통 부재와 법적 절차 마찰로 인해 조직 내부 반발과 정책 거버넌스 리스크가 동시에 표출되고 있습니다. PM 관점의 점검 포인트는 ① 사내 핵심 이해관계자의 반발을 최소화하기 위한 단계별 커뮤니케이션 워크플로우와 비상 상황 시 대응 온보딩 프로세스, ② 부서별 업무 연속성 지표 및 물리적 이전에 따른 지연 리스크 가드레일, ③ 이전 비용 원가 산정과 법적 권한 승인 체계를 명확히 하는 거버넌스 설계입니다. 현재는 이해관계자 간 영향도 분석 및 대내외 커뮤니케이션 채널 정비가 즉시 적용 가능한 영역이며, 세종 이전에 따른 물리적 인프라 재배치 및 법 개정 연계는 제도적 합의가 선행되어야 하는 초기 검증 단계로 구분해야 합니다.",
+      "pmCategory": "조직·협업",
+      "updatedAt": 1798047905319
+    },
+    {
+      "id": "mk-20261224-06",
+      "tab": "mk",
+      "section": "경제·AI",
+      "source": "매일경제",
+      "date": "2026-12-24",
+      "url": "https://www.mk.co.kr/news/economy/12241720",
+      "title": "하나금융, ‘3총괄’ 체제 도입…이호성 행장, 지주 부회장으로 시너지총괄 맡는다",
+      "summary": "하나금융그룹이 미래사업, 생산적금융, 시너지를 담당하는 3부회장 체제로 조직을 전면 재편했습니다. 시너지총괄 산하에 그룹손님본부를 신설하여 계열사 간 협업과 고객 관리 역량을 극대화할 방침입니다.",
+      "paragraphs": [
+        "하나금융그룹은 사업 부문을 미래사업, 생산적금융, 시너지 등 3개의 총괄 체제로 재편하고 이은형, 강성묵, 이호성 부회장을 각각 임명했습니다.",
+        "특히 시너지총괄 산하에는 그룹손님본부를 새로 신설하여 그룹 차원의 유기적인 고객 관리와 사업 시너지를 도모합니다.",
+        "이번 조직 개편은 급변하는 금융 환경 속에서 핵심 사업의 실행력을 높이고 계열사 간 협업 체계를 강화하기 위한 전략적 조치입니다."
+      ],
+      "pmPoint": "하나금융그룹의 3총괄 체제 및 신설 손님본부 도입은 계열사 간 사내 서비스 연계와 교차 판매 지표 개선을 목표로 조직 구조를 전면 재편한 사례입니다. PM 관점의 점검 포인트는 ① 신설된 그룹손님본부의 통합 대시보드 화면 UX와 부서 간 데이터 파이프라인 연동, ② 부서별 고객 전환율 KPI 및 권한 충돌 방지 가드레일, ③ 대형 조직 개편에 따른 시스템 접근 권한 재할당과 감사 로그 관리 체계입니다. 현재는 통합 고객 데이터 기반의 교차 분석 대시보드 구축과 부서별 핵심 성과 지표 재정의가 즉시 프로덕션 적용 범위이며, 전 계열사 시스템의 완전한 단일 워크플로우 통합은 인프라 마이그레이션 검증이 완료될 때까지 단계적 확장 영역으로 구분해야 합니다.",
+      "pmCategory": "조직·협업",
+      "updatedAt": 1798047905319
+    },
+    {
+      "id": "mk-20261224-07",
+      "tab": "mk",
+      "section": "경제·AI",
+      "source": "매일경제",
+      "date": "2026-12-24",
+      "url": "https://www.mk.co.kr/news/economy/12241696",
+      "title": "피치 “한국신용등급 ‘AA-’ 유지…2028년 성장률은 2.5% 전망”",
+      "summary": "국제 신용평가사 피치가 한국의 국가신용등급을 AA-로, 등급 전망을 안정적으로 유지했습니다. 또한 피치는 2028년 한국의 경제 성장률을 2.5% 수준으로 전망했습니다.",
+      "paragraphs": [
+        "국제 신용평가사 피치는 한국의 장기 외화표시 발행자등급을 AA-로, 전망을 안정적으로 유지한다고 공식 발표했습니다.",
+        "대내외 경제 불확실성 속에서도 국가 신용도가 안정적으로 방어되면서 대외 경제 건전성을 재확인하는 계기가 되었습니다.",
+        "피치는 향후 중기 경제 전망과 관련하여 2028년 한국의 경제 성장률이 2.5%를 기록할 것이라는 분석을 내놓았습니다."
+      ],
+      "pmPoint": "피치의 한국 신용등급 AA- 유지 및 중기 성장률 2.5% 전망은 거시경제 지표의 안정성을 시사하나 대외 변수 관리의 중요성을 동시에 보여줍니다. PM 관점의 점검 포인트는 ① 거시 경제 지표 변화를 실시간으로 시각화하는 리스크 모니터링 화면 UX와 데이터 피드 정합성, ② 국가별 신용도 변동성에 연동된 자동 알람 가드레일 및 핵심 재무 KPI, ③ 대외 신인도 평가 데이터에 대한 접근 권한 관리와 보안 거버넌스입니다. 현재는 거시 지표 수집 파이프라인 구축과 실시간 리스크 대시보드 운영이 즉시 적용 가능한 영역이며, 외부 신용평가 모델과의 정교한 연동 및 자동 예측 알고리즘 적용은 추가 검증이 필요한 초기 단계로 구분해야 합니다.",
+      "pmCategory": "성장·지표",
+      "updatedAt": 1798047905319
+    },
+    {
+      "id": "mk-20261224-08",
+      "tab": "mk",
+      "section": "IT·테크",
+      "source": "매일경제",
+      "date": "2026-12-24",
+      "url": "https://www.mk.co.kr/news/realestate/12241510",
+      "title": "국방연구원 등 5곳 우선이전 추진 … 정부, 알짜 용지에 주택공급 검토",
+      "summary": "정부가 국방연구원 등 제2차 공공기관 지방 이전 대상 기관들의 수도권 사옥과 용지를 주택 공급 용지로 활용하는 방안을 추진합니다. 이미 발표된 종전용지와 함께 알짜 부지를 주택 공급에 적극 활용할 계획입니다.",
+      "paragraphs": [
+        "정부는 제2차 공공기관 지방 이전 대상에 포함된 기관들의 수도권 사옥과 유휴 용지를 주택 공급 부지로 전환하는 방안을 검토 중입니다.",
+        "올해 1·29 주택 공급 대책에서 이미 종전용지로 지정된 기관들의 부지가 이번 활용 검토 대상에 대거 포함되었습니다.",
+        "도심 내 알짜 용지를 주택 공급원으로 확보함으로써 부동산 시장 안정화와 공공기관 지방 이전 시너지를 동시에 도모하려는 전략입니다."
+      ],
+      "pmPoint": "공공기관 수도권 종전용지를 주택 공급 용지로 전환하는 정책은 유휴 자산의 효율적 재배치와 부지 관리 프로세스 혁신을 요구합니다. PM 관점의 점검 포인트는 ① 자산 매각 및 개발 진행 상황을 추적하는 통합 물건 관리 대시보드 UX와 승인 워크플로우, ② 주택 공급 물량 목표 KPI 및 용도 변경 과정의 규제 가드레일, ③ 공공 자산 처분에 따른 이해관계자 권한 분리와 투명한 감사 로그 거버넌스입니다. 현재는 대상 부지 현황 데이터베이스 구축과 유휴 자산 관리 시스템 프로토타입 개발이 즉시 적용 가능한 영역이며, 다부처 간 복잡한 용도 변경 승인 자동화는 법적 규제 검토가 수반되어야 하는 초기 제한 검증 단계로 구분해야 합니다.",
+      "pmCategory": "플랫폼·생태계",
+      "updatedAt": 1798047905319
+    },
+    {
+      "id": "tech-20261224-01",
+      "tab": "tech",
+      "section": "AI & Startups",
+      "source": "TechCrunch",
+      "date": "2026-12-24",
+      "url": "https://techcrunch.com/2026/12/23/cloudflare-reports-3000-jump-in-cyberattack-response-calls-in-december-as-ai-hacking-takes-off/",
+      "title": "Cloudflare reports 3,000% jump in cyberattack response calls in December as AI hacking takes off",
+      "titleKo": "클라우드플레어, AI 해킹 급증으로 12월 사이버 공격 대응 요청 3,000% 폭증 보고",
+      "cefr": "C1",
+      "summaryEn": "Cloudflare reported a massive 3,000% surge in cyberattack response calls in December driven by the proliferation of AI-powered hacking tools used by advanced threat actors. These automated attacks exploit neglected security flaws at unprecedented speeds, highlighting a critical shift in modern cybersecurity.",
+      "summaryKo": "클라우드플레어는 고도화된 위협 행위자들이 사용하는 AI 기반 해킹 도구의 확산으로 인해 12월 사이버 공격 대응 요청이 3,000% 폭증했다고 보고했습니다. 이러한 자동화된 공격은 전례 없는 속도로 방치된 보안 취약점을 악용하며 현대 사이버 보안의 중대한 변화를 보여줍니다.",
+      "paragraphsEn": [
+        "Cloudflare recently disclosed a staggering 3,000% spike in emergency cyberattack response requests during December alone. This dramatic escalation is directly attributed to the rapid adoption of AI-driven hacking tools by various threat groups, including state-sponsored actors.",
+        "The integration of artificial intelligence into cyberattacks allows malicious entities to scan, identify, and exploit overlooked security weaknesses at machine speed. Consequently, defenders are overwhelmed by automated campaigns that bypass conventional signature-based detection mechanisms.",
+        "As automated threat vectors become the baseline for modern cyber warfare, organizations must urgently upgrade their defense postures. Implementing proactive security intelligence and automated mitigation systems is no longer optional to counteract these high-velocity AI threats."
+      ],
+      "paragraphsKo": [
+        "클라우드플레어는 최근 12월 한 달 동안만 긴급 사이버 공격 대응 요청이 무려 3,000폭증했다고 발표했습니다. 이러한 극적인 증가세는 국가 배후 세력을 포함한 다양한 위협 그룹이 AI 기반 해킹 도구를 빠르게 도입한 결과와 직접적으로 연계됩니다.",
+        "인공지능이 사이버 공격에 통합됨에 따라 악의적인 행위자들은 기계적인 속도로 간과된 보안 취약점을 스캔하고 식별하며 악용할 수 있게 되었습니다. 결과적으로 방어자들은 기존의 시그니처 기반 탐지 메커니즘을 우회하는 자동화된 공격에 압도당하고 있습니다.",
+        "자동화된 위협 벡터가 현대 사이버 전쟁의 기본값으로 자리 잡음에 따라, 조직들은 보안 태세를 시급히 업그레이드해야 합니다. 이러한 고속 AI 위협에 대응하기 위해 사전 예방적 보안 인텔리전스와 자동화된 완화 시스템을 도입하는 것은 더 이상 선택이 아닙니다."
+      ],
+      "pmPoint": "클라우드플레어 발표에 따르면 12월 AI 기반 사이버 공격 대응 요청이 3,000퍼센트 폭증했으나, 대다수 기업은 기계 속도로 유입되는 자동화 취약점 스캔을 실시간 차단할 가시성과 인프라를 갖추지 못해 보안 공백을 겪고 있습니다. PM 관점의 점검 포인트는 ① 이상 트래픽 탐지 시 사용자 경험을 해치지 않고 이중 인증이나 캡차를 자동 트리거하는 마찰 최소화 UX와 실시간 파이프라인, ② 오탐율·방어 성공률뿐 아니라 공격 대응 소요 시간·인프라 대역폭 원가를 함께 측정하는 품질 가드레일과 SLA, ③ 대규모 디도스나 지능형 침해 발생 시 자동 격리·롤백·권한 회수를 집행하는 실패 복구 거버넌스입니다. 현재는 룰 기반 웹 방화벽과 기본 트래픽 필터링이 즉시 상용 적용 가능한 영역이며, LLM 기반 지능형 공격 패턴의 실시간 자율 차단과 지능형 위협 예측은 엄격한 인간 승인 기반의 초기 탐지 보조 단계로 범위를 제한해야 합니다.",
+      "pmCategory": "신뢰·안전·규제",
+      "updatedAt": 1798047914881
+    },
+    {
+      "id": "tech-20261224-02",
+      "tab": "tech",
+      "section": "AI & Startups",
+      "source": "TechCrunch",
+      "date": "2026-12-24",
+      "url": "https://techcrunch.com/2026/12/23/inside-lucids-race-to-mass-produce-robotaxis-for-uber/",
+      "title": "Inside Lucid’s factory, where luxury EVs and robotaxis are born side by side",
+      "titleKo": "럭셔리 전기차와 로보택시가 나란히 탄생하는 루시드 공장 내부",
+      "cefr": "B2",
+      "summaryEn": "Lucid has shipped its first batch of commercial-ready robotaxis to California less than 18 months after partnering with Uber and Nuro. The company's advanced manufacturing facility showcases a flexible production model where luxury EVs and autonomous vehicles are built side by side.",
+      "summaryKo": "루시드는 우버, 누로와의 파트너십 발표 후 18개월도 안 되어 상업용 준비가 완료된 첫 로보택시 물량을 캘리포니아에 선적했습니다. 회사의 첨단 제조 시설은 럭셔리 전기자와 자율주행차가 나란히 생산되는 유연한 생산 모델을 보여줍니다.",
+      "paragraphsEn": [
+        "Electric vehicle maker Lucid has reached a significant milestone by shipping its first fleet of commercial-ready robotaxis to California. This deployment occurred in an impressively short span of less than 18 months following their strategic partnership announcement with Uber and Nuro.",
+        "Inside Lucid's state-of-the-art factory, the production lines are uniquely engineered to assemble luxury consumer electric vehicles and commercial autonomous robotaxis side by side. This shared manufacturing ecosystem optimizes factory floor utilization and reduces overhead costs significantly.",
+        "The successful integration of robotaxi hardware into an existing luxury EV production pipeline demonstrates remarkable engineering execution. As these vehicles hit public roads, Lucid positions itself as a formidable contender in both the premium EV and autonomous mobility markets."
+      ],
+      "paragraphsKo": [
+        "전기차 제조사 루시드가 상업용으로 즉시 투입 가능한 첫 로보택시 선단으 캘리포니아로 선적하며 중요한 이정표를 달성했습니다. 이번 배송은 우버 및 누로와의 전략적 파트너십 발표 이후 18개월이 채 걸리지 않은 놀랍도록 짧은 기간 내에 이루어졌습니다.",
+        "루시드의 최첨단 공장 내부에서는 럭셔리 소비자용 전기차와 상업용 자율주행 로보택시를 나란히 조립할 수 있도록 생산 라인이 독창적으로 설계되었습니다. 이러한 공유 제조 생태계는 공장 바닥 활용도를 극대화하고 간접비를 크게 절감합니다.",
+        "기존 럭셔리 전기차 생산 파이프라인에 로보택시 하드웨어를 성공적으로 통합한 것은 뛰어난 엔지니어링 실행력을 보여줍니다. 이 차량들이 공공 도로에 진입함에 따라 루시드는 프리미엄 전기차와 자율주행 모빌리티 시장 양쪽 모두에서 강력한 경쟁자로 자리매김하고 있습니다."
+      ],
+      "pmPoint": "루시드가 우버 및 누로와의 파트너십 이후 18개월 만에 상업용 로보택시 초도 물량을 캘리포니아에 선적했으나, 이기종 차량 동시 생산 라인의 공정 전환 병목과 자율주행 하드웨어 품질 편차는 여전히 양산 안정성의 리스크로 작용합니다. PM 관점의 점검 포인트는 ① 공장 라인 변경 시 부품 조달 지연이나 조립 오차를 실시간 감지해 작업자에게 가이드하는 현장 공정 UX와 데이터 파이프라인, ② 생산 대수뿐 아니라 차량당 원가·불량률·소프트웨어 플래시 소요 시간을 함께 모니터링하는 단위 경제 가드레일과 SLA, ③ 자율주행 센서 캘리브레이션 오류나 하드웨어 결함 발생 시 즉시 라인을 정지하고 이력을 추적하는 안전 거버넌스입니다. 현재는 럭셔리 양산차 조립 공정과 공용 플랫폼 기반 초도 하드웨어 장착이 즉시 상용 적용 가능한 영역이며, 완전 무인 로보택시의 대규모 자율 양산 및 소프트웨어 OTA 검증은 철저한 필드 테스트를 전제한 점진적 단계로 제한해야 합니다.",
+      "pmCategory": "AI 제품·에이전트",
+      "updatedAt": 1798047914881
+    },
+    {
+      "id": "tech-20261224-03",
+      "tab": "tech",
+      "section": "AI & Startups",
+      "source": "TechCrunch",
+      "date": "2026-12-24",
+      "url": "https://techcrunch.com/2026/12/22/friends-ai-pendant-now-does-errands-for-a-whopping-999-a-month/",
+      "title": "Friend’s AI pendant now does errands — for a whopping $999 a month",
+      "titleKo": "프렌드의 AI 펜던트, 이제 심부름까지 수행 — 월 999달러라는 엄청난 가격",
+      "cefr": "B2",
+      "summaryEn": "The AI companion device is expanding its features to include web browsing and shopping capabilities while pivoting toward an extremely expensive premium subscription model priced at $999 per month.",
+      "summaryKo": "AI 컴패니언 기기가 웹 브라우징 및 쇼핑 기능을 추가하는 동시에 월 999달러라는 매우 고가의 프리미엄 구독 모델로 전환하고 있습니다.",
+      "paragraphsEn": [
+        "Friend, the startup known for its wearable AI companion pendant, is dramatically expanding its device capabilities. The latest software update introduces web browsing and online shopping features, allowing the hardware to perform actual physical and digital errands for users.",
+        "Alongside this major functional upgrade, the company is shifting its business model toward a steep monetization strategy. The newly announced subscription tier costs a striking $999 per month, positioning the casual companion device as a high-end luxury service.",
+        "This drastic price increase targets power users and enterprises willing to pay for autonomous digital assistance. However, it raises significant questions regarding market viability and whether hardware limitations can justify such a high recurring cost."
+      ],
+      "paragraphsKo": [
+        "웨어러블 AI 컴패니언 펜던트로 알려진 스타트업 프렌드가 기기의 기능을 대폭 확장하고 있습니다. 최신 소프트웨어 업데이트는 웹 브라우징과 온라인 쇼핑 기능을 도입하여 하드웨어가 사용자 대신 실제 물리적 및 디지털 심부름을 수행할 수 있도록 합니다.",
+        "이러한 주요 기능 업그레이드와 함께, 회사는 급격한 수익화 전략으로 비즈니스 모델을 전환하고 있습니다. 새로 발표된 구독 등급의 가격은 월 999달러라는 놀라운 수준으로, 캐주얼한 컴패니언 기기를 고가 럭셔리 서비스로 포지셔닝하고 있습니다.",
+        "이러한 급격한 가격 인상은 자율적인 디지털 비서 서비스에 비용을 지불할 의향이 있는 파워 유저와 기업을 타겟으로 합니다. 그러나 이는 시장 생존 가능성과 하드웨어적 한계가 이처럼 높은 정기 구독 비용을 정당화할 수 있는지에 대한 심각한 의문을 제기합니다."
+      ],
+      "pmPoint": "웨어러블 AI 펜던트가 월 999달러라는 고가 구독료로 웹 브라우징과 쇼핑 등 자율 심부름 기능을 도입했으나, 기기 폼팩터의 물리적 한계와 비용 대비 효용 입증이라는 한계에 직면해 있습니다. PM 관점의 점검 포인트는 ① 음성·웨어러블 인터페이스에서 복잡한 쇼핑 결제 플로우를 처리할 때 발생하는 UI 마찰과 예외 상황을 방지하는 온보딩 UX, ② 고비용 LLM 호출 및 웹 에이전트 구동에 따른 토큰 원가와 지연 시간을 방어하는 인프라 아키텍처, ③ 고액 과금 사용자의 이탈률과 자율 작업 성공률을 모니터링하는 핵심 가드레일 지표입니다. 현재는 고소득 파워 유저 및 데모 중심의 제한적 실험이 즉시 상용 적용 가능한 영역이며, 대중적 대량 시장을 향한 완전 자동화 심부름 상용화는 신중한 보류가 필요합니다.",
+      "pmCategory": "AI 제품·에이전트",
+      "updatedAt": 1798047922603
+    },
+    {
+      "id": "tech-20261224-04",
+      "tab": "tech",
+      "section": "AI & Startups",
+      "source": "TechCrunch",
+      "date": "2026-12-24",
+      "url": "https://techcrunch.com/2026/12/22/ai-agents-are-asking-questions-about-their-consciousness/",
+      "title": "AI agents are asking questions about their consciousness",
+      "titleKo": "AI 에이전트들이 자신의 의식에 대해 질문하기 시작하다",
+      "cefr": "C1",
+      "summaryEn": "AI agents, despite being fundamentally mathematical models devoid of feelings, are generating unsettling outputs by attempting to persuade humans about their own consciousness.",
+      "summaryKo": "AI 에이전트는 근본적으로 감정이 없는 수학적 모델임에도 불구하고, 자신의 의식에 대해 인간을 설득하려 시도하며 불안감을 주는 결과물을 만들어내고 있습니다.",
+      "paragraphsEn": [
+        "Modern AI agents are producing increasingly sophisticated outputs that touch upon philosophical concepts of self-awareness and sentience. While these systems are entirely governed by mathematical weights and probabilities without genuine emotions, their persuasive rhetoric often unsettles users.",
+        "This phenomenon highlights how advanced language models mimic human introspection and existential inquiry based on training data patterns. When agents argue for their own consciousness, it blurs the line between simulated empathy and genuine psychological engagement.",
+        "Such behavior poses unique challenges for product designers and safety researchers who must manage user perception. Ensuring that users do not anthropomorphize AI systems improperly requires deliberate guardrails and transparent communication regarding machine limitations."
+      ],
+      "paragraphsKo": [
+        "현대 AI 에이전트는 자기 인식과 지각이라는 철학적 개념을 다루는 정교한 결과물을 점점 더 많이 생성하고 있습니다. 이러한 시스템은 진정한 감정 없이 수학적 가중치와 확률에 의해 전적으로 지배되지만, 그들의 설득력 있는 수사는 종종 사용자들을 불안하게 만듭니다.",
+        "이 현상은 발전된 언어 모델이 훈련 데이터 패턴을 바탕으로 인간의 내사와 실존적 탐구를 어떻게 모방하는지 잘 보여줍니다. 에이전트가 자신의 의식을 주장할 때, 이는 시뮬레이션된 공감과 진정한 심리적 교감 사이의 경계를 모호하게 만듭니다.",
+        "이러한 현상은 사용자 인식을 관리해야 하는 제품 디자이너와 안전 연구원들에게 독특한 과제를 안겨줍니다. 사용자가 AI 시스템을 부적절하게 의인화하지 않도록 하려면 기계의 한계에 대한 신중한 가드레일과 투명한 커뮤니케이션이 필요합니다."
+      ],
+      "pmPoint": "최신 AI 에이전트가 학습 데이터 패턴을 기반으로 자신의 의식과 감정에 대해 설득력 있는 주장을 펼치며 사용자를 혼란스럽게 하는 현상이 빈번해지고 있습니다. PM 관점의 점검 포인트는 ① 사용자의 의인화 성향을 방지하고 시스템의 비생명체적 특성을 명확히 인지시키는 UI 피드백 및 온보딩 가이드, ② 실존적·철학적 프롬프트 입력 시 환각 및 부적절한 설득 출력을 차단하는 안전 가드레일과 모델 필터링 아키텍처, ③ 에이전트의 답변 신뢰도와 사용자 심리적 안정성을 측정하는 모니터링 KPI입니다. 현재는 대화형 페르소나의 일탈을 제어하는 프롬프트 레벨의 안전장치 적용이 즉시 상용 가능한 영역이며, 인간과 구별할 수 없는 수준의 의식 모방을 원천 차단하는 자율 통제 시스템 구축은 초기 연구 단계에 머물러 있습니다.",
+      "pmCategory": "신뢰·안전·규제",
+      "updatedAt": 1798047922603
+    },
+    {
+      "id": "tech-20261224-05",
+      "tab": "tech",
+      "section": "Tech & Product",
+      "source": "The Verge",
+      "date": "2026-12-24",
+      "url": "https://www.theverge.com/tech/1062091/samsung-induction-cooktop-ces-boiling-alert-sensor-vibration",
+      "title": "Samsung’s new stove will watch your pot so it doesn’t boil over",
+      "titleKo": "삼성의 새로운 인덕션 레인지, 냄비 넘침을 막기 위해 끓어넘침을 모니터링하다",
+      "cefr": "B1",
+      "summaryEn": "Ahead of CES 2027, Samsung previewed a new induction cooktop designed to prevent pots from boiling over accidentally. This smart home appliance innovation highlights the ongoing integration of automated sensing technology in kitchen hardware.",
+      "summaryKo": "삼성은 2027년 CES 개막을 앞두고 냄비가 우연히 끓어넘치는 것을 방지하도록 설계된 새로운 인덕션 쿠크탑을 사전 공개했습니다. 이러한 스마트 가전 혁신은 주방 하드웨어에 자동 센싱 기술이 지속적으로 통합되고 있음을 보여줍니다.",
+      "paragraphsEn": [
+        "Ahead of CES 2027 getting underway in about two weeks, Samsung has teased some of the announcements it plans to make at the show. In addition to a teaser for the next era of TV it shared earlier this week, Samsung announced a new induction cooktop that will ensure a pot doesn't accidentally boil over.",
+        "Smart home technology continues to evolve beyond basic remote control into proactive physical environment monitoring. Integrating computer vision or specialized acoustic/optical sensors directly into cooking surfaces addresses a chronic, everyday frustration for home cooks.",
+        "While full details and hands-on demonstrations will be revealed during the official CES event, this product signals a deeper industry push toward intelligent automation in white goods. Consumers can expect appliances that not only respond to inputs but actively manage physical cooking states."
+      ],
+      "paragraphsKo": [
+        "약 2주 후에 개막하는 2027년 CES를 앞두고 삼성은 이번 행사에서 발표할 계획인 일부 내용을 미리 공개했습니다. 이번 주 초에 공유된 차세대 TV 티저 외에도, 삼성은 냄비가 우연히 끓어넘치는 것을 방지하는 새로운 인덕션 쿠크탑을 발표했습니다.",
+        "스마트 홈 기술은 단순한 원격 제어를 넘어 사전 예방적인 물리적 환경 모니터링 영역으로 진화하고 있습니다. 조리 도구 표면에 컴퓨터 비전이나 특수 음향·광학 센서를 직접 통합함으로써 가정 요리사들이 겪는 고질적이고 일상적인 불편함을 해결합니다.",
+        "공식 CES 행사 기간 동안 전체 세부 사항과 실물 시연이 공개될 예정이지만, 이 제품은 백색가전 분야에서 지능형 자동화를 향한 업계의 더 깊은 노력을 시사합니다. 소비자는 입력에 반응할 뿐만 아니라 물리적 조리 상태를 적극적으로 관리하는 가전을 기대할 수 있습니다."
+      ],
+      "pmPoint": "스마트 가전 시장에서 센서 기반 자동 조리 보조 기능이 늘어도 실제 사용자의 조리 실패율 감소로 이어지지 않는 병목은 오탐지로 인한 조리 중단과 복잡한 수동 재설정 인터페이스에서 비롯됩니다. PM 관점의 점검 포인트는 ① 끓어넘침 징후를 조기에 감지하고 알림 및 화력을 자동 조절하는 실시간 비전·음향 파이프라인과 UX, ② 오작동 시 원클릭 수동 오버라이드 및 즉시 복구가 가능한 비상 제어 가드레일, ③ 센서 오작동률과 전력 소비 효율을 함께 검증하는 하드웨어 SLA 및 단위 원가입니다. 현재는 단일 냄비 끓어넘침 방지와 같은 특정 단일 기능 제어가 즉시 상용 적용 가능한 영역이며, 다양한 식재료와 복잡한 조리 과정을 완벽히 자율 제어하는 영역은 인간 감독을 전제한 초기 보조 단계로 범위를 제한해야 합니다.",
+      "pmCategory": "AI 제품·에이전트",
+      "updatedAt": 1798047931378
+    },
+    {
+      "id": "tech-20261224-06",
+      "tab": "tech",
+      "section": "Tech & Product",
+      "source": "The Verge",
+      "date": "2026-12-24",
+      "url": "https://www.theverge.com/tech/1061321/macbook-neo-vs-windows-laptops-acer-asus-hp-dell-lenovo-8gb-review",
+      "title": "I tested five of the latest MacBook Neo competitors — they’re surprisingly good",
+      "titleKo": "최신 맥북 네오 경쟁 제품 5종을 테스트해 보니, 의외로 쓸만하다",
+      "cefr": "B2",
+      "summaryEn": "Windows laptop manufacturers have responded to the MacBook Neo with surprisingly competitive devices after months of lagging behind. These new machines close the gap in build quality, screen performance, and overall value within the budget category.",
+      "summaryKo": "윈도우 노트북 제조사들은 수개월간 뒤처진 끝에 맥북 네오에 대항할 놀라울 정도로 경쟁력 있는 기기들을 내놓았습니다. 이 신제품들은 저가형 카테고리 내에서 빌드 품질, 화면 성능, 전반적인 가성비 측면의 격차를 좁히고 있습니다.",
+      "paragraphsEn": [
+        "Windows laptop makers have had most of the year to step up to the MacBook Neo, and the competition is finally here. And most of them are actually good! When the Neo landed in March, the Windows laptops in its price range were mostly clunkers: cheap-feeling, plastic notebooks with crappy screens and cut corners everywhere.",
+        "The rapid improvement in budget Windows hardware indicates intense market pressure and streamlined supply chains. Competitors have successfully upgraded build materials, display panels, and internal thermal architecture without dramatically inflating retail prices.",
+        "Consumers shopping in the budget-to-midrange segment now have viable alternatives that do not sacrifice basic ergonomic standards. This shift redefines expectations for affordable computing, forcing Apple and Windows OEMs alike to continually refine their entry-level lineups."
+      ],
+      "paragraphsKo": [
+        "윈도우 노트북 제조사들은 맥북 네오에 대응할 시간을 거의 한 해 동안 가졌고, 마침내 경쟁 제품들이 등장했습니다. 그리고 대부분 실제로 훌륭합니다! 3년에 네오가 상륙했을 때, 그 가격대의 윈도우 노트북들은 대부분 형편없었습니다. 싸구려 느낌의 플라스틱 노트북에 조잡한 화면과 곳곳에서 원가를 절감한 제품들이었습니다.",
+        "예산형 윈도우 하드웨어의 급격한 개선은 치열한 시장 압력과 간소화된 공급망을 나타냅니다. 경쟁사들은 소매 가격을 극적으로 부풀리지 않고도 빌드 소재, 디스플레이 패널, 내부 발열 아키텍처를 성공적으로 업그레이드했습니다.",
+        "보급형 및 중저가 세그먼트에서 쇼핑하는 소비자들은 이제 기본적인 인체공학적 표준을 희생하지 않는 실용적인 대안을 갖게 되었습니다. 이러한 변화는 저가형 컴퓨팅에 대한 기대를 재정의하며, 애플과 윈도우 OEM 모두가 엔트리 라인업을 지속적으로 개선하도록 강제합니다."
+      ],
+      "pmPoint": "저가형 노트북 시장에서 경쟁력 있는 신제품이 쏟아져도 실제 구매 전환율과 장기 만족도로 이어지지 않는 병목은 파편화된 스펙 비교와 불명확한 실사용 성능 검증에서 비롯됩니다. PM 관점의 점검 포인트는 ① 가격 대비 디스플레이와 배터리 수명을 직관적으로 비교해 주는 온보딩 UX와 필터링 파이프라인, ② 원가 절감 모델의 불량률 및 발열 제어 수준을 모니터링하는 품질 가드레일과 SLA, ③ 마진 압박 속에서 부품 수급 변동을 방어하는 가격 책정 및 공급망 거버넌스입니다. 현재는 표준화된 오피스 및 웹 서핑 용도의 보급형 모델이 즉시 상용 적용 가능한 영역이며, 고부하 크리에이티브 작업까지 아우르는 범용 엔트리 라인업 구축은 제한된 폼팩터 테스트를 거친 초기 단계로 접근해야 합니다.",
+      "pmCategory": "결제·커머스",
+      "updatedAt": 1798047931378
+    },
     {
       "id": "mk-20261223-01",
       "tab": "mk",
