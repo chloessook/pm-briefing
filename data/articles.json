@@ -1,7 +1,255 @@
 {
-  "updatedAt": "2026-12-25T17:59:18.513Z",
-  "date": "2026-12-26",
+  "updatedAt": "2026-12-26T16:42:29.995Z",
+  "date": "2026-12-27",
   "articles": [
+    {
+      "id": "mk-20261227-01",
+      "tab": "mk",
+      "section": "종합",
+      "source": "매일경제",
+      "date": "2026-12-27",
+      "url": "https://www.mk.co.kr/news/stock/12243402",
+      "title": "외국인 팔자에도 ‘빚투’ 증가 조짐…신용융자잔고 15거래일 연속 증가",
+      "summary": "외국인의 지속적인 매도세에도 불구하고 코스닥 신용거래융자 잔고가 15거래일 연속 증가하며 빚투 현상이 심화되고 있습니다. 비반도체 업종으로의 순환매 유입이 개인 투자자들의 레버리지 투자 심리를 자극하는 주요 원인으로 작용하고 있습니다.",
+      "paragraphs": [
+        "코스닥 시장을 중심으로 신용거래융자 잔고가 26조 372억원을 기록하며 15거래일 연속 증가하는 흐름을 보이고 있습니다.",
+        "외국인 투자자들이 연속 매도세를 보이는 국면에서 비반도체 업종으로 매수세가 확산되는 순환매 장세가 펼쳐지고 있습니다.",
+        "이러한 시장 환경은 개인 투자자들의 단기 차익 실현 기대감과 맞물려 과도한 레버리지 투자 확대로 이어질 위험을 내포하고 있습니다."
+      ],
+      "pmPoint": "코스닥 신용거래융자 잔고가 15거래일 연속 증가해 26조원을 넘어선 가운데 비반도체 업종 순환매에 따른 개인 레버리지 투자가 급증하고 있습니다. PM 관점의 점검 포인트는 ① 매수 주문 화면 내 실시간 증거금률 변경 및 반대매매 위험 구간을 직관적으로 경고하는 모바일 UX, ② 신용잔고 급증 구간의 서버 부하 분산 아키텍처와 미체결 주문 폭주 시 주문 지연을 방지하는 가드레일 지표, ③ 규제 변화에 따른 레버리지 한도 조정 및 이상 거래 탐지 거버넌스 설계입니다. 현재는 실시간 위험 고지와 주문 안정성 확보가 즉시 프로덕션 적용 범위이며, 개인 투자자의 리스크 성향별 자동 차단 시스템은 시장 변동성 예측 정확도가 확보되기 전까지 초기 검증 단계로 구분해야 합니다.",
+      "pmCategory": "성장·지표",
+      "updatedAt": 1798303319759
+    },
+    {
+      "id": "mk-20261227-02",
+      "tab": "mk",
+      "section": "종합",
+      "source": "매일경제",
+      "date": "2026-12-27",
+      "url": "https://www.mk.co.kr/news/society/12243398",
+      "title": "“밀수범은 더 엄하게, 투약자는 사회로 복귀…마약청 신설할 때”",
+      "summary": "전직 대검 마약과장이 마약 범죄 대응을 위해 밀수범 엄벌과 투약자 재활을 이원화하는 마약청 신설 등 수사 체계 개편의 필요성을 제기했습니다. 수사 과정에서 피의자의 사생활 보호와 투약자 중심의 사회 복귀 지원이 시급하다고 지적했습니다.",
+      "paragraphs": [
+        "마약 범죄 수사 체계의 한계를 극복하기 위해 밀수와 유통은 엄단하고 투약자는 사회 복귀를 지원하는 전담 조직 신설이 주장되었습니다.",
+        "기존 수사 구조의 파편화로 인해 투약자를 검거하고도 경찰을 호출해야 하는 등 비효율적인 프로세스가 존재했습니다.",
+        "과거 고 이선균 사건과 같은 사례를 방지하기 위해 수사 진행 중 피의자의 사생활 보호와 인권 존중의 중요성이 강조되었습니다."
+      ],
+      "pmPoint": "마약 수사 과정에서의 권한 분산과 사생활 보호 부실 문제로 인해 수사 체계 개편과 전담 조직 신설 요구가 제기되고 있습니다. PM 관점의 점검 포인트는 ① 민감 수사 데이터 입력 시 불필요한 노출을 막고 단계별 접근 권한을 제어하는 워크플로우 UX, ② 분산된 수사 기관 간 데이터 연계 아키텍처와 민감 정보 암호화 및 유출 방지 가드레일 지표, ③ 법적 권한에 따른 엄격한 감사 로그 기록과 역할 기반 접근 제어(RBAC) 거버넌스 설계입니다. 현재는 민감 개인정보 마스킹 및 권한별 접근 제어 시스템 구축이 즉시 프로덕션 적용 범위이며, 기관 간 실시간 데이터 통합 자율 공유는 법적 책임 체계가 정립되기 전까지 초기 제한 검증 단계로 구분해야 합니다.",
+      "pmCategory": "신뢰·안전·규제",
+      "updatedAt": 1798303319759
+    },
+    {
+      "id": "mk-20261227-03",
+      "tab": "mk",
+      "section": "종합",
+      "source": "매일경제",
+      "date": "2026-12-27",
+      "url": "https://www.mk.co.kr/news/business/12243397",
+      "title": "냉동 떡갈비가 라자냐로, 맛밤이 티라미수로…연말 홈파티의 변신",
+      "summary": "CJ더마켓이 연말 홈파티를 겨냥해 냉동 간편식을 활용한 이색 레시피 쿠킹 클래스를 개최하고 고객 체험 혜택을 확대하고 있습니다. 493만 명의 회원을 보유한 플랫폼으로서 냉동 떡갈비나 맛밤 등 일상 식재료의 변신을 통해 고객 참여를 유도하고 있습니다.",
+      "paragraphs": [
+        "CJ더마켓은 연말 시즌을 맞아 2500여 명이 응모한 쿠킹 클래스를 개최하며 고객 체험형 마케팅을 강화하고 있습니다.",
+        "뉴욕 장금이로 불리는 이연주 셰프가 참여해 냉동 떡갈비와 맛밤 등 평범한 반찬을 라자냐와 티라미수로 변주하는 레시피를 선보였습니다.",
+        "493만 명의 회원 기반을 가진 플랫폼으로서 단순 상품 판매를 넘어 홈파티 트렌드에 맞춘 콘텐츠 경험을 확장하고 있습니다."
+      ],
+      "pmPoint": "CJ더마켓의 연말 쿠킹 클래스에 2500명이 응모하고 493만 회원을 대상으로 한 체험형 레시피 콘텐츠가 큰 호응을 얻고 있습니다. PM 관점의 점검 포인트는 ① 레시피 시청과 동시에 필요한 연관 냉동 상품을 원클릭으로 장바구니에 담는 커머스 온보딩 UX, ② 대규모 이벤트 응모 트래픽을 안정적으로 처리하는 서버 아키텍처와 품절 상품 실시간 재고 연동 가드레일 지표, ③ 회원 등급별 맞춤 혜택 제공과 마케팅 수신 동의 거버넌스 설계입니다. 현재는 영상 콘텐츠와 장바구니를 연결하는 프로모션 워크플로우 자동화가 즉시 프로덕션 적용 범위이며, AI 기반 개인화 레시피 자동 추천 고도화는 고객 취향 데이터가 축적되기 전까지 초기 검증 단계로 구분해야 합니다.",
+      "pmCategory": "결제·커머스",
+      "updatedAt": 1798303319759
+    },
+    {
+      "id": "mk-20261227-04",
+      "tab": "mk",
+      "section": "종합",
+      "source": "매일경제",
+      "date": "2026-12-27",
+      "url": "https://www.mk.co.kr/news/business/12243396",
+      "title": "“농구팀 이름 바꿔주세요” 1억달러 내건 페덱스…그런데 살아남은 캐나다 곰 [추동훈의 오리저널]",
+      "summary": "페덱스가 캐나다 프로농구팀의 구단명을 바꾸기 위해 1억 달러의 명명권을 제안했으나 거절당한 일화가 조명되었습니다. 186개 소포로 시작한 물류기업 페덱스가 회색곰을 상징으로 삼은 멤피스 팀의 끈기와 투혼에 주목한 배경이 소개되었습니다.",
+      "paragraphs": [
+        "글로벌 물류기업 페덱스는 과거 기마경찰 대신 회색곰을 선택한 캐나다 농구팀의 이름을 바꾸기 위해 1억 달러라는 거액의 명명권을 제안했습니다.",
+        "작은 소포 배송으로 시작해 거대 물류망을 구축한 페덱스의 도전 정신과 끈질긴 투혼은 멤피스 지역 연고 구단의 상징성과 맞닿아 있습니다.",
+        "기업의 대규모 투자와 마케팅 전략이 스포츠 팀의 정체성 및 지역 커뮤니티와 충돌하면서 벌어진 흥미로운 역사적 일화입니다."
+      ],
+      "pmPoint": "페덱스가 1억 달러의 명명권을 제안하며 스포츠 구단 브랜딩에 개입했으나 거절당한 사례는 대규모 자본 투자와 브랜드 정체성 간의 충돌을 보여줍니다. PM 관점의 점검 포인트는 ① 대규모 스폰서십 제안 및 계약 갱신 프로세스를 투명하게 관리하는 파트너십 워크플로우 UX, ② 브랜드 파트너십 변경에 따른 비용 대비 홍보 효과(ROI) 분석 아키텍처와 예산 집행 가드레일 지표, ③ 계약 조건 위반 방지 및 명명권 관련 법적 리스크를 검토하는 컴플라이언스 거버넌스 설계입니다. 현재는 파트너십 제안서 관리 및 예산 대시보드 구축이 즉시 프로덕션 적용 범위이며, 브랜드 가치 변동을 예측하는 자동화 모델 도입은 정성적 요소가 커서 초기 검증 단계로 구분해야 합니다.",
+      "pmCategory": "플랫폼·생태계",
+      "updatedAt": 1798303319759
+    },
+    {
+      "id": "mk-20261227-05",
+      "tab": "mk",
+      "section": "경제·AI",
+      "source": "매일경제",
+      "date": "2026-12-27",
+      "url": "https://www.mk.co.kr/news/economy/12243213",
+      "title": "“보험 설계사 바뀌더니 신경을 안쓰네요”…수수료 바꾸면 ‘고아계약’ 줄어들까",
+      "summary": "보험 가입 후 담당 설계사 퇴사로 관리 공백이 발생하는 고아계약 문제를 해결하기 위해 내년부터 판매수수료 제도 개편이 추진됩니다. 설계사 변경에 따른 고객 이탈과 관리 부실을 방지하기 위한 제도적 보완이 요구되고 있습니다.",
+      "paragraphs": [
+        "보험 계약자가 담당 설계사의 이직이나 퇴사로 인해 적절한 관리를 받지 못하는 고아계약 문제가 지속되고 있습니다. 이는 고객 만족도 저하와 계약 유지율 하락으로 직결되는 핵심 병목 중 하나입니다.",
+        "금융당국과 업계는 이러한 문제를 해결하기 위해 내년부터 보험 판매수수료 체계 개편을 검토하고 있습니다. 설계사 이탈 시에도 계약 관리가 지속되도록 인센티브 구조를 바꾸는 방안이 논의 중입니다.",
+        "서비스 연속성을 확보하기 위한 운영 프로세스 개선과 함께 고객 데이터 이관 자동화가 시급한 과제로 떠올랐습니다. 장기 계약 중심의 보험 산업 특성을 고려한 디지털 워크플로우 설계가 필수적입니다."
+      ],
+      "pmPoint": "보험 가입 후 담당 설계사 이직으로 계약 관리가 누락되는 고아계약 문제가 고객 이탈과 서비스 불만족을 유발하고 있습니다. PM 관점의 점검 포인트는 ① 설계사 변경 시 고객 온보딩 및 인수인계 프로세스를 자동화하는 화면 워크플로우 UX, ② 계약 유지율 및 사후 관리 응답 시간을 측정하는 핵심 KPI와 고객 불만 가드레일 지표, ③ 수수료 개편에 따른 원가 구조 변화와 권한 이관에 따른 감사 로그 거버넌스 설계입니다. 현재는 플랫폼 내 담당자 자동 배정 및 알림 자동화 기능이 즉시 상용 적용 가능한 영역이며, 수수료 분배 로직 개편과 연동된 정산 시스템의 완전 자동화는 이해관계자 조율이 필요해 초기 제한 검증 단계로 구분해야 합니다.",
+      "pmCategory": "결제·커머스",
+      "updatedAt": 1798303328474
+    },
+    {
+      "id": "mk-20261227-06",
+      "tab": "mk",
+      "section": "경제·AI",
+      "source": "매일경제",
+      "date": "2026-12-27",
+      "url": "https://www.mk.co.kr/news/economy/12243196",
+      "title": "李 대통령, 국힘 향해 “춘천은 되고 세종은 안되는 이유 궁금”",
+      "summary": "정치권에서 공공기관 및 한국은행의 지방 이전 공약을 두고 지역별 형평성 논란과 공방이 이어지고 있습니다. 정책 결정 과정의 일관성과 타당성에 대한 설명 책임이 강조되는 국면입니다.",
+      "paragraphs": [
+        "한국은행의 춘천 이전 공약과 세종 이전 논의를 둘러싸고 정치권 내에서 입장 차이가 팽팽하게 맞서고 있습니다. 지역 균형 발전과 공공기관 배치의 기준을 두고 설전이 오가는 상황입니다.",
+        "정책 수립 과정에서 지역별 형평성과 실행 가능성에 대한 객관적인 데이터와 설명이 부족하다는 지적이 나옵니다. 국민과 이해관계자를 납득시킬 수 있는 명확한 거버넌스 기준이 요구됩니다.",
+        "향후 주요 국가 시설의 이전 및 재검토 과정에서는 투명한 의사결정 프로세스와 공론화 절차가 필수적입니다. 감정에 호소하는 정치적 공방을 넘어선 데이터 기반의 타당성 검증이 필요합니다."
+      ],
+      "pmPoint": "공공기관 지방 이전 공약을 둘러싼 정치적 공방과 지역별 형평성 논란이 정책 결정의 불확실성을 키우고 있습니다. PM 관점의 점검 포인트는 ① 정책 수립 및 변경 이력을 투명하게 추적하는 대시보드 UX 및 이해관계자 커뮤니케이션 워크플로우, ② 이전 타당성 검증을 위한 비용-편익 분석 KPI 및 가드레일 지표, ③ 이해관계자 권한 관리 및 감사 추적을 위한 거버넌스 아키텍처 설계입니다. 현재는 정책 데이터 공개 및 시뮬레이션 결과 시각화가 즉시 적용 가능한 영역이며, 지자체 간 이해관계를 조율하는 전면적인 이전 계획의 자동 최적화는 사회적 합의가 선행되어야 하므로 초기 단계로 구분해야 합니다.",
+      "pmCategory": "신뢰·안전·규제",
+      "updatedAt": 1798303328474
+    },
+    {
+      "id": "mk-20261227-07",
+      "tab": "mk",
+      "section": "경제·AI",
+      "source": "매일경제",
+      "date": "2026-12-27",
+      "url": "https://www.mk.co.kr/news/economy/12243189",
+      "title": "AI 확산 땐 2035년 GDP 최대 6.94% ‘쑥’…금융업 고용은 감소",
+      "summary": "인공지능 도입으로 2035년 한국 GDP가 최대 6.94% 증가하는 반면, 금융업 고용은 최대 5.39% 감소할 것으로 전망됩니다. 생산성 향상과 고용 감소라는 양면적 영향에 대한 선제적 대응이 필요합니다.",
+      "paragraphs": [
+        "AI 기술의 급속한 확산은 기업 생산성을 4.5% 이상 끌어올리며 국가 경제 전반에 긍정적인 성장을 견인할 것으로 분석됩니다. 기술 도입 여부가 미래 국가 경쟁력을 좌우하는 핵심 변수로 자리 잡았습니다.",
+        "그러나 이러한 생산성 향상의 이면에는 전통 산업, 특히 금융업을 중심으로 한 고용 감소 압력이 뚜렷하게 나타납니다. 자동화로 인한 일자리 대체 현상이 구체적인 수치로 경고되고 있습니다.",
+        "기술 도입의 거시경제적 편익을 극대화하는 동시에 노동 시장의 충격을 완화할 제도적 보완책이 시급합니다. 산업 구조 재편에 맞춘 인력 재교육과 직무 전환 프로그램 설계가 요구됩니다."
+      ],
+      "pmPoint": "인공지능 확산에 따른 국가 GDP 성장과 금융업 고용 감소라는 양면적 지표가 동시에 대두되면서 산업 구조 재편 압력이 커지고 있습니다. PM 관점의 점검 포인트는 ① AI 도입 부서의 업무 전환 및 리스킬링 과정을 지원하는 온보딩 UX, ② 생산성 향상률과 고용 유지율을 동시에 모니터링하는 핵심 KPI 및 인력 감소 가드레일 지표, ③ 자동화 솔루션 도입에 따른 원가 절감과 인프라 투자 비용의 트레이드오프 분석 및 거버넌스 설계입니다. 현재는 반복 업무 자동화를 통한 기업 내 생산성 지표 대시보드 구축이 즉시 프로덕션 적용 범위이며, 고용 구조 전체의 연착륙을 유도하는 정책 연계형 자동화 시스템은 장기 검증 단계로 구분해야 합니다.",
+      "pmCategory": "성장·지표",
+      "updatedAt": 1798303328474
+    },
+    {
+      "id": "mk-20261227-08",
+      "tab": "mk",
+      "section": "경제·AI",
+      "source": "매일경제",
+      "date": "2026-12-27",
+      "url": "https://www.mk.co.kr/news/economy/12243179",
+      "title": "현실 깨우는 청년의 말, 동화 같은 권력의 말 [논설실 Pick]",
+      "summary": "기성세대의 안락한 허구와 대비되는 청년층의 현실 인식과 민주주의 시뮬레이션 알고리즘적 사고가 주목받고 있습니다. 유발 하라리의 통찰을 인용하며 권력의 안일한 태도를 비판하는 목소리가 커지고 있습니다.",
+      "paragraphs": [
+        "인류가 허구를 믿는 능력을 통해 생존해왔듯, 기성세대의 권력 역시 안락한 서사와 거짓말에 의존하는 경향이 있습니다. 그러나 청년들은 민주주의를 시뮬레이션 알고리즘처럼 냉정하게 분석하며 현실을 직시합니다.",
+        "복잡한 사회 현상을 단순한 이념이나 동화 같은 서사로 포장하려는 시도는 데이터 기반의 청년 세대에게 통하지 않습니다. 권력 구조와 시스템의 본질을 투명하게 드러내는 소통이 요구됩니다.",
+        "디지털 시대의 정보 환경에서 자란 세대는 시스템의 오류와 허점을 빠르게 간파합니다. 따라서 정책과 리더십 전반에서 투명성과 실증적 근거에 기반한 의사결정이 필수가 되었습니다."
+      ],
+      "pmPoint": "기성세대의 안락한 서사와 청년층의 알고리즘적 현실 인식 간 괴리가 사회적 소통의 병목으로 작용하고 있습니다. PM 관점의 점검 포인트는 ① 복잡한 정책 및 시스템의 작동 원리를 직관적으로 이해시키는 데이터 시각화 UX, ② 사용자 참여율과 피드백 반영 속도를 측정하는 핵심 KPI 및 여론 왜곡 방지 가드레일, ③ 투명한 정보 공개와 허위 정보 차단을 위한 거버넌스 및 권한 통제 아키텍처 설계입니다. 현재는 정제된 데이터를 바탕으로 한 투명한 지표 대시보드와 피드백 수집 채널 운영이 즉시 적용 가능한 영역이며, 알고리즘을 통한 사회적 합의 도출의 완전 자동화는 편향성 검증이 더 필요하므로 초기 제한 검증 단계로 구분해야 합니다.",
+      "pmCategory": "사용자·UX",
+      "updatedAt": 1798303328474
+    },
+    {
+      "id": "tech-20261227-01",
+      "tab": "tech",
+      "section": "AI & Startups",
+      "source": "TechCrunch",
+      "date": "2026-12-27",
+      "url": "https://techcrunch.com/2026/12/26/the-17-top-automotive-transportation-space-and-defense-tech-startups-from-disrupt-startup-battlefield/",
+      "title": "The 17 top automotive, transportation, space, and defense tech startups from Disrupt Startup Battlefield",
+      "titleKo": "디스럽트 스타트업 배틀필드 선정 상위 자동차, 운송, 우주, 방산 분야 기술 스타트업 17개사",
+      "cefr": "B1",
+      "summaryEn": "TechCrunch highlights the top automotive, transportation, space, and defense tech startups selected from thousands of applicants in the Disrupt Startup Battlefield 200. These companies showcase innovative solutions designed to transform physical industries and complex engineering domains.",
+      "summaryKo": "테크크런치는 디스럽트 스타트업 배틀필드 200에 수천 명의 지원자 중 선정된 최고의 자동차, 운송, 우주 및 방산 기술 스타트업을 조명합니다. 이 기업들은 전통적인 물리 산업과 복잡한 엔지니어링 영역을 혁신하도록 설계된 솔루션을 선보입니다.",
+      "paragraphsEn": [
+        "Every year, TechCrunch's Startup Battlefield pitch contest attracts thousands of applicants hoping to secure visibility and funding. Out of this massive pool, a select group of 200 companies is chosen for their exceptional potential and disruptive technology. The recent selection highlights ventures focusing specifically on automotive, transportation, space, and defense sectors.",
+        "These industries have traditionally been slow to adopt early-stage software innovations due to high regulatory barriers and capital intensity. However, the featured startups are bringing software-defined agility and advanced hardware solutions to these heavy domains. Their innovations range from autonomous navigation systems to aerospace manufacturing enhancements.",
+        "Reviewing this curated list offers investors and industry insiders a clear window into where early-stage capital is flowing. It demonstrates how modern tech stacks are infiltrating physical engineering environments. Ultimately, these startups represent the next wave of infrastructure-level transformations."
+      ],
+      "paragraphsKo": [
+        "매년 테크크런치의 스타트업 배틀필드 피치 콘테스트는 인지도와 투자를 확보하려는 수천 명의 지원자를 끌어모읍니다. 이 방대한 풀에서 뛰어난 잠재력과 파괴적 기술을 가진 200개의 선별된 기업 그룹이 선택됩니다. 이번 선정은 특히 자동차, 운송, 우주, 방산 부문에 초점을 맞춘 벤처 기업들을 조명합니다.",
+        "이들 산업은 높은 규제 장벽과 자본 집약성 때문에 전통적으로 초기 소프트웨어 혁신의 수용이 느렸습니다. 그러나 주목받은 스타트업들은 이러한 중후장대 도메인에 소프트웨어 정의 민첩성과 첨단 하드웨어 솔루션을 불어넣고 있습니다. 이들의 혁신은 자율주행 내비게이션 시스템부터 항공우주 제조 공정 개선까지 다양합니다.",
+        "엄선된 이 목록을 검토하면 투자자와 업계 관계자들에게 초기 자본이 어디로 흘러가고 있는지 명확한 통찰을 제공합니다. 이는 현대적인 기술 스택이 물리적 엔지니어링 환경에 어떻게 침투하고 있는지 보여줍니다. 궁극적으로 이 스타트업들은 인프라 수준의 다음 혁신 물결을 대표합니다."
+      ],
+      "pmPoint": "자동차 및 방산 기술 스타트업 발굴 과정에서 수천 개 지원사 중 초기 필터링과 실사 병목은 물리적 하드웨어 검증과 규제 준수 여부의 불확실성에서 기인합니다. PM 관점의 점검 포인트는 ① 방대산 피치 데이터와 기술 스펙을 자동 분류해 초기 스크리닝 마찰을 줄이는 평가 워크플로우 UX와 파이프라인, ② 지원서 채택률뿐 아니라 후속 투자 유치율·특허 등록수·기술 실현 가능성을 함께 보는 품질 가드레일과 KPI, ③ 민감한 방산·우주 기술 데이터 유출을 방지하는 접근 제어 및 보안 거버넌스입니다. 현재는 유망 초기 스타트업 소싱 및 데이터베이스화가 즉시 상용 적용 가능한 영역이며, 실제 물리 하드웨어의 대규모 양산 검증이나 국방 인증 획득은 전문 심사위원을 전제한 초기 보조 단계로 범위를 제한해야 합니다.",
+      "pmCategory": "플랫폼·생태계",
+      "updatedAt": 1798303336307
+    },
+    {
+      "id": "tech-20261227-02",
+      "tab": "tech",
+      "section": "AI & Startups",
+      "source": "TechCrunch",
+      "date": "2026-12-27",
+      "url": "https://techcrunch.com/2026/12/26/the-18-top-ag-food-energy-and-clean-tech-startups-from-disrupt-startup-battlefield/",
+      "title": "The 18 top ag, food, energy, and clean tech startups from Disrupt Startup Battlefield",
+      "titleKo": "디스럽트 스타트업 배틀필드 선정 상위 농업, 식품, 에너지, 청정 기술 스타트업 18개사",
+      "cefr": "B1",
+      "summaryEn": "TechCrunch features the leading agricultural, food, energy, and clean tech startups from the Disrupt Startup Battlefield cohort. These selected companies focus on sustainable innovation, addressing critical resource and environmental challenges globally.",
+      "summaryKo": "테크크런치는 디스럽트 스타트업 배틀필드 그룹에서 선정한 주요 농업, 식품, 에너지, 청정 기술 스타트업을 소개합니다. 이 선정 기업들은 전 세계적인 자원 및 환경 문제를 해결하는 지속 가능한 혁신에 초점을 맞추고 있습니다.",
+      "paragraphsEn": [
+        "The Disrupt Startup Battlefield platform continues to serve as a launchpad for visionary founders tackling global systemic challenges. In the agtech, food, energy, and clean tech categories, this year's selectees present compelling hardware and software solutions. These innovations are designed to make supply chains more resilient and eco-friendly.",
+        "Investors are increasingly looking toward climate tech and sustainable food systems as long-term growth markets rather than niche impact plays. The featured startups leverage advanced analytics, biotechnology, and renewable energy distribution models to optimize efficiency. By doing so, they target massive addressable markets with urgent sustainability mandates.",
+        "Profiling these top startups sheds light on the commercial viability of next-generation environmental technologies. It also provides a benchmark for founders navigating complex regulatory landscapes in energy and agriculture. Ultimately, these ventures highlight the fusion of profitability and environmental stewardship."
+      ],
+      "paragraphsKo": [
+        "디스럽트 스타트업 배틀필드 플랫폼은 전 세계적인 체계적 과제를 해결하는 비전 있는 창업가들을 위한 발판 역할을 계속하고 있습니다. 농업 기술, 식품, 에너지 및 청정 기술 범주에서 올해 선정된 기업들은 매력적인 하드웨어 및 소프트웨어 솔루션을 선보입니다. 이러한 혁신은 공급망을 더욱 탄력적이고 친환경적으로 만들도록 설계되었습니다.",
+        "투자자들은 기후 기술과 지속 가능한 식품 시스템을 틈새 임팩트 투자가 아닌 장기 성장 시장으로 점점 더 주목하고 있습니다. 주목받은 스타트업들은 고급 분석, 생명공학, 재생에너지 유통 모델을 활용하여 효율성을 최적화합니다. 이를 통해 긴급한 지속 가능성 요구가 있는 거대한 유효 시장을 겨냥합니다.",
+        "이들 상위 스타트업을 조명함으로써 차세대 환경 기술의 상업적 타당성이 밝혀집니다. 또한 에너지 및 농업 분야의 복잡한 규제 환경을 탐색하는 창업가들에게 기준점을 제공합니다. 궁극적으로 이 벤처 기업들은 수익성과 환경 보호의 융합을 보여줍니다."
+      ],
+      "pmPoint": "청정 에너지 및 농업 기술 스타트업 평가 과정에서 다면적이고 비정형화된 임팩트 지표를 비교하는 병목은 환경 성과 측정 기준의 표준화 부재와 긴 검증 주기에서 비롯됩니다. PM 관점의 점검 포인트는 ① 탄소 감축량과 자원 효율성 데이터를 표준화하여 수집·비교하는 대시보드 UX와 데이터 파이프라인, ② 투자 유치 성공률뿐 아니라 실제 온실가스 감축 효과·단위 경제성·자원 투입 대비 산출률을 함께 보는 성과 가드레일과 KPI, ③ 환경 규제 준수 여부와 데이터 투명성을 보장하는 감사 가능 권한 및 거버넌스입니다. 현재는 유망 친환경 벤처 발굴 및 피치 심사 자동화가 즉시 상용 적용 가능한 영역이며, 실제 필드에서의 대규모 에너지망 연동이나 장기 농업 수확량 실증은 전문가 검증을 전제한 초기 보조 단계로 범위를 제한해야 합니다.",
+      "pmCategory": "신뢰·안전·규제",
+      "updatedAt": 1798303336307
+    },
+    {
+      "id": "tech-20261227-03",
+      "tab": "tech",
+      "section": "AI & Startups",
+      "source": "TechCrunch",
+      "date": "2026-12-27",
+      "url": "https://techcrunch.com/2026/12/25/meet-the-new-european-unicorns-of-2026/",
+      "title": "A look back at the European unicorns of 2026",
+      "titleKo": "2026년 유럽의 유니콘 기업들을 돌아보다",
+      "cefr": "B2",
+      "summaryEn": "Europe generated 57 new unicorns in 2026, averaging more than one new billion-dollar startup every week. This reflects a resilient venture ecosystem despite global economic shifts.",
+      "summaryKo": "유럽은 2026년에 57개의 새로운 유니콘을 배출하여 매주 평균 한 개 이상의 10억 달러 가치 스타트업을 탄생시켰습니다. 이는 글로벌 경제 변화에도 불구하고 회복력 있는 벤처 생태계를 반영합니다.",
+      "paragraphsEn": [
+        "The European tech ecosystem experienced a notable surge in venture creation throughout 2026. A total of 57 new unicorns emerged across various technology sectors, defying broader macroeconomic headwinds.",
+        "This rapid pace of value creation means that more than one billion-dollar company was founded or scaled to milestone status every single week. Artificial intelligence, climate tech, and enterprise software led this unprecedented wave.",
+        "Industry analysts attribute this growth to maturing local venture capital networks and stronger cross-border collaboration. These milestones signal a structural shift in Europe's ability to globally scale homegrown tech giants."
+      ],
+      "paragraphsKo": [
+        "유럽 테크 생태계는 2026년 한 해 동안 주목할 만한 벤처 창출 급증세를 겪었습니다. 거시경제적 역풍에도 불구하고 다양한 기술 부문에서 총 57개의 새로운 유니콘이 등장했습니다.",
+        "이러한 빠른 가치 창출 속도는 매주 1개 이상의 10억 달러 기업이 설립되거나 마일스톤 단계로 성장했음을 의미합니다. 인공지능, 기후 기술, 엔터프라이즈 소프트웨어가 이러한 전례 없는 물결을 주도했습니다.",
+        "업계 분석가들은 이러한 성장의 원인을 성숙해진 지역 벤처캐피탈 네트워크와 강화된 국경 간 협력에서 찾고 있습니다. 이러한 이정표는 토종 기술 거기업을 전 세계적으로 확장할 수 있는 유럽의 구조적 변화를 시사합니다."
+      ],
+      "pmPoint": "유럽 테크 생태계가 2026년 한 해 동안 주당 1개꼴인 57개의 신규 유니콘을 배출했으나, 실제 글로벌 시장에서의 장기 생존율은 여전히 초기 자금 조달 의존도와 규제 마찰에 좌우됩니다. PM 관점의 점검 포인트는 ① 초기 고성장 지표와 실제 유지 비용 간의 단절을 막는 단위 경제학 및 수익화 파이프라인, ② 규제 준수 비용과 해외 진출 시의 거버넌스 및 데이터 권한 관리, ③ 투자 유치 주기와 제품 로드맵 간의 정합성을 유지하는 가드레일 메트릭스입니다. 현재는 개별 스타트업의 공격적인 투자 유치와 스케일업 실행이 즉시 적용 가능한 영역이나, 전 세계적 거시 변동성에 대응하는 지속 가능한 비즈니스 모델 구축은 신중한 초기 검토가 필요합니다.",
+      "pmCategory": "성장·지표",
+      "updatedAt": 1798303343207
+    },
+    {
+      "id": "tech-20261227-04",
+      "tab": "tech",
+      "section": "AI & Startups",
+      "source": "TechCrunch",
+      "date": "2026-12-27",
+      "url": "https://techcrunch.com/2026/12/25/2026-was-the-year-ai-pace-quitting-became-a-thing/",
+      "title": "2026 was the year AI pace-quitting became a thing",
+      "titleKo": "2026년은 AI 페이스 쿼팅(속도에 지친 퇴사)이 대두된 해였습니다",
+      "cefr": "C1",
+      "summaryEn": "AI researchers are increasingly pace-quitting their jobs out of concern that rapid development is bypassing safety protocols. This trend is driving intensified calls for regulation that will likely reshape the path toward superintelligence.",
+      "summaryKo": "AI 연구원들이 급격한 개발이 안전 프로토콜을 우회하고 있다는 우려 속에 자발적 퇴사인 '페이스 쿼팅'을 늘리고 있습니다. 이러한 추세는 초지능을 향한 개발 경로를 재편할 규제에 대한 목소리를 더욱 높이고 있습니다.",
+      "paragraphsEn": [
+        "The rapid push toward advanced artificial intelligence has triggered a new professional phenomenon known as pace-quitting among top-tier researchers. Instead of traditional burnout, scientists are leaving high-profile labs because they feel institutional velocity leaves no room for rigorous safety alignment. This ethical and operational friction threatens to create talent drains in the most critical sectors of foundational AI development.",
+        "As internal dissent grows, external scrutiny follows, leading to a profound shift in the political and regulatory landscape surrounding tech giants. Lawmakers are seizing upon these insider warnings to draft stringent compliance frameworks focused on containment and transparency. Consequently, organizations can no longer rely on unbridled velocity without risking catastrophic loss of institutional knowledge and public trust.",
+        "Looking ahead, the balance of power in the AI race is pivoting from pure compute accumulation to governance and talent retention. Companies that fail to establish credible safety boards and ethical guardrails will struggle to recruit and retain the minds necessary for breakthrough research. Ultimately, the events of 2026 mark a structural maturation point where safety constraints become core to commercial viability."
+      ],
+      "paragraphsKo": [
+        "고성능 인공지능을 향한 급격한 질주는 최정상급 연구원들 사이에서 '페이스 쿼팅'으로 알려진 새로운 직업적 현상을 촉발했습니다. 전통적인 번아웃 대신 과학자들은 조직의 개발 속도가 엄격한 안전 정렬을 위한 여지를 남기지 않는다고 느껴 유명 연구소를 떠나고 있습니다. 이러한 윤리적 및 운영적 마찰은 기초 AI 개발의 가장 핵심적인 부문에서 인재 유출을 초래할 위협이 되고 있습니다.",
+        "내부의 불만이 커짐과 동시에 외부의 감시가 이어지면서 테크 거기업들을 둘러싼 정치 및 규제 환경에 급격한 변화가 일어나고 있습니다. 입법가들은 이러한 내부자들의 경고를 활용하여 통제와 투명성에 초점을 맞춘 엄격한 컴플라이언스 프레임워크를 입안하고 있습니다. 결과적으로 기업들은 치명적인 조직 지식 및 대중의 신뢰 상실 위험을 감수하지 않고는 제동 장치 없는 속도전에 의존할 수 없게 되었습니다.",
+        "향후 AI 경쟁에서의 권력 균형은 순수한 컴퓨팅 자원 축적에서 거버넌스와 인재 유지로 이동하고 있습니다. 신뢰할 수 있는 안전 위원회와 윤리적 가드레일을 구축하지 못하는 기업은 혁신적인 연구에 필요한 인재를 채용하고 유지하는 데 어려움을 겪을 것입니다. 궁극적으로 2026년의 사건들은 안전 제약이 상업적 생존 가능성의 핵심이 되는 구조적 성숙기를 나타냅니다."
+      ],
+      "pmPoint": "AI 연구소의 급격한 개발 속도와 안전 검증 소홀로 인한 핵심 인재의 자발적 이탈 현상은 장기적인 로드맵과 기술 부채 관리의 구조적 결함을 드러냅니다. PM 관점의 점검 포인트는 ① 연구원 내부 고발 및 윤리적 우려를 익명으로 수집하고 조율하는 내부 거버넌스 UX와 피드백 파이프라인, ② 모델 개발 속도뿐 아니라 안전 얼라인먼트 검증 주기를 함께 추적하는 리스크 가드레일과 SLA, ③ 규제 변화에 대응하여 외부 감사 로그를 투명하게 기록하고 권한을 분리하는 컴플라이언스 아키텍처입니다. 현재는 오픈소스 기반의 기초 안전 검증 도구와 내부 윤리 가이드라인 수립이 즉시 상용 적용 가능한 영역이며, 전사적 개발 파이프라인에 구속력 있는 외부 규제 프레임워크를 전면 도입하는 것은 추가적인 법적 조율이 필요한 초기 단계입니다.",
+      "pmCategory": "신뢰·안전·규제",
+      "updatedAt": 1798303349995
+    },
     {
       "id": "mk-20261226-01",
       "tab": "mk",
