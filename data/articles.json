@@ -1,7 +1,307 @@
 {
-  "updatedAt": "2026-12-30T01:04:47.868Z",
-  "date": "2026-12-30",
+  "updatedAt": "2026-12-30T18:48:00.612Z",
+  "date": "2026-12-31",
   "articles": [
+    {
+      "id": "mk-20261231-01",
+      "tab": "mk",
+      "section": "종합",
+      "source": "매일경제",
+      "date": "2026-12-31",
+      "url": "https://www.mk.co.kr/news/society/12246550",
+      "title": "“누가 쓰러졌어요” 운전대 놓고 달려간 버스 기사들…이틀 연속 출근길 기적",
+      "summary": "출근길 버스 내에서 의식을 잃고 쓰러진 승객을 버스 기사들이 침착한 심폐소생술로 잇따라 구조했습니다. 회사의 정기적인 안전 교육과 주변 시민들의 적극적인 협조가 생명을 구하는 결정적 계기가 되었습니다.",
+      "paragraphs": [
+        "출근길 버스 운행 중 승객이 갑자기 의식을 잃고 쓰러지는 응급 상황이 발생했습니다. 운전 중이던 버스 기사는 즉시 차량을 안전한 곳에 멈추고 승객에게 달려가 응급 조치를 시행했습니다.",
+        "기사는 평소 회사가 제공하는 정기 응급처치 교육 덕분에 당황하지 않고 심폐소생술을 정확히 실시할 수 있었습니다. 주변에 있던 시민들도 함께 구급차를 부르고 구조를 도와 소중한 생명을 구할 수 있었습니다.",
+        "이번 사건은 현장 실무에서 정기적인 안전 교육과 매뉴얼 숙지가 얼마나 중요한지 보여주는 대표적인 사례입니다. 위기 상황 발생 시 신속한 초기 대응과 협업 체계의 가치를 다시 한번 입증했습니다."
+      ],
+      "pmPoint": "출근길 버스 내 응급 상황에서 기사의 신속한 심폐소생술과 시민 협조로 승객을 구조한 사실은 위기 관리의 중요성을 보여줍니다. PM 관점의 점검 포인트는 ① 돌발 응급 상황 발생 시 운전자의 즉시 정차 및 신고를 돕는 간소화된 원터치 비상 워크플로우 UX, ② 긴급 출동 연계 시간과 승객 생존율을 추적하는 핵심 KPI 및 오작동 신고 방지 가드레일, ③ 비상 대응 매뉴얼 이행 여부와 시민 협조 이력을 기록하는 감사 로그 거버넌스 설계입니다. 현재는 차량 내 비상 통신 및 관제 시스템 연동이 즉시 적용 가능한 영역이며, 승객 생체 데이터 실시간 모니터링 기반의 사전 예측은 프라이버시와 기술적 한계가 있어 초기 검증 단계로 구분해야 합니다.",
+      "pmCategory": "신뢰·안전·규제",
+      "updatedAt": 1798656410257
+    },
+    {
+      "id": "mk-20261231-02",
+      "tab": "mk",
+      "section": "종합",
+      "source": "매일경제",
+      "date": "2026-12-31",
+      "url": "https://www.mk.co.kr/news/society/12246538",
+      "title": "“몰래라도 제발”…딸 의식 회복 오보에 애끓는 ‘인천 흉기난동’ 피해자 母",
+      "summary": "인천 남동구 흉기 난동 사건으로 중태에 빠진 피해자 나예솔 씨가 의식을 회복했다는 일부 언론 보도는 사실이 아닌 것으로 확인됐다. 나씨의 어머니는 딸이 여전히 의식을 찾지 못한 상..",
+      "paragraphs": [
+        "인천 남동구 흉기 난동 사건으로 중태에 빠진 피해자 나예솔 씨의 의식 회복과 관련된 일부 언론 보도는 사실이 아닌 것으로 최종 확인되었습니다.",
+        "피해자의 어머니는 딸이 여전히 의식을 찾지 못한 절망적인 상황에서 오보로 인해 큰 고통을 겪었다며 애끓는 심경을 토로했습니다.",
+        "정확하지 않은 정보의 확산은 피해자 가족에게 치명적인 상처를 주며 사회적 불신을 가중시키는 심각한 부작용을 낳고 있습니다."
+      ],
+      "pmPoint": "흉기 난동 사건 피해자의 의식 회복 여부에 대한 오보로 인해 가족이 겪는 고통이 보도되며 정보 검증의 부재가 드러났습니다. PM 관점의 점검 포인트는 ① 실시간 속보 작성 및 편집 화면에서 미확인 정보 확산을 막는 팩트체크 필수 입력 필드 UX, ② 오보율과 정정 보도 노출 속도를 측정하는 신뢰도 KPI 및 엠바고 가드레일, ③ 공식 의료진 확인 전 외부 소스 인용을 원천 차단하는 권한 관리 거버넌스 설계입니다. 현재는 기사 발행 전 복수 승인 프로세스 도입이 즉시 프로덕션 적용 범위이며, AI 기반 실시간 오보 자동 필터링은 문맥 오인 엣지 케이스로 인해 신중한 제한 검증 단계로 구분해야 합니다.",
+      "pmCategory": "신뢰·안전·규제",
+      "updatedAt": 1798656410257
+    },
+    {
+      "id": "mk-20261231-03",
+      "tab": "mk",
+      "section": "종합",
+      "source": "매일경제",
+      "date": "2026-12-31",
+      "url": "https://www.mk.co.kr/news/politics/12246504",
+      "title": "李대통령 “흰옷 입은 사람들, 흙탕물도 크게 보인다”…靑 직원들에 당부",
+      "summary": "이재명 대통령이 30일 청와대 직원 200여명과 도시락 오찬을 함께하며 연말 격려에 나섰다. 청와대에서 오랫동안 근무한 행정관과 행정요원들이 한자리에 모인 대규모 오찬은 이 대통령..",
+      "paragraphs": [
+        "이재명 대통령은 청와대 직원 200여 명과 함께 도시락 오찬을 갖고 연말을 맞아 그간의 노고를 격려했습니다.",
+        "오랫동안 청와대에서 근무해온 행정관과 행정요원들이 한자리에 모여 소통하는 대규모 오찬 행사가 진행되었습니다.",
+        "대통령은 공직자로서의 높은 도덕성과 책임감을 강조하며 내부 통제와 철저한 업무 관리를 당부했습니다."
+      ],
+      "pmPoint": "대통령의 청와대 직원 격려 오찬과 공직 기강 당부 메시지는 내부 조직 관리와 소통의 중요성을 보여줍니다. PM 관점의 점검 포인트는 ① 대규모 내부 타운홀 미팅 및 피드백 수집을 위한 모바일 설문 대시보드 UX, ② 직원 참여율과 의견 반영 속도를 추적하는 내부 만족도 KPI 및 정보 유출 방지 가드레일, ③ 민감한 내부 커뮤니케이션 데이터 접근 제어 및 감사 로그 거버넌스 설계입니다. 현재는 임직원 소통 포털과 피드백 수집 도구의 고도화가 즉시 적용 가능한 영역이며, 조직 문화 지표를 통한 이탈 예측 모델 구축은 데이터 표본 부족으로 초기 탐색 단계로 구분해야 합니다.",
+      "pmCategory": "조직·협업",
+      "updatedAt": 1798656410257
+    },
+    {
+      "id": "mk-20261231-04",
+      "tab": "mk",
+      "section": "종합",
+      "source": "매일경제",
+      "date": "2026-12-31",
+      "url": "https://www.mk.co.kr/news/politics/12246501",
+      "title": "‘연세대(서울)’ 썼던 한준호…이제서야 모교에 졸업증명서 증빙하며 사과",
+      "summary": "‘학력 부풀리기’ 논란이 불거진 한준호 행정안전부 장관이 모교인 연세대 미래캠퍼스 총학생회에 사과문을 전달했다. 졸업증명서 등 학력 관련 증빙자료도 함께 보냈다. 30일 행정안전부..",
+      "paragraphs": [
+        "학력 부풀리기 논란에 휘말린 한준호 행정안전부 장관이 모교인 연세대 미래캠퍼스 총학생회에 공식 사과문을 전달했습니다.",
+        "한 장관 측은 논란이 된 학력 표기 오류를 시정하고 졸업증명서 등 관련 증빙 자료를 함께 첨부해 제출했습니다.",
+        "공직자의 이력 검증과 투명성 확보가 사회적으로 중요한 화두로 떠오르며 철저한 사전 검증 시스템의 필요성이 대두되었습니다."
+      ],
+      "pmPoint": "장관의 학력 표기 논란 및 증빙 자료 제출은 공공 이력 데이터의 투명성 부재와 검증 프로세스 한계를 드러냈습니다. PM 관점의 점검 포인트는 ① 프로필 등록 시 외부 공인 기관 API를 연동해 학력을 자동 검증하는 온보딩 워크플로우 UX, ② 이력 검증 완료율과 오류 신고 처리 시간을 추적하는 정확성 KPI 및 허위 입력 방지 가드레일, ③ 민감 개인정보 암호화와 문서 진위 확인 기록을 남기는 거버넌스 설계입니다. 현재는 OpenAPI를 통한 학력 수동 첨부 및 관리자 승인 프로세스가 즉시 적용 가능하며, 블록체인 기반 탈중앙화 이력 증명은 인프라 성숙도와 비용 문제로 초기 검증 단계로 구분해야 합니다.",
+      "pmCategory": "신뢰·안전·규제",
+      "updatedAt": 1798656410257
+    },
+    {
+      "id": "mk-20261231-05",
+      "tab": "mk",
+      "section": "경제·AI",
+      "source": "매일경제",
+      "date": "2026-12-31",
+      "url": "https://www.mk.co.kr/news/economy/12246436",
+      "title": "“AI한테까지 갑질 당할순 없잖아요”…콜센터 상담사 보호 지침 봤더니",
+      "summary": "공공기관 콜센터에서 AI 대리전화가 두 달 새 50배 폭증하며 현장 마비가 우려되자, 정부가 AI 비서의 동일 민원 반복 시 통화 종료를 허용하는 상담사 보호 지침을 마련했습니다.",
+      "paragraphs": [
+        "공공기관 콜센터에 도입된 AI 대리전화가 두 달 사이에 50배나 폭증하면서 장시간 및 반복 통화로 인해 현장 상담사들의 업무 마비가 심각해지고 있습니다.",
+        "이에 정부는 AI가 인간임을 숨기거나 욕설과 반말을 하더라도 상담사가 통화를 종료할 수 없던 기존 관행을 깨고, 동일 민원 반복 시 전화를 끊을 수 있도록 하는 보호 지침을 발표했습니다.",
+        "다만 재난 등 긴급 신고의 경우 AI 대리전화라 하더라도 우선 접수해야 하는 예외 규정을 두어 실제 위기 상황 대응 공백을 방지하고자 했습니다."
+      ],
+      "pmPoint": "공공기관 콜센터에 도입된 AI 대리전화가 두 달 만에 50배 폭증하여 상담사 업무가 마비되고 동일 민원 반복과 욕설 응대로 병목이 발생하고 있습니다. PM 관점의 점검 포인트는 ① AI 대리전화 인입 시 화면 상단에 명확한 식별 배지와 누적 통화 횟수를 실시간 노출하는 에이전트 UX, ② 동일 민원 3회 반복 및 욕설 감지 시 자동 통화 종료 및 에스컬레이션 트리거 규칙, ③ 긴급 재난 신고 누락을 막기 위한 예외 처리 및 감사 로그 거버넌스 설계입니다. 현재는 반복 민원 자동 차단과 긴급 신고 우선 접수 라우팅이 즉시 프로덕션 적용 영역이며, AI의 인간 사칭 원천 차단과 고도화된 악성 패턴 학습은 추가 검증이 필요한 초기 단계입니다.",
+      "pmCategory": "신뢰·안전·규제",
+      "updatedAt": 1798656436855
+    },
+    {
+      "id": "mk-20261231-06",
+      "tab": "mk",
+      "section": "경제·AI",
+      "source": "매일경제",
+      "date": "2026-12-31",
+      "url": "https://www.mk.co.kr/news/economy/12246346",
+      "title": "[2027 신년기획] 정부지원 업고 물량 공세 … 中 기술 쓰나미에 韓 제조업 '벼랑끝'",
+      "summary": "국내 스마트폰 기판 제작 등 제조업 분야가 정부 지원을 업은 중국 업체의 미세 배선 공정 등 물량 공세와 기술 추격으로 벼랑 끝 위기에 직면했습니다.",
+      "paragraphs": [
+        "국내 스마트폰 기판을 제작하는 A사는 좁은 면적에 가느다란 회로를 촘촘히 넣는 미세 배선 공정에서 중국 업체의 거센 추격으로 큰 위기를 맞고 있습니다.",
+        "중국 제조업체들은 막대한 정부 지원을 바탕으로 한 물량 공세를 펼치며 국내 기업의 핵심 시장 점유율을 빠르게 잠식하고 있습니다.",
+        "기술력 격차가 빠르게 좁혀지는 상황에서 국내 제조업계는 단순한 원가 절감을 넘어선 초격차 기술 확보와 대응 전략 마련이 시급한 실정입니다."
+      ],
+      "pmPoint": "중국 제조업체들이 막대한 정부 지원을 업고 미세 배선 공정 등 고사양 영역까지 물량 공세를 펼치면서 국내 스마트폰 기판 기업들이 원가 경쟁력 한계에 직면했습니다. PM 관점의 점검 포인트는 ① 공정 데이터 실시간 수집을 통한 수율 개선 대시보드와 불량 원인 추적 워크플로우, ② 고사양 미세 배선 생산 라인의 단위당 원가와 수율 변동성을 추적하는 핵심 KPI 지표, ③ 공정 자동화 솔루션 도입 시 품질 데이터 보안 및 레거시 장비 연동 거버넌스 구축입니다. 현재는 기존 공정의 실시간 모니터링과 수율 최적화 대시보드 구축이 즉시 적용 가능한 영역이며, 중국 업체의 물량 공세를 구조적으로 방어할 신공정 원천 기술 상용화는 장기 검증 단계입니다.",
+      "pmCategory": "성장·지표",
+      "updatedAt": 1798656436855
+    },
+    {
+      "id": "mk-20261231-07",
+      "tab": "mk",
+      "section": "경제·AI",
+      "source": "매일경제",
+      "date": "2026-12-31",
+      "url": "https://www.mk.co.kr/news/economy/12246345",
+      "title": "[2027 신년기획] 美日 앞다퉈 첨단산업 지원 … 韓 최우선 과제는 '세액공제'",
+      "summary": "미국과 일본이 대규모 세액공제와 재정 지원으로 첨단산업 투자를 끌어모으는 가운데, 국내 기업들도 생존을 위해 정부의 강력하고 시급한 세액공제 대책을 요구하고 있습니다.",
+      "paragraphs": [
+        "미국과 글로벌 주요국들이 파격적인 세액공제와 재정 지원을 무기로 첨단산업 투자를 자국으로 블랙홀처럼 빨아들이고 있습니다.",
+        "일본 역시 정부의 전폭적인 지원을 바탕으로 반도체 등 첨단산업 생태계를 빠르게 재구축하며 경쟁력을 높여가고 있습니다.",
+        "국내 기업들은 글로벌 경쟁에서 낙후되지 않기 위해 정부 차원의 특단적인 세액공제 및 투자 인센티브 도입이 가장 시급한 과제라고 입을 모으고 있습니다."
+      ],
+      "pmPoint": "미국과 일본이 대규모 세액공제와 재정 지원으로 첨단산업 투자를 독식하는 동안 국내 기업들은 투자 유치 경쟁에서 불리한 위치에 놓이는 병목이 발생하고 있습니다. PM 관점의 점검 포인트는 ① 투자금 집행 내역과 세액공제 대상 자산을 실시간 매핑하여 검증하는 재무 데이터 파이프라인, ② 투자 대비 고용 및 R&D 성과를 추적하는 가드레일 지표, ③ 정부 지원금 신청 및 집행의 투명성을 보장하는 권한별 승인 워크플로우 설계입니다. 현재는 기존 투자 프로젝트의 세액공제 대상 항목 분류 자동화가 즉시 적용 가능한 범위이며, 글로벌 공급망 변화에 연동된 동적 투자 포트폴리오 최적화는 제도적 정비가 필요한 초기 단계입니다.",
+      "pmCategory": "조직·협업",
+      "updatedAt": 1798656436855
+    },
+    {
+      "id": "mk-20261231-08",
+      "tab": "mk",
+      "section": "경제·AI",
+      "source": "매일경제",
+      "date": "2026-12-31",
+      "url": "https://www.mk.co.kr/news/economy/12246342",
+      "title": "AI비서가 같은 민원전화 3번 걸면 끊는다",
+      "summary": "정부가 공공기관 콜센터 상담사를 보호하기 위해 AI 비서의 반복 민원 전화 시 통화 종료를 허용하는 최초의 지침을 시행합니다.",
+      "paragraphs": [
+        "공공기관 콜센터에서 AI 비서를 활용해 민원을 제기하는 사례가 급증하면서 상담사들이 과도한 반복 통화로 고통받고 있습니다.",
+        "정부는 이러한 현장의 고충을 해결하기 위해 AI 비서가 동일한 민원으로 전화를 세 번 이상 거는 등의 경우 상담사가 전화를 끊을 수 있도록 허용하는 첫 정부 지침을 마련했습니다.",
+        "이번 지침은 AI 기술 도입에 따른 부작용을 통제하고 공공 서비스 노동자의 인권과 업무 연속성을 보장하기 위한 제도적 장치로 작용할 것입니다."
+      ],
+      "pmPoint": "공공기관 콜센터에서 AI 비서가 동일 민원을 반복 인입하여 상담사 업무를 마비시키는 현장 병목이 발생함에 따라 정부 지침이 마련되었습니다. PM 관점의 점검 포인트는 ① AI 대리전화의 반복 호출 횟수를 실시간 카운트하여 상담사 화면에 경고 팝업을 띄우는 인바운드 UX, ② 동일 민원 3회 초과 시 자동 통화 차단 규칙 및 응대율·상담사 이탈률 KPI 가드레일, ③ AI 발신 주체 검증 및 악성 반복 호출 차단 정책에 대한 감사 로그 거버넌스입니다. 현재는 동일 민원 3회 초과 시 통화 자동 종료 로직의 시스템 반영이 즉시 프로덕션 적용 영역이며, AI의 발신 의도 자체를 사전 필터링하는 지능형 차단은 추가 데이터 수집이 필요한 초기 단계입니다.",
+      "pmCategory": "신뢰·안전·규제",
+      "updatedAt": 1798656436855
+    },
+    {
+      "id": "tech-20261231-01",
+      "tab": "tech",
+      "section": "AI & Startups",
+      "source": "TechCrunch",
+      "date": "2026-12-31",
+      "url": "https://techcrunch.com/2026/12/30/the-worst-hacks-breaches-and-cyberattacks-of-2026/",
+      "title": "The worst hacks, breaches, and cyberattacks of 2026",
+      "titleKo": "2026년 최악의 해킹, 데이터 유출 및 사이버 공격",
+      "cefr": "C1",
+      "summaryEn": "The year 2026 witnessed some of the most damaging security incidents, including the massive DOGE data breach, compromises of critical infrastructure, and high-profile hacks of federal agencies. These breaches highlighted persistent vulnerabilities in government and corporate cybersecurity defenses.",
+      "summaryKo": "2026년은 대규모 DOGE 데이터 유출, 핵심 인프라 침해, 연방 기관 대상의 대형 해킹 등 가장 피해가 컸던 보안 사고들이 발생한 해였습니다. 이러한 유출 사고들은 정부와 기업의 사이버 보안 방어망에 지속적인 취약점이 존재함을 여실히 보여주었습니다.",
+      "paragraphsEn": [
+        "The cybersecurity landscape in 2026 faced unprecedented challenges with major data breaches impacting government bodies and critical infrastructure alike. High-profile incidents, such as the massive DOGE data breach, exposed systemic flaws in how sensitive information is stored and protected. These events triggered immediate concern among regulators and security professionals regarding the resilience of national digital assets.",
+        "Attackers increasingly utilized sophisticated vectors, targeting federal agencies and supply chain networks to maximize disruption and data exfiltration. The frequency and scale of these compromises demonstrated that traditional perimeter-based security measures are no longer sufficient against determined threat actors. Consequently, organizations were forced to accelerate zero-trust architecture adoption and enhance continuous monitoring protocols.",
+        "The aftermath of these breaches emphasized the critical need for stricter accountability, rapid incident response frameworks, and transparent disclosure policies. Industry leaders and policymakers are currently re-evaluating compliance standards to prevent similar catastrophic failures in the future. Moving forward, robust cybersecurity governance will be a mandatory baseline for both public and private sector operations."
+      ],
+      "paragraphsKo": [
+        "2026년의 사이버 보안 환경은 정부 기관과 핵심 인프라에 큰 타격을 준 대규모 데이터 유출로 인해 전례 없는 도전에 직면했습니다. 대규모 DOGE 데이터 유출과 같은 주목할 만한 사건들은 민감 정보의 저장 및 보호 방식에 내재된 시스템적 결함을 드러냈습니다. 이러한 사건들은 국가 디지털 자산의 회복력에 대해 규제 기관과 보안 전문가들 사이에서 즉각적인 우려를 불러일으켰습니다.",
+        "공격자들은 혼란과 데이터 유출을 극대화하기 위해 연방 기관과 공급망 네트워크를 겨냥한 고도화된 공격 벡터를 점점 더 많이 활용했습니다. 이러한 침해 사고의 빈도와 규모는 전통적인 경계 기반 보안 조치가 치밀한 위협 행위자들을 막기에는 더 이상 충분하지 않음을 입증했습니다. 결과적으로 조직들은 제로 트러스트 아키텍처 도입을 가속화하고 지속적인 모니터링 프로토콜을 강화해야 했습니다.",
+        "이러한 유출 사고의 여파는 더 엄격한 책임성, 신속한 사고 대응 프레임워크, 투명한 공개 정책의 절실한 필요성을 강조했습니다. 업계 리더들과 정책 입안자들은 향후 이와 유사한 치명적인 실패를 방지하기 위해 규정 준수 표준을 재평가하고 있습니다. 앞으로 강력한 사이버 보안 거버넌스는 공공 및 민간 부문 운영 모두에서 필수적인 기준이 될 것입니다."
+      ],
+      "pmPoint": "2026년 대규모 DOGE 데이터 유출 및 연방 기관 해킹 사태는 전통적인 경계 기반 보안의 한계를 드러냈으며 민감 데이터 보호와 공급망 취약성 대응의 시급성을 입증했습니다. PM 관점의 점검 포인트는 ① 사용자 인증·권한 경계 강화와 민감 데이터 실시간 감사를 통한 위협 탐지 UX, ② 보안 조치에 따른 시스템 레이턴시 및 인프라 비용을 통제하는 가드레일 메트릭스, ③ 침해 발생 시 자동 격리 및 복구를 강제하는 실패 복구 거버넌스입니다. 현재는 핵심 인프라와 연방 시스템에 대한 제로 트러스트 아키텍처의 즉시 상용 적용이 필수적인 단계이며, 전사적 공급망 보안 표준의 완전한 표준화는 지속적인 모니터링이 필요한 초기 검증 단계입니다.",
+      "pmCategory": "신뢰·안전·규제",
+      "updatedAt": 1798656445690
+    },
+    {
+      "id": "tech-20261231-02",
+      "tab": "tech",
+      "section": "AI & Startups",
+      "source": "TechCrunch",
+      "date": "2026-12-31",
+      "url": "https://techcrunch.com/2026/12/30/geothermal-promises-to-start-reshaping-the-grid-in-2027/",
+      "title": "Geothermal promises to start reshaping the grid in 2027",
+      "titleKo": "지열 에너지가 2027년 전력망 재편을 본격화할 전망",
+      "cefr": "B2",
+      "summaryEn": "Geothermal power achieved significant technological and operational strides over the past year, positioning itself to substantially reshape the energy grid in 2027. Advanced drilling techniques and enhanced geothermal systems are unlocking new potential for clean, baseload power generation.",
+      "summaryKo": "지열 에너지는 지난 한 해 동안 상당한 기술적, 운영적 진전을 이루었으며 2027년 전력망을 본격적으로 재편할 준비를 마쳤습니다. 고도화된 시추 기술과 향상된 지열 시스템은 청정 기저부하 전력 생산을 위한 새로운 잠재력을 열어주고 있습니다.",
+      "paragraphsEn": [
+        "The geothermal energy sector experienced a breakthrough year, overcoming historical limitations related to geographic constraints and high upfront drilling costs. Enhanced geothermal systems (EGS) leveraged oil and gas drilling innovations to tap into previously inaccessible heat reservoirs beneath the Earth's crust. These technological leaps have dramatically improved the economic viability of geothermal projects across diverse regions.",
+        "Utility companies and grid operators are increasingly recognizing geothermal power as an essential component for achieving deep decarbonization without sacrificing grid stability. Unlike wind and solar, geothermal provides reliable baseload power around the clock, mitigating intermittency issues that plague modern renewable grids. Pilot projects launched in previous years have demonstrated consistent output, building strong confidence among energy investors.",
+        "As regulatory pathways streamline and private capital flows into clean energy startups, 2027 is projected to be a transformative year for commercial geothermal deployment. Infrastructure developers are scaling up operations to connect new geothermal plants directly to regional transmission organizations. This expansion promises to diversify energy portfolios and reduce reliance on fossil-fuel peaking plants."
+      ],
+      "paragraphsKo": [
+        "지열 에너지 부문은 지리적 제약과 높은 초기 시추 비용이라는 과거의 한계를 극복하며 획기적인 한 해를 보냈습니다. 향상된 지열 시스템(EGS)은 석유 및 가스 시추 혁신 기술을 활용하여 지각 아래의 기존에는 접근할 수 없었던 열저장고에 접근했습니다. 이러한 기술적 도약은 다양한 지역에서 지열 프로젝트의 경제적 타당성을 극적으로 향상시켰습니다.",
+        "전력회사와 전력망 운영자들은 전력망의 안정성을 희생하지 않으면서 깊은 탈탄소화를 달성하기 위한 필수 요소로 지열 에너지를 점점 더 인정하고 있습니다. 풍력 및 태양광과 달리 지열은 24시간 내내 신뢰할 수 있는 기저부하 전력을 공급하여 현대 재생에너지 전력망을 괴롭히는 간헐성 문제를 완화합니다. 전년에 시작된 파일럿 프로젝트들은 일관된 출력을 입증하여 에너지 투자자들 사이에 강한 신뢰를 구축했습니다.",
+        "규제 절차가 간소화되고 청정 에너지 스타트업으로 민간 자본이 유입됨에 따라 2027년은 상업용 지열 배포에 있어 전환점이 되는 해가 될 것으로 예상됩니다. 인프라 개발자들은 새로운 지열 발전소를 지역 송전 조직에 직접 연결하기 위해 운영 규모를 확대하고 있습니다. 이러한 확장은 에너지 포트폴리오를 다변화하고 화석연료 피크 발전소에 대한 의존도를 줄일 것으로 기대됩니다."
+      ],
+      "pmPoint": "지열 에너지는 최근 시추 기술 혁신을 통해 지리적 한계를 극복하고 기저부하 전력원으로서의 경제성을 입증하며 2027년 전력망 재편을 앞두고 있습니다. PM 관점의 점검 포인트는 ① 발전소 송전망 연계 과정에서의 전력 수급 관리 및 운영 대시보드 UX, ② 초기 고비용 구조를 상쇄하고 장기 단위를 보장하는 단위 경제학과 전력 단가(LCOE) 가드레일, ③ 지역별 규제 준수 및 환경 영향 평가를 관리하는 거버넌스 프레임워크입니다. 현재는 기존 유전 시추 기술을 응용한 파일럿 프로젝트와 국지적 상용 적용이 가능한 단계이며, 전국 단위 전력망의 전면적 대체는 장기적 인프라 확충이 필요한 초기 단계입니다.",
+      "pmCategory": "AI 모델·인프라",
+      "updatedAt": 1798656445690
+    },
+    {
+      "id": "tech-20261231-03",
+      "tab": "tech",
+      "section": "AI & Startups",
+      "source": "TechCrunch",
+      "date": "2026-12-31",
+      "url": "https://techcrunch.com/2026/12/30/treating-yourself-after-the-holidays-how-oura-ring-5-and-ringconn-gen-3-compare/",
+      "title": "Treating yourself after the holidays? How Oura Ring 5 and RingConn Gen 3 compare",
+      "titleKo": "연휴 후 나를 위한 선물? 오우라 링 5와 링콘 젠 3 비교 분석",
+      "cefr": "B1",
+      "summaryEn": "A comparison between the Oura Ring 5 and RingConn Gen 3 highlights their distinct features to help users choose the right smart ring. Both devices offer robust health tracking capabilities with key differences in design and user experience.",
+      "summaryKo": "오우라 링 5와 링콘 젠 3의 비교를 통해 사용자가 자신에게 맞는 스마트 링을 선택할 수 있도록 고유한 기능들을 조명합니다. 두 기기 모두 강력한 건강 추적 기능을 제공하며 디자인과 사용자 경험에서 주요 차이점이 있습니다.",
+      "paragraphsEn": [
+        "Smart rings have gained immense popularity as sleek alternatives to traditional smartwatches for continuous health monitoring. Devices like the Oura Ring and RingConn focus heavily on sleep tracking, recovery, and daily activity metrics. Consumers looking to invest post-holidays often weigh these options carefully based on subscription models and hardware comfort.",
+        "The Oura Ring 5 continues a legacy of polished design paired with a comprehensive companion app ecosystem. However, it often requires a recurring monthly subscription to unlock the full depth of its health analytics insights. This ongoing cost is an important factor for long-term budget planning among health-conscious buyers.",
+        "On the other hand, the RingConn Gen 3 positions itself as a strong value-driven competitor in the smart ring market. It typically offers robust hardware metrics without forcing users into a mandatory monthly subscription fee. Ultimately, the choice depends on whether a user prioritizes software polish or upfront cost-effectiveness."
+      ],
+      "paragraphsKo": [
+        "스마트 링은 지속적인 건강 모니터링을 위해 전통적인 스마트워치의 세련된 대안으로 큰 인기를 얻고 있습니다. 오우라 링과 링콘 같은 기기들은 수면 추적, 회복, 일일 활동 지표에 큰 중점을 둡니다. 연휴 이후 투자를 고려하는 소비자는 구독 모델과 하드웨어 편안함을 바탕으로 이러한 선택지를 신중하게 저울질합니다.",
+        "오우라 링 5는 세련된 디자인과 포괄적인 컴패니언 앱 생태계의 유산을 이어갑니다. 그러나 심층적인 건강 분석 인사이트를 잠금 해제하기 위해 종종 반복되는 월간 구독이 필요합니다. 이러한 지속적인 비용은 건강을 중시하는 구매자들 사이에서 장기적인 예산 계획을 세울 때 중요한 요소입니다.",
+        "반면 링콘 젠 3는 스마트 링 시장에서 강력한 가성비 경쟁자로 자리 잡습니다. 이 기기는 보통 강제적인 월간 구독료를 부과하지 않으면서도 강력한 하드웨어 지표를 제공합니다. 궁극적으로 선택은 사용자가 소프트웨어의 완성도를 우선시하는지, 아니면 초기 비용의 효율성을 우선시하는지에 따라 달라집니다."
+      ],
+      "pmPoint": "스마트 링 시장에서 하드웨어 스펙 경쟁이 치열해져도 실제 구매 전환율과 장기 유지율을 가르는 병목은 기기 착용감이나 측정 정확도를 넘어 월간 구독료 부담과 데이터 파편화에서 비롯됩니다. PM 관점의 점검 포인트는 ① 초기 구매 진입 장벽을 낮추는 가격 구조와 구독 가치를 명확히 전달하는 온보딩 UX 및 결제 퍼널, ② 배터리 수명 저하 및 블루투스 연결 해제 등 엣지 케이스에서의 자동 데이터 동기화 및 실패 복구 파이프라인, ③ 민감한 생체 데이터를 보호하면서 서드파티 앱과 연동할 때의 프라이버시 거버넌스 및 API 권한 제어입니다. 현재는 수면 및 활동량 측정의 기본 지표 제공이 즉시 상용 적용 가능한 영역이며, 구독 모델의 유연화나 실시간 의료 등급 진단 기능 연동은 추가 규제 검토가 필요한 초기 단계로 범위를 제한해야 합니다.",
+      "pmCategory": "결제·커머스",
+      "updatedAt": 1798656458316
+    },
+    {
+      "id": "tech-20261231-04",
+      "tab": "tech",
+      "section": "AI & Startups",
+      "source": "TechCrunch",
+      "date": "2026-12-31",
+      "url": "https://techcrunch.com/2026/12/30/how-to-turn-off-ai-in-your-google-docs/",
+      "title": "How to get the AI pop-ups in your Google Docs to go away",
+      "titleKo": "구글 문서에서 성가신 AI 팝업창을 없애는 방법",
+      "cefr": "B1",
+      "summaryEn": "Google Docs users frequently encounter unwanted 'write with Gemini' pop-ups that can disrupt their workflow. This guide outlines the steps needed to disable these intrusive AI prompts and restore a clean writing interface.",
+      "summaryKo": "구글 문서 사용자는 작업 흐름을 방해할 수 있는 원치 않는 'Gemini로 글쓰기' 팝업에주로 직면합니다. 본 가이드는 이러한 방해되는 AI 프롬프트를 비활성화하고 깔끔한 쓰기 인터페이스를 복원하는 데 필요한 단계를 설명합니다.",
+      "paragraphsEn": [
+        "As artificial intelligence features become deeply integrated into productivity suites, software interfaces often display proactive suggestion prompts. While helpful for some, features like Gemini in Google Docs can sometimes interrupt focused writing sessions. Users frequently look for straightforward settings toggles to suppress these persistent notifications.",
+        "Managing workspace assistant settings requires navigating through various preference menus within the application interface. Google provides options to adjust how deeply these contextual AI helpers interact with your active documents. Finding the exact toggle can sometimes be frustrating due to frequent updates in the user interface layout.",
+        "Disabling these pop-ups helps maintain a distraction-free environment for authors, researchers, and corporate professionals alike. It highlights the ongoing tension between aggressive feature promotion by tech companies and user desire for control. Ultimately, software design must balance proactive AI assistance with respectful user experience boundaries."
+      ],
+      "paragraphsKo": [
+        "인공지능 기능이 생산성 스위트에 깊이 통합됨에 따라 소프트웨어 인터페이스는 종종 능동적인 제안 프롬프트를 표시합니다. 일부에게는 유용하지만 구글 문서의 제미나이와 같은 기능은 때때로 집중적인 글쓰기 세션을 방해할 수 있습니다. 사용자는 이러한 지속적인 알림을 끄기 위해 직관적인 설정 토글을 자주 찾습니다.",
+        "작업 공간 어시스턴트 설정을 관리하려면 애플리케이션 인터페이스 내의 다양한 환경 설정 메뉴를 탐색해야 합니다. 구글은 이러한 맥락적 AI 도우미가 활성 문서와 상호 작용하는 방식을 조정할 수 있는 옵션을 제공합니다. 사용자 인터페이스 레이아웃의 빈번한 업데이트로 인해 정확한 토글을 찾는 것이 때로는 좌절스러울 수 있습니다.",
+        "이러한 팝업을 비활성화하면 작가, 연구원, 기업 전문가 모두에게 방해 요소가 없는 환경을 유지하는 데 도움이 됩니다. 이는 기술 기업의 공격적인 기능 홍보와 통제에 대한 사용자 요구 사이의 지속적인 긴장 관계를 조명합니다. 궁극적으로 소프트웨어 디자인은 능동적인 AI 지원과 존중받는 사용자 경험 경계 사이의 균형을 맞춰야 합니다."
+      ],
+      "pmPoint": "생산성 소프트웨어에 AI 기능을 공격적으로 통합할 때 사용자 업무 몰입도를 해치는 무차별적 팝업은 오히려 제품 피로도를 높이는 주요 원인입니다. PM 관점의 점검 포인트는 ① 사용자가 원치 않는 AI 제안을 직관적으로 끄거나 건너뛸 수 있는 설정 토글 접근성과 UI 마찰 최소화, ② 기능 비활성화 상태에서도 기본 편집 성능과 문서 동기화 속도에 영향을 주지 않는 성능 가드레일, ③ 사용자 동의 없이 프롬프트 노출을 강제하지 않는 프로덕트 거버넌스와 권한 관리 체계입니다. 현재는 단일 사용자 환경에서 AI 팝업을 선택적으로 숨기는 설정 적용이 즉시 상용 가능한 영역이며, 조직 단위 전체 정책 제어 및 전사적 AI 노출 거버넌스 일괄 적용은 추가 관리자 도구 개발이 필요한 초기 단계입니다.",
+      "pmCategory": "사용자·UX",
+      "updatedAt": 1798656458316
+    },
+    {
+      "id": "tech-20261231-05",
+      "tab": "tech",
+      "section": "Tech & Product",
+      "source": "The Verge",
+      "date": "2026-12-31",
+      "url": "https://www.theverge.com/tech/1063552/snapchat-child-safety-lawsuit-settlement",
+      "title": "Snapchat will add a 90-minute time limit for teens as part of child safety settlement",
+      "titleKo": "스냅챗, 아동 안전 합의의 일환으로 청소년 대상 일일 90분 사용 제한 도입 예정",
+      "cefr": "B2",
+      "summaryEn": "Snapchat has agreed to a $350 million child safety settlement with 39 US states and territories, introducing a 90-minute daily time limit, nighttime restrictions, and algorithmic feed controls for teens.",
+      "summaryKo": "스냅챗은 미국 39개 주 및 영토와의 3억 5,000만 달러 규모 아동 안전 합의에 따라 청소년을 위한 일일 90분 사용 시간 제한, 야간 이용 제한, 알고리즘 피드 통제 기능을 도입하기로 합의했습니다.",
+      "paragraphsEn": [
+        "Snapchat has agreed to implement a mandatory 90-minute daily time limit for teenage users alongside nighttime restrictions as part of a major child safety settlement. Announced on Wednesday, the platform will pay $350 million to resolve investigations by 39 US states and territories regarding adolescent well-being.",
+        "In addition to usage caps, the platform will roll out new controls over its algorithmic feed to mitigate addictive scrolling and harmful content exposure among minors. These product adjustments reflect mounting regulatory pressure on social media companies to actively protect vulnerable user demographics.",
+        "While these compliance measures represent a significant shift in platform governance, enforcing strict age verification and time limits globally poses complex technical and user experience hurdles. The company must balance regulatory mandates with engagement metrics while avoiding severe user churn."
+      ],
+      "paragraphsKo": [
+        "스냅챗은 주요 아동 안전 합의의 일환으로 청소년 이용자를 위한 의무적인 일일 90분 사용 시간 제한과 야간 이용 제한을 도입하기로 합의했습니다. 수요일 발표된 바와 같이, 플랫폼은 청소년 복지와 관련해 미국 39개 주와 영토가 제기한 조사를 해결하기 위해 3억 5,000만 달러를 지불할 예정입니다.",
+        "사용량 상한선 외에도 미성년자의 중독성 스크롤과 유해 콘텐츠 노출을 완화하기 위해 알고리즘 피드에 대한 새로운 제어 기능을 출시할 것입니다. 이러한 제품 조정은 취약한 사용자 계층을 적극적으로 보호해야 한다는 소셜 미디어 기업에 대한 규제 압박이 거세지고 있음을 반영합니다.",
+        "이러한 컴플라이언스 조치는 플랫폼 거버넌스의 중요한 변화를 의미하지만, 전 세계적으로 엄격한 연령 확인 및 시간 제한을 집행하는 것은 복잡한 기술 및 사용자 경험 과제를 안겨줍니다. 회사는 심각한 사용자 이탈을 방지하면서 규제 요건과 참여 지표 사이의 균형을 맞춰야 합니다."
+      ],
+      "pmPoint": "스냅챗이 39개 주와의 아동 안전 합의로 3억 5000만 달러를 지불하고 청소년 대상 일일 90분 사용 시간 제한과 야간 차단을 도입하기로 한 결정은 플랫폼 거버넌스의 중대한 전환점입니다. PM 관점의 점검 포인트는 ① 시간 초과 시 부드러운 차단과 야간 알림으로 이탈 마찰을 최소화하는 UX와 연령 인증 및 세션 데이터 파이프라인, ② 일일 활성 사용자 및 체류 시간 감소에 대응하는 가드레일 지표와 수익화 보전 전략, ③ 우회 계정 생성 방지 및 부모 통제 권한을 강제하는 보안 및 거버넌스입니다. 현재는 미국 내 청소년 계정을 대상으로 한 규제 대응형 기능이 즉시 상용 적용 가능한 영역이며, 전 세계 글로벌 시장으로의 일괄 확대나 우회 접속 탐지 자동화는 현지 법규 정합성 검토를 거친 단계적 도입이 필수적입니다.",
+      "pmCategory": "신뢰·안전·규제",
+      "updatedAt": 1798656480612
+    },
+    {
+      "id": "tech-20261231-06",
+      "tab": "tech",
+      "section": "Tech & Product",
+      "source": "The Verge",
+      "date": "2026-12-31",
+      "url": "https://www.theverge.com/tech/1063534/google-gemini-hydrogen-carbon-ai-code-theft-fbi",
+      "title": "Google’s Gemini AI code breach is being investigated by the FBI",
+      "titleKo": "구글의 제미나이 AI 코드 유출 건, FBI가 수사 중",
+      "cefr": "C1",
+      "summaryEn": "The FBI is investigating a cyberattack against Google that resulted in the theft of source code from two recently released Gemini AI models.",
+      "summaryKo": "FBI는 최근 출시된 두 개의 제미나이 AI 모델 소스 코드가 유출된 구글 대상 사이버 공격을 수사하고 있습니다.",
+      "paragraphsEn": [
+        "The Federal Bureau of Investigation is reportedly probing a targeted cyberattack against Google that compromised the source code of two recently released Gemini AI models. Citing sources familiar with the matter, reports indicate that Google is actively collaborating with federal law enforcement to mitigate the breach.",
+        "The incident highlights the escalating vulnerabilities surrounding proprietary AI intellectual property as foundational models become high-value targets for sophisticated threat actors. Protecting core model architecture and training weights is paramount for tech giants operating in intensely competitive generative AI markets.",
+        "As investigations unfold, companies must reassess their internal access controls, repository security, and threat intelligence pipelines to prevent intellectual property theft. While immediate containment measures have been deployed, the full scope of the stolen Gemini assets remains under intense scrutiny."
+      ],
+      "paragraphsKo": [
+        "연방수사국(FBI)이 최근 출시된 두 개의 제미나이 AI 모델의 소스 코드를 유출한 구글 대상의 표적 사이버 공격을 수사 중인 것으로 알려졌습니다. 사정에 정통한 소식통을 인용한 보도에 따르면, 구글은 보안 침해 사고를 해결하기 위해 연방 법 집행 기관과 긴밀히 협력하고 있습니다.",
+        "이번 사건은 기초 모델이 고도의 위협 행위자들의 고가치 표적이 됨에 따라 독점 AI 지적 재산권을 둘러싼 취약성이 고조되고 있음을 보여줍니다. 극심한 경쟁이 벌어지는 생성형 AI 시장에서 핵심 모델 아키텍처와 학습 가중치를 보호하는 것은 기술 거인들에게 최우선 과제입니다.",
+        "조사가 진행됨에 따라 기업들은 지적 재산권 도용을 방지하기 위해 내부 접근 제어, 저장소 보안, 위협 인텔리전스 파이프라인을 재평가해야 합니다. 즉각적인 통제 조치가 시행되었지만, 도난당한 제미나이 자산의 전체 범위는 여전히 면밀한 조사를 받고 있습니다."
+      ],
+      "pmPoint": "구글의 제미나이 AI 모델 소스 코드가 사이버 공격으로 유출되어 FBI가 수사에 나선 상황은 핵심 자산 보호와 공급망 보안의 허점을 여실히 드러냅니다. PM 관점의 점검 포인트는 ① 연구 개발 조직의 생산성과 소스코드 저장소 접근 편의성을 해치지 않으면서 적용하는 권한 분리 및 제로 트러스트 보안 UX, ② 모델 아키텍처 유출 시의 지적재산권 방어 및 2차 피해를 측정하는 가드레일 지표와 사고 탐지 SLA, ③ 외부 연동 파트너 및 내부 개발자의 이상 행위를 실시간 감지하고 차단하는 감사 로그 및 거버넌스입니다. 현재는 사내 보안 감사 강화 및 레포지토리 접근 권한 재검토가 즉시 상용 적용 가능한 영역이며, 분산된 AI 모델 자산의 완벽한 암호화 및 유출 원천 차단 체계 구축은 추가적인 아키텍처 재설계가 필요합니다.",
+      "pmCategory": "신뢰·안전·규제",
+      "updatedAt": 1798656480612
+    },
     {
       "id": "mk-20261230-01",
       "tab": "mk",
