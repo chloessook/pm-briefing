@@ -1,7 +1,307 @@
 {
-  "updatedAt": "2026-12-31T19:09:06.554Z",
-  "date": "2027-01-01",
+  "updatedAt": "2027-01-01T21:04:15.959Z",
+  "date": "2027-01-02",
   "articles": [
+    {
+      "id": "mk-20270102-01",
+      "tab": "mk",
+      "section": "종합",
+      "source": "매일경제",
+      "date": "2027-01-02",
+      "url": "https://www.mk.co.kr/news/business/12247873",
+      "title": "4마리 1000원은 아직 있다 … 2027년 서울 붕어빵 찾는 법",
+      "summary": "추운 겨울철 대표 간식인 붕어빵이 노점상뿐만 아니라 다양한 카페와 디저트 형태로 진화하며 소비자의 손품과 발품을 모으고 있습니다. 두바이쫀득쿠키와 딸기요거트 모찌 등 새로운 디저트 트렌드 속에서 위치 기반 정보의 중요성이 대두되고 있습니다.",
+      "paragraphs": [
+        "추운 겨울철을 맞아 붕어빵을 찾는 소비자들이 늘어나는 가운데 판매처를 찾기 위한 손품과 발품이 이어지고 있습니다.",
+        "과거 노점상 중심이었던 판매 형태는 최근 다양한 디저트 트렌드와 결합하며 카페 등으로 다변화되는 추세입니다.",
+        "소비자들은 위치 기반 정보와 실시간 업데이트를 활용해 붕어빵 판매처를 찾으며 겨울철 간식 문화를 소비하고 있습니다."
+      ],
+      "pmPoint": "노점상 중심의 비정형 오프라인 간식 시장에서 위치 정보의 실시간 정확성과 유저 제보 기반 업데이트 지연이 사용자 이탈을 유발하고 있습니다. PM 관점의 점검 포인트는 ① 사용자가 지도 화면에서 판매처의 영업 여부와 재고를 실시간으로 제보하고 수정할 수 있는 마이크로 온보딩 UX, ② 제보 데이터의 신뢰도 스코어링 알고리즘 및 API 호출 지연을 최소화하는 위치 데이터 캐싱 아키텍처, ③ 허위 정보 등록을 방지하는 기여자 평판 시스템과 가드레일 지표 설계입니다. 현재는 위치 기반 커뮤니티 데이터 수집과 지도 UI 연동이 즉시 프로덕션 적용 범위이며, 노점의 이동 동선을 실시간 예측하는 완전 자동화는 데이터 파편화로 인해 초기 제한 검증 단계로 구분해야 합니다.",
+      "pmCategory": "사용자·UX",
+      "updatedAt": 1798837422063
+    },
+    {
+      "id": "mk-20270102-02",
+      "tab": "mk",
+      "section": "종합",
+      "source": "매일경제",
+      "date": "2027-01-02",
+      "url": "https://www.mk.co.kr/news/stock/12246927",
+      "title": "‘투자의 전설’ 버핏부터 ‘AI 최강자’ 앤트로픽까지 … PDF 2종 무료로 받아요",
+      "summary": "매경플러스는 신년을 맞아 워런 버핏과 앤트로픽에 대한 100가지 사실을 담은 PDF 북 2종을 회원들에게 무료로 제공하는벤처 이벤트를 진행합니다. 80년에 걸친 투자 역사와 최신 AI 최강자의 동향을 묶어 깊이 있는 지식을 전달합니다.",
+      "paragraphs": [
+        "매경플러스는 신년을 기념하여 투자 거장 워런 버핏과 AI 선두 주자 앤트로픽을 주제로 한 특별 PDF 북을 제작했습니다.",
+        "각각 100가지 핵심 사실을 집약한 이번 자료는 회원들을 위한 무료 혜택으로 제공되어 지식 갈증을 해소합니다.",
+        "전통적인 투자 철학과 최첨단 AI 생태계의 동향을 동시에 아우르는 콘텐츠로 독자들의 큰 관심을 모으고 있습니다."
+      ],
+      "pmPoint": "신년 특전 디지털 콘텐츠 배포 과정에서 대규모 트래픽 유입에 따른 다운로드 서버 부하와 비회원의 가입 전환율 저하 병목이 동시에 발생하고 있습니다. PM 관점의 점검 포인트는 ① 간편 로그인 직후 1초 이내에 PDF 뷰어와 다운로드 버튼을 노출하는 원클릭 온보딩 워크플로우, ② 대용량 PDF 파일 전송을 위한 CDN 캐싱 아키텍처와 회원 가입 전환율 및 일일 활성 사용자 수 핵심 KPI, ③ 비인가 공유를 차단하기 위한 콘텐츠 워터마킹과 다운로드 횟수 제한 거버넌스입니다. 현재는 정적 PDF 파일의 CDN 배포와 회원가입 연동 프로모션이 즉시 프로덕션 적용 범위이며, 개인 맞춤형 인사이트 추출 에이전트 연동은 추가 인프라 구축이 필요해 초기 제한 검증 단계로 구분해야 합니다.",
+      "pmCategory": "성장·지표",
+      "updatedAt": 1798837422063
+    },
+    {
+      "id": "mk-20270102-03",
+      "tab": "mk",
+      "section": "종합",
+      "source": "매일경제",
+      "date": "2027-01-02",
+      "url": "https://www.mk.co.kr/news/business/12247703",
+      "title": "마운자로 열풍에 주가 95% 급락 ‘불똥’ … 빅사이즈 제국의 잔혹사",
+      "summary": "미국 대형 남성복 전문점 DXL 그룹이 마운자로 등 비만 치료제 열풍의 직격탄을 맞아 주가가 95% 급락하는 위기를 맞았습니다. 빅사이즈 체형 고객을 타깃으로 하던 전통적인 의류 유통 시장이 급격한 소비재 트렌드 변화로 재편되고 있습니다.",
+      "paragraphs": [
+        "미국 매사추세츠주에 본사를 둔 DXL 그룹은 체격이 큰 남성들을 위한 전문 의류 매장으로 오랜 기간 입지를 다져왔습니다.",
+        "그러나 최근 전 세계적으로 불어닥친 마운자로 등 혁신적인 비만 치료제 열풍으로 인해 핵심 고객층의 수요가 급감했습니다.",
+        "이로 인해 주가가 95% 폭락하는 등 거대한 유통 제국이 구조적 소비 패턴 변화의 위기에 직면했습니다."
+      ],
+      "pmPoint": "외부 제약 트렌드 변화라는 거시적 요인으로 인해 핵심 고객군의 이탈과 기존 재고 자산의 가치 하락 병목이 동시에 나타나고 있습니다. PM 관점의 점검 포인트는 ① 체형 변화 고객을 위한 맞춤형 피팅 리사이징 추천 및 대안 상품 탐색 워크플로우 UX, ② 고객 세그먼트별 구매 주기 데이터와 재고 회전율 KPI 및 할인 판매 가드레일 지표, ③ 급격한 수요 변동에 대응하는 공급망 원가 구조 최적화와 가격 정책 거버넌스 설계입니다. 현재는 기존 고객 대상의 맞춤형 카테고리 다변화와 재고 소진 프로모션이 즉시 프로덕션 적용 범위이며, 비만 치료제 트렌드에 맞춘 전면적인 브랜드 피벗은 시장 불확실성으로 인해 초기 제한 검증 단계로 구분해야 합니다.",
+      "pmCategory": "결제·커머스",
+      "updatedAt": 1798837422063
+    },
+    {
+      "id": "mk-20270102-04",
+      "tab": "mk",
+      "section": "종합",
+      "source": "매일경제",
+      "date": "2027-01-02",
+      "url": "https://www.mk.co.kr/news/realestate/12247733",
+      "title": "“그런 아파트를 왜 사요?” 196명 중 1명 청약 … 17년 뒤 290억 된 ‘성수 대장’",
+      "summary": "2008년 분양 당시 저조한 청약률을 기록했던 서울 성수동 아크로서울포레스트가 17년 만에 290억 원 가치의 하이엔드 주거지로 성장했습니다. 당시 대기업 총수 일가도 이름을 올렸던 이 단지는 대한민국 대표 부촌으로 자리 잡았습니다.",
+      "paragraphs": [
+        "2008년 3월 서울 성동구 뚝섬에서 분양한 한 주상복합아파트는 당시 196명 중 1명만 청약할 정도로 시장의 외면을 받았습니다.",
+        "그러나 대림산업 명예회장 등 유력 인사들이 청약 명단에 이름을 올렸던 이 단지는 오랜 시간이 흘러 초고가 주거지로 탈바꿈했습니다.",
+        "현재는 시세가 290억 원에 달하는 성수동의 대표 대장 아파트로 자리 잡으며 부동산 시장의 전설적인 사례가 되었습니다."
+      ],
+      "pmPoint": "초기 분양 당시의 극심한 미달 사태와 장기 보유에 따른 자산 가치 극대화 과정에서 유동성 제약과 정보 비대칭 병목이 존재했습니다. PM 관점의 점검 포인트는 ① 고액 자산가 대상의 프라이빗 물건 탐색 및 실거래가 히스토리 비교 워크플로우 UX, ② 평당가 상승률 및 자산 유동화 전환율 핵심 KPI와 과도한 투기 방지 가드레일, ③ 등기 및 소유권 이전 과정의 권한 관리와 공공 데이터 연동 감사 로그 거버넌스 설계입니다. 현재는 과거 분양 데이터 시각화와 자산 가치 트렌드 대시보드 제공이 즉시 프로덕션 적용 범위이며, 초고가 부동산의 토큰화 조각 투자 기능은 규제 준수 체계가 완비되기 전까지 초기 제한 검증 단계로 구분해야 합니다.",
+      "pmCategory": "플랫폼·생태계",
+      "updatedAt": 1798837422063
+    },
+    {
+      "id": "mk-20270102-05",
+      "tab": "mk",
+      "section": "경제·AI",
+      "source": "매일경제",
+      "date": "2027-01-02",
+      "url": "https://www.mk.co.kr/news/business/12247889",
+      "title": "“여보, 내가 어제라도 사자고 했잖아”…170만원 인상에 부담 커진 예비 차주들",
+      "summary": "새해 첫날 테슬라가 모델Y와 모델3 고가 트림 가격을 최대 170만원 인상하고 보조금 및 세제 혜택까지 축소하면서 예비 차주들의 구매 부담이 크게 가중되었습니다.",
+      "paragraphs": [
+        "테슬라는 새해 첫날부터 국내 시장에서 모델Y와 모델3의 주요 트림 가격을 최대 170만원까지 상향 조정했습니다.",
+        "여기에 정부 보조금과 관련 세제 혜택까지 축소되면서 소비자들의 실질 체감 구매 비용은 더욱 가파르게 상승한 상황입니다.",
+        "가격 인상과 혜택 감소가 맞물리면서 차량 계약 대기자들과 예비 차주들 사이에서 구매 시점을 놓쳤다는 불만과 함께 가격 저항이 뚜렷해지고 있습니다."
+      ],
+      "pmPoint": "테슬라의 최대 170만원 가격 인상과 보조금 축소가 맞물려 예비 차주들의 구매 포기와 계약 취소율이 급증하는 이탈 병목이 발생하고 있습니다. PM 관점의 점검 포인트는 ① 결제 화면 내 실시간 정부 보조금 변동액과 최종 실구매가를 투명하게 반영하는 가격 계산기 UI, ② 트림별 전환율과 장바구니 포기율을 추적하는 핵심 KPI 및 가격 변동에 따른 예산 소진 속도 가드레일, ③ 가격 급등 구간에서 금융 상품 연계와 세제 혜택 안내를 동적으로 제어하는 과금·프로모션 거버넌스 설계입니다. 현재는 가격 인상에 따른 실시간 견적 시뮬레이션과 대체 트림 유도 UI의 상용 적용이 즉시 가능하며, 복잡한 지자체별 보조금 잔여액 예측 자동화는 데이터 연동 한계로 초기 제한 검증 단계에 머물러 있습니다.",
+      "pmCategory": "결제·커머스",
+      "updatedAt": 1798837431235
+    },
+    {
+      "id": "mk-20270102-06",
+      "tab": "mk",
+      "section": "경제·AI",
+      "source": "매일경제",
+      "date": "2027-01-02",
+      "url": "https://www.mk.co.kr/news/economy/12247883",
+      "title": "“항공권 안끊을수가 없네”…달러 1200원·엔화 700원대 전망 나왔다",
+      "summary": "전문가와 주요 기관들은 올해 상반기 원화값이 1300~1350원 수준을 기록하고 한미 금리차와 반도체 피크아웃 우려 속에서 엔화는 700원대 진입 가능성이 있다고 전망했습니다.",
+      "paragraphs": [
+        "주요 기관과 전문가들은 올해 상반기 원화값이 달러당 1300원에서 1350원 사이를 오갈 것으로 예상하며 환율 변동성 확대를 경고했습니다.",
+        "반도체 수출 피크아웃 우려와 여전히 해소되지 않은 한미 간 금리 차이가 원화 약세 압력으로 작용하고 있습니다.",
+        "반면 엔화는 환율 변화에 따라 700원대 진입 가능성까지 제기되면서 해외 여행 및 수입 비용 구조에 큰 변화를 예고하고 있습니다."
+      ],
+      "pmPoint": "환율 변동성 확대와 원화값 약세 전망 속에서 수입 의존도가 높은 이커머스 및 여행 플랫폼의 결제 마진 악화와 가격 경쟁력 저하 병목이 나타나고 있습니다. PM 관점의 점검 포인트는 ① 결제 직전 실시간 환율을 반영한 다중 통화 표시 및 환율 변동 고지 UI, ② 환율 변동성에 따른 거래액 감소율과 환차손 리스크를 모니터링하는 핵심 KPI 및 최대 허용 마진율 가드레일, ③ 실시간 환율 API 연동 지연 시 결제 차단을 막는 폴백(Fall-back) 아키텍처와 결제 승인 게이트웨이 거버넌스 설계입니다. 현재는 환율 변동 실시간 반영 및 결제 화면 안내의 즉시 프로덕션 적용이 가능하며, 환율 급등락에 따른 동적 가격 책정 모델 자동화는 환리스크 정책 검토가 선행되어야 하는 초기 단계입니다.",
+      "pmCategory": "결제·커머스",
+      "updatedAt": 1798837431235
+    },
+    {
+      "id": "mk-20270102-07",
+      "tab": "mk",
+      "section": "경제·AI",
+      "source": "매일경제",
+      "date": "2027-01-02",
+      "url": "https://www.mk.co.kr/news/economy/12247849",
+      "title": "작년 수출 1조1931억달러 '세계 4강'",
+      "summary": "지난해 우리나라 연간 수출액이 1조2000억달러에 육박하며 2025년 7000억달러 고지 달성 불과 1년 만에 사상 첫 1조달러 시대를 열고 세계 4강에 올랐습니다.",
+      "paragraphs": [
+        "지난해 한국의 연간 수출액은 1조1931억달러를 기록하며 사상 처음으로 1조달러 문을 활짝 열었습니다.",
+        "이는 2025년 수출 7000억달러 달성 이후 불과 1년 만에 이뤄낸 전례 없는 가파른 성장 성과입니다.",
+        "이로써 우리나라는 글로벌 무대에서 수출 기준 세계 4강의 반열에 오르며 견고한 경제 체력을 입증했습니다."
+      ],
+      "pmPoint": "연간 수출액 1조2000억달러 달성과 세계 4강 진입이라는 거시 지표 뒤에서 물류 대기 시간 증가와 통관 데이터 처리 지연이라는 실무 병목이 누적되고 있습니다. PM 관점의 점검 포인트는 ① 수출입 실적 대시보드 내 품목별·국가별 실시간 물동량 추이를 직관적으로 보여주는 요약 카드 UX, ② 수출 증가율과 항만 물류 처리 속도를 추적하는 핵심 KPI 및 통관 오류율 가드레일, ③ 대규모 무역 데이터 처리 시 일시적 트래픽 폭증을 방어하는 비동기 메시징 아키텍처 및 권한별 데이터 접근 거버넌스 설계입니다. 현재는 정형화된 수출입 실적 지표 시각화 대시보드의 상용 배포가 즉시 가능하며, AI 기반 글로벌 무역 수요 예측 및 자동 통관 심사 시스템 도입은 법적 책임 체계가 남은 초기 검증 단계입니다.",
+      "pmCategory": "성장·지표",
+      "updatedAt": 1798837431235
+    },
+    {
+      "id": "mk-20270102-08",
+      "tab": "mk",
+      "section": "경제·AI",
+      "source": "매일경제",
+      "date": "2027-01-02",
+      "url": "https://www.mk.co.kr/news/economy/12247820",
+      "title": "한국 올해 수출도 청신호 …'반도체 쏠림' 극복은 과제로 떠올라",
+      "summary": "지난해 폭발적인 수출 성장은 AI발 반도체 슈퍼 사이클 덕분이며, 올해도 글로벌 AI 인프라 투자 확대로 훈풍이 예상되나 반도체 쏠림 현상 극복이 핵심 과제로 꼽힙니다.",
+      "paragraphs": [
+        "지난해 한국 수출의 예상을 뛰어넘는 폭발적 성장세는 인공지능(AI) 수요 급증에 따른 반도체 슈퍼 사이클이 견인했습니다.",
+        "글로벌 빅테크의 AI 인프라스트럭처 투자가 올해도 지속되면서 한국의 수출 전선에는 긍정적인 청신호가 켜졌습니다.",
+        "다만 특정 품목에 지나치게 치우친 반도체 쏠림 현상을 해소하고 수출 포트폴리오를 다변화하는 것이 시급한 과제로 대두되었습니다."
+      ],
+      "pmPoint": "AI 반도체 슈퍼 사이클에 따른 수출 호조 이면에 특정 품목 의존도 심화와 글로벌 인프라 수요 변동에 따른 리스크 관리 병목이 존재합니다. PM 관점의 점검 포인트는 ① 반도체 외 비주력 품목의 수출 성과를 발굴하고 비교 시각화하는 카테고리별 탐색 화면 UX, ② 품목별 매출 집중도와 글로벌 인프라 투자 지표를 추적하는 핵심 KPI 및 쏠림 리스크 가드레일, ③ 공급망 데이터 파이프라인의 실시간 수집 아키텍처와 품목별 데이터 공개 권한 거버넌스 설계입니다. 현재는 반도체 및 주요 품목별 수출 실적 모니터링 대시보드의 즉시 프로덕션 적용이 가능하며, AI 인프라 투자 변동에 따른 자동 품목 포트폴리오 재배치 기능은 고도화가 필요한 초기 단계입니다.",
+      "pmCategory": "AI 제품·에이전트",
+      "updatedAt": 1798837431235
+    },
+    {
+      "id": "tech-20270102-01",
+      "tab": "tech",
+      "section": "AI & Startups",
+      "source": "TechCrunch",
+      "date": "2027-01-02",
+      "url": "https://techcrunch.com/2027/01/01/social-medias-next-evolution-user-controlled-algorithms/",
+      "title": "How to regain control of your feed if you’re sticking with social media",
+      "titleKo": "소셜 미디어를 계속 이용하면서 피드의 통제권을 되찾는 방법",
+      "cefr": "B1",
+      "summaryEn": "Quitting social media is difficult, but users who wish to stay can actively reclaim their feeds to better suit their preferences. By taking deliberate steps, individuals can transform an overwhelming timeline into a personalized and manageable experience.",
+      "summaryKo": "소셜 미디어를 그만두는 것은 쉽지 않지만, 계속 이용하고 싶은 사용자들은 자신의 선호에 맞게 피드를 적극적으로 되찾을 수 있습니다. 의도적인 조치를 취함으로써 개인은 압도적인 타임라인을 맞춤형의 관리 가능한 경험으로 바꿀 수 있습니다.",
+      "paragraphsEn": [
+        "Quitting social media is easier said than done, as many people rely on these platforms for daily connection and information. However, feeling exhausted by endless algorithms does not mean deletion is the only option. Users can take concrete steps to reclaim their digital environments.",
+        "Reclaiming a feed involves actively curating who you follow, muting unwanted topics, and engaging only with content that brings value. Algorithm-driven platforms often default to outrage and hyper-engagement, but users possess hidden controls to reset these loops. By aggressively reshaping inputs, the output becomes significantly healthier.",
+        "Ultimately, staying on social media requires ongoing maintenance rather than a one-time fix. Platforms frequently update their recommendation engines, meaning users must continuously guard their digital boundaries. Taking charge ensures that social media serves the user, rather than the other way around."
+      ],
+      "paragraphsKo": [
+        "소셜 미디어를 그만두는 것은 말처럼 쉽지 않은데, 많은 사람들이 일상적인 소통과 정보를 위해 이러한 플랫폼에 의존하기 때문입니다. 하지만 끝없는 알고리즘에 지쳤다고 해서 계정 삭제만이 유일한 선택지는 아닙니다. 사용자들은 디지털 환경을 되찾기 위한 구체적인 조치를 취할 수 있습니다.",
+        "피드를 되찾는다는 것은 팔로우하는 대상을 적극적으로 선별하고, 원치 않는 주제를 차단하며, 가치 있는 콘텐츠와만 상호작용하는 것을 의미합니다. 알고리즘 기반 플랫폼은 종종 분노 유발 콘텐츠와 과도한 참여를 기본값으로 설정하지만, 사용자에게는 이러한 고리를 재설정할 수 있는 숨겨진 제어 기능이 있습니다. 입력을 적극적으로 재구성함으로써 출력 결과는 훨씬 더 건강해집니다.",
+        "결국 소셜 미디어를 계속 이용하려면 일회성 해결책보다는 지속적인 관리가 필요합니다. 플랫폼들은 추천 엔진을 빈번하게 업데이트하므로 사용자는 자신의 디지털 경계를 지속적으로 지켜야 합니다. 주도권을 잡음으로써 소셜 미디어가 사용자를 지배하는 것이 아니라 사용자를 위해 일하도록 만들 수 있습니다."
+      ],
+      "pmPoint": "소셜 미디어 알고리즘의 피로도가 높아지면서 사용자가 직접 피드 컨텍스트를 재조정하려는 수요가 늘고 있으나, 복잡한 설정 메뉴와 플랫폼의 다크 패턴으로 인해 실질적 이탈률이 줄지 않는 병목이 발생합니다. PM 관점의 점검 포인트는 ① 사용자가 피드 필터링 규칙과 키워드 뮤트를 단 3번의 터치 내에 설정할 수 있는 온보딩 UX와 추천 제어 파이프라인, ② 개인화 정확도뿐 아니라 일일 체류 시간 감소율·이탈률·API 토큰 원가를 함께 모니터링하는 가드레일 및 인프라 지표, ③ 알고리즘 재설정 시 발생할 수 있는 데이터 동기화 지연이나 캐시 누락을 방지하는 실패 복구 거버넌스입니다. 현재는 클라이언트 단의 피드 숨기기와 뮤트 필터 기능이 즉시 상용 적용 가능한 영역이며, 플랫폼 전체의 추천 엔진 가중치 구조를 실시간으로 재정의하는 작업은 고도화된 초기 보조 단계로 범위를 제한해야 합니다.",
+      "pmCategory": "사용자·UX",
+      "updatedAt": 1798837441789
+    },
+    {
+      "id": "tech-20270102-02",
+      "tab": "tech",
+      "section": "AI & Startups",
+      "source": "TechCrunch",
+      "date": "2027-01-02",
+      "url": "https://techcrunch.com/2027/01/01/spacs-are-back-and-robot-makers-are-lining-up-to-use-them/",
+      "title": "SPACs are back, and robot makers are lining up to use them",
+      "titleKo": "스팩(SPAC)이 돌아왔으며, 로봇 제조사들이 이를 활용하기 위해 줄을 서고 있습니다",
+      "cefr": "B2",
+      "summaryEn": "Special purpose acquisition company mergers are making a notable comeback as a preferred route to public markets. Robot makers are increasingly leveraging SPACs to secure funding and accelerate their market entry amidst shifting economic conditions.",
+      "summaryKo": "기업인수목적회사(SPAC) 합병이 공개 시장으로 진입하는 선호되는 경로로 주목할 만한 부활을 하고 있습니다. 로봇 제조사들은 변화하는 경제 상황 속에서 자금을 확보하고 시장 진입을 가속화하기 위해 SPAC을 점점 더 많이 활용하고 있습니다.",
+      "paragraphsEn": [
+        "Mergers with special purpose acquisition companies were a favored route to the public markets in previous years, and this financial mechanism is staging a strong return. Companies seeking alternative paths to traditional initial public offerings find SPACs particularly attractive for their speed and flexibility. This trend is opening up fresh capital pools for capital-intensive industries.",
+        "Robot makers, in particular, are lining up to utilize SPAC transactions to fund their heavy research and development cycles. Hardware development requires immense upfront capital before achieving commercial scale, making public market liquidity essential. SPACs offer a streamlined bridge for these innovative engineering firms to transition from private startups to publicly traded entities.",
+        "However, navigating the public markets via SPACs demands stringent financial governance and regulatory compliance. Investors and market analysts are closely watching whether these newly public robotics companies can deliver on their aggressive growth projections. Balancing ambitious hardware milestones with transparent public reporting will determine the long-term success of this market wave."
+      ],
+      "paragraphsKo": [
+        "기업인수목적회사(SPAC)와의 합병은 과거 여러 해 동안 공개 시장으로 향하는 선호되는 경로였으며, 이 금융 메커니즘이 강력한 복귀를 시도하고 있습니다. 전통적인 기업공개(IPO)의 대안을 찾는 기업들은 SPAC의 속도와 유연성 덕분에 특히 매력적으로 느끼고 있습니다. 이러한 추세는 자본 집약적 산업에 새로운 자금 풀을 열어주고 있습니다.",
+        "특히 로봇 제조사들은 막대한 연구개발 주기에 자금을 조달하기 위해 SPAC 거래를 활용하고자 줄을 서고 있습니다. 하드웨어 개발은 상용화 규모에 도달하기 전에 엄청난 선행 자본이 필요하므로 공개 시장의 유동성이 필수적입니다. SPAC은 이러한 혁신적인 엔지니어링 기업들이 비상장 스타트업에서 상장 기업으로 전환할 수 있는 간소화된 다리를 제공합니다.",
+        "그러나 SPAC을 통해 공개 시장에 진입하려면 엄격한 재무 거버넌스와 규제 준수가 요구됩니다. 투자자와 시장 분석가들은 새로 상장된 이러한 로봇 기업들이 공격적인 성장 전망을 달성할 수 있을지 면밀히 주시하고 있습니다. 야심 찬 하드웨어 마일스톤과 투명한 공개 보고 간의 균형을 맞추는 것이 이번 시장 물결의 장기적 성공을 결정할 것입니다."
+      ],
+      "pmPoint": "하드웨어 및 로봇 제조사들이 대규모 자본 조달과 상장을 위해 SPAC 경로를 재선택하고 있으나, 상장 이후 지속적인 실적 입증과 높은 생산 단가로 인해 시장 신뢰가 급락하는 재무적 병목이 발생합니다. PM 관점의 점검 포인트는 ① 양산 로봇의 유닛 이코노믹스와 원가 절감 로드맵을 기관 투자자에게 투명하게 노출하는 대시보드 UX와 데이터 파이프라인, ② 생산 수율·BOM(자재명세서) 원가·출하량 및 EBITDA 달성률을 추적하는 가드레일 및 단위 경제 지표, ③ 규제 준수 및 주주 감사에 대응하기 위한 엄격한 권한 분리 및 재무 감사 거버넌스입니다. 현재는 초기 시제품 검증 및 파트너십 기반의 자금 유치 구조화가 즉시 상용 적용 가능한 영역이며, 대규모 양산 공장 설립과 완전 자율 공급망 연결은 철저한 리스크 관리를 전제한 초기 보조 단계로 범위를 제한해야 합니다.",
+      "pmCategory": "결제·커머스",
+      "updatedAt": 1798837441789
+    },
+    {
+      "id": "tech-20270102-03",
+      "tab": "tech",
+      "section": "AI & Startups",
+      "source": "TechCrunch",
+      "date": "2027-01-02",
+      "url": "https://techcrunch.com/2026/12/31/the-government-squeezes-in-one-more-startup-stake-before-2027/",
+      "title": "The government squeezes in one more startup stake before 2027",
+      "titleKo": "정부는 2027년 이전에 AI 스타트업 지분을 추가로 확보하려 합니다",
+      "cefr": "B2",
+      "summaryEn": "The FAA is expanding its financial and operational ties with an AI startup tackling air traffic congestion, exploring equity stakes of up to 10%. This move reflects a broader government strategy to secure critical AI capabilities for national infrastructure before 2027.",
+      "summaryKo": "연방항공청(FAA)은 항공 교통 혼잡을 해결하는 AI 스타트업과의 재무적·운영적 연계를 강화하며 최대 10%의 지분 인수를 검토하고 있습니다. 이번 조치는 2027년 이전에 국가 인프라를 위한 핵심 AI 역량을 확보하려는 정부의 광범위한 전략을 반영합니다.",
+      "paragraphsEn": [
+        "The Federal Aviation Administration has deepening ties with a specialized AI startup focused on untangling complex air traffic systems. As congestion in airspace increases, traditional management tools are reaching their limits, prompting agencies to seek advanced machine learning solutions.",
+        "Beyond standard procurement contracts, discussions are underway regarding equity acquisition. The government aims to secure up to a 10% stake in the enterprise, raising governance and public-private partnership questions ahead of 2027.",
+        "This equity-linked procurement model represents a shift in how public institutions collaborate with deep-tech startups. It balances urgent technological needs with strategic oversight, though it introduces new complexities in regulatory compliance and market neutrality."
+      ],
+      "paragraphsKo": [
+        "미국 연방항공청(FAA)은 복잡한 항공 교통 시스템을 해결하는 데 중점을 둔 전문 AI 스타트업과의 유대를 강화하고 있습니다. 영공 내 혼잡이 가중됨에 따라 기존 관리 도구들이 한계에 달하면서, 기관들은 고급 기계학습 솔루션을 모색하게 되었습니다.",
+        "표준 조달 계약을 넘어 지분 인수에 관한 논의가 진행 중입니다. 정부는 해당 기업의 지분을 최대 10%까지 확보하는 것을 목표로 하고 있으며, 이는 2027년을 앞두고 거버넌스 및 민관 파트너십과 관련된 질문들을 제기하고 있습니다.",
+        "이러한 지분 연계형 조달 모델은 공공기관이 딥테크 스타트업과 협력하는 방식의 변화를 나타냅니다. 긴급한 기술적 요구와 전략적 감독의 균형을 맞추지만, 규제 준수 및 시장 중립성에 있어 새로운 복잡성을 유발합니다."
+      ],
+      "pmPoint": "연방항공청이 항공 교통 관제 자동화를 위해 AI 스타트업에 계약을 넘어 최대 10%의 지분 참여를 추진하는 과정에서 공공 부문 조달의 이해충돌과 독점적 기술 종속 우려가 커지고 있습니다. PM 관점의 점검 포인트는 ① 공공 관제 시스템과의 실시간 연동을 보장하는 API 표준화 및 장애 대응 워크플로우 UX, ② 공공 자금 투입 대비 교통 처리 효율성 및 시스템 가동률을 검증하는 SLA와 가드레일 지표, ③ 공공 데이터 접근 권한 및 소유권을 엄격히 통제하는 거버넌스 체계입니다. 현재는 국지적 관제 보조 시뮬레이션 및 데이터 분석 도구 도입이 즉시 상용 적용 가능한 영역이며, 국가 핵심 영공 통제 인프라 전체의 전면적 자율화 전환은 철저한 공공 안전 검증을 전제한 제한적 파일럿 단계로 머물러야 합니다.",
+      "pmCategory": "신뢰·안전·규제",
+      "updatedAt": 1798837448853
+    },
+    {
+      "id": "tech-20270102-04",
+      "tab": "tech",
+      "section": "AI & Startups",
+      "source": "TechCrunch",
+      "date": "2027-01-02",
+      "url": "https://techcrunch.com/2026/12/31/ai-is-coming-up-with-math-that-even-experts-find-strange/",
+      "title": "AI is coming up with math that even experts find strange",
+      "titleKo": "AI가 전문가들조차 생소하게 여기는 새로운 수학을 만들어내고 있습니다",
+      "cefr": "C1",
+      "summaryEn": "Artificial intelligence systems are now generating novel mathematical concepts and structures that puzzle human experts. This capability marks a shift from merely solving existing problems to discovering entirely new theoretical frameworks.",
+      "summaryKo": "인공지능 시스템이 이제 인간 전문가들을 당황하게 만드는 참신한 수학적 개념과 구조를 생성해내고 있습니다. 이러한 역량은 단순한 기존 문제 해결을 넘어 완전히 새로운 이론적 틀을 발견하는 단계로의 전환을 의미합니다.",
+      "paragraphsEn": [
+        "Recent advancements in machine learning have led AI models to explore mathematical domains previously untouched by human researchers. By bypassing conventional intuition, these systems uncover strange yet logically sound mathematical patterns.",
+        "Mathematicians are currently analyzing these machine-generated proofs and structures to understand their underlying logic. While some findings appear counterintuitive, rigorous testing often reveals valid, albeit unconventional, theoretical pathways.",
+        "This phenomenon challenges our traditional understanding of machine capabilities, suggesting that AI can act as a true partner in fundamental scientific research. However, translating these abstract discoveries into practical applications requires bridging deep conceptual gaps."
+      ],
+      "paragraphsKo": [
+        "최근 머신러닝의 발전으로 인해 AI 모델은 인간 연구원들이 이전에 손대지 않았던 수학적 영역을 탐구하게 되었습니다. 전통적인 직관을 우회함으로써 이 시스템들은 낯설지만 논리적으로 건전한 수학적 패턴을 발굴해냅니다.",
+        "수학자들은 현재 기계가 생성한 이러한 증명과 구조의 기저 논리를 이해하기 위해 분석을 진행하고 있습니다. 일부 연구 결과는 직관에 반하는 것처럼 보이지만, 엄격한 테스트를 거치면 비관습적이기는 해도 유효한 이론적 경로가 드러납니다.",
+        "이 현상은 기계의 능력에 대한 전통적인 이해에 도전하며, AI가 기초 과학 연구에서 진정한 파트너 역할을 할 수 있음을 시사합니다. 그러나 이러한 추상적 발견을 실제 응용 분야로 전환하려면 깊은 개념적 간극을 메워야 합니다."
+      ],
+      "pmPoint": "AI가 인간 전문가가 이해하기 어려운 새로운 수학적 개념과 정리를 도출하고 있으나, 그 도출 과정의 설명 가능성 부족과 검증 비용 폭증이 실무 적용의 걸림돌로 작용하고 있습니다. PM 관점의 점검 포인트는 ① 복잡한 AI 생성 가설을 인간 수학자가 단계별로 검증하고 시각화할 수 있는 인터페이스 UX, ② 논리적 무결성과 반례 탐색 속도를 평가하는 성능 가드레일 및 연산 비용 최적화, ③ 비정형 가설 채택 시 발생할 수 있는 학술적·산업적 오류의 책임 한계를 설정하는 거버넌스 프레임워크입니다. 현재는 이론적 탐색 및 시뮬레이션 기반 가설 생성 보조 도구 활용이 즉시 상용 적용 가능한 영역이며, 미검증 수학적 모델을 고위험 암호학이나 금융 공학 시스템에 직접 연동하는 것은 엄격한 인간 감사가 완료될 때까지 보류해야 합니다.",
+      "pmCategory": "AI 모델·인프라",
+      "updatedAt": 1798837448853
+    },
+    {
+      "id": "tech-20270102-05",
+      "tab": "tech",
+      "section": "Frontend & UX",
+      "source": "Smashing Magazine",
+      "date": "2027-01-02",
+      "url": "https://smashingmagazine.com/2026/12/desktop-wallpaper-calendars-january-2027/",
+      "title": "New Year, New Horizons (January 2027 Wallpapers Edition)",
+      "titleKo": "새해, 새로운 지평 (2027년 1월 월페이퍼 에디션)",
+      "cefr": "B1",
+      "summaryEn": "Smashing Magazine released its January 2027 wallpaper edition, offering festive desktop backgrounds to welcome the new year. Users can download various artistic designs optimized for different screen resolutions.",
+      "summaryKo": "스매싱 매거진이 새해를 맞이하는 축제 분위기의 데스크톱 배경화면을 제공하는 2027년 1월 월페이퍼 에디션을 공개했습니다. 사용자는 다양한 화면 해상도에 최적화된 여러 예술적 디자인을 다운로드할 수 있습니다.",
+      "paragraphsEn": [
+        "Whether the new year has already begun or you are awaiting the countdown, refreshing your desktop is a great way to start. This monthly tradition brings fresh artistic designs to inspire creators and developers alike.",
+        "The collection features diverse themes crafted by global designers and illustrators. Each wallpaper is carefully tailored to support a wide range of desktop and mobile display resolutions.",
+        "Readers can easily browse and download their favorite artwork directly from the site. It remains a simple yet delightful community-favorite perk provided by the publication."
+      ],
+      "paragraphsKo": [
+        "새해가 이미 시작되었든 카운트다운을 기다리고 있든, 데스크톱을 새롭게 단장하는 것은 멋진 시작 방법입니다. 이 월간 전통은 창작자와 개발자 모두에게 영감을 주는 신선한 예술적 디자인을 선사합니다.",
+        "이번 컬렉션은 전 세계 디자이너와 일러스트레이터들이 제작한 다양한 테마를 특징으로 합니다. 각 월페이퍼는 다양한 데스크톱 및 모바일 디스플레이 해상도를 지원하도록 세심하게 조정되어 있습니다.",
+        "독자들은 사이트에서 직접 선호하는 예술 작품을 쉽게 찾아보고 다운로드할 수 있습니다. 이는 발행물이 제공하는 간단하면서도 유쾌한 커뮤니티 인기 혜택으로 남아 있습니다."
+      ],
+      "pmPoint": "매월 정기적으로 제공되는 디지털 콘텐츠 다운로드 서비스는 반복 방문을 유도하는 가벼운 인게이지먼트 장치이지만, 대용량 이미지 자산의 CDN 전송 비용과 트래픽 급증 시의 로딩 지연 문제가 발생할 수 있습니다. PM 관점의 점검 포인트는 ① 해상도별 원본 이미지의 사전 압축 및 지연 로딩을 적용한 미디어 전달 파이프라인, ② 다운로드 전환율과 재방문율을 측정하는 가드레일 지표와 원가 효율성, ③ 대규모 트래픽 유입 시 다운로드 링크 유효성 검증 및 예외 처리 UX입니다. 현재는 정적 에셋 배포 형태의 수동 다운로드가 즉시 상용 적용 가능한 영역이며, 개인화된 큐레이션이나 유료 월페이퍼 구독 모델 도입은 초기 기획 및 단위 경제성 검토 단계로 제한해야 합니다.",
+      "pmCategory": "사용자·UX",
+      "updatedAt": 1798837455958
+    },
+    {
+      "id": "tech-20270102-06",
+      "tab": "tech",
+      "section": "Tech & Product",
+      "source": "The Verge",
+      "date": "2027-01-02",
+      "url": "https://www.theverge.com/tech/1063999/google-pixel-11-price-hike",
+      "title": "Google raises Pixel 11 prices by up to $350",
+      "titleKo": "구글, 픽셀 11 가격 최대 350달러 인상",
+      "cefr": "B2",
+      "summaryEn": "Google has increased prices across its Pixel 11 lineup, with the Pixel 11 Pro models seeing the most significant jumps of up to $350. The price adjustments affect several storage configurations as spotted by industry monitors.",
+      "summaryKo": "구글이 픽셀 11 라인업 전반의 가격을 인상했으며, 픽셀 11 프로 모델은 최대 350달러까지 가장 큰 폭으로 가격이 올랐습니다. 이번 가격 조정은 업계 모니터링을 통해 확인된 바와 같이 여러 스토리지 구성에 영향을 미칩니다.",
+      "paragraphsEn": [
+        "Google has implemented notable price hikes across its upcoming Pixel 11 hardware lineup. Industry reports from tech publications indicate that the 512GB standard model and various Pro configurations are affected.",
+        "The most substantial increases target the Pixel 11 Pro models, where base variants with higher storage tiers jump significantly. Consumers looking to upgrade will need to budget higher amounts compared to previous generations.",
+        "These adjustments reflect shifting hardware manufacturing costs and broader market trends in the premium smartphone sector. Competitors will likely monitor consumer reception to gauge their own pricing strategies."
+      ],
+      "paragraphsKo": [
+        "구글은 다가오는 픽셀 11 하드웨어 라인업 전반에 걸쳐 주목할 만한 가격 인상을 단행했습니다. 기술 매체의 업계 보도에 따르면 512GB 표준 모델과 다양한 프로 구성이 영향을 받았습니다.",
+        "가장 큰 폭의 인상은 픽셀 11 프로 모델을 겨냥하고 있으며, 더 높은 스토리지 티어를 가진 기본 변형 제품들이 크게 올랐습니다. 업그레이드를 원하는 소비자들은 이전 세대에 비해 더 많은 예산을 책정해야 할 것입니다.",
+        "이러한 조정은 변화하는 하드웨어 제조 원가와 프리미엄 스마트폰 부문의 광범위한 시장 동향을 반영합니다. 경쟁사들은 자체 가격 책정 전략을 가늠하기 위해 소비자 반응을 주시할 가능성이 높습니다."
+      ],
+      "pmPoint": "하드웨어 라인업의 가격을 최대 350달러 인상하는 파격적인 결정은 원가 상승 압박을 상쇄하기 위한 조치이나, 구매 전환율 하락과 이탈률 증가라는 직접적인 사용자 저항을 초래합니다. PM 관점의 점검 포인트는 ① 가격 변경에 따른 장바구니 이탈률과 프로모션 번들 전환율을 실시간으로 추적하는 퍼널 대시보드, ② 프리미엄 티어 인상에 대응해 보상판매(Trade-in) 보조금과 할부 프로그램을 결합한 가격 저항 완화 UX, ③ 가격 정책 변경에 따른 매출 총이익률(GPM)과 고객 생애 가치(LTV)의 트레이드오프 분석 거버넌스입니다. 현재는 가격표 및 결제 체크아웃 페이지의 단가 일괄 갱신이 즉시 상용 적용 가능한 영역이며, 구독형 하드웨어 임대나 복잡한 국가별 차등 가격 모델 도입은 리스크 관리 검토가 선행된 초기 단계로 제한해야 합니다.",
+      "pmCategory": "결제·커머스",
+      "updatedAt": 1798837455958
+    },
     {
       "id": "mk-20270101-01",
       "tab": "mk",
