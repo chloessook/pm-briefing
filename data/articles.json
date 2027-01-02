@@ -1,7 +1,229 @@
 {
-  "updatedAt": "2027-01-01T21:04:15.959Z",
-  "date": "2027-01-02",
+  "updatedAt": "2027-01-02T17:14:08.303Z",
+  "date": "2027-01-03",
   "articles": [
+    {
+      "id": "mk-20270103-01",
+      "tab": "mk",
+      "section": "종합",
+      "source": "매일경제",
+      "date": "2027-01-03",
+      "url": "https://www.mk.co.kr/news/world/12248078",
+      "title": "공중엔 B-1·해상엔 항모 2척…“이란 표적 1000개 이상타격”",
+      "summary": "미국과 이스라엘이 항공모함 2척과 F-35 등 공군 타격편대를 동원해 이란의 표적 1000개 이상을 타격하는 대규모 군사 작전을 단행했습니다. 첫 타격 이후 4분 만에 2차 타격에 돌입하는 등 고도의 시간 동기화 작전이 수행되었습니다.",
+      "paragraphs": [
+        "미군과 이스라엘 군 당국은 링컨함과 부시함 등 2척의 항공모함을 해상에 배치하고 F-35와 F-15 등 최신 공군 타격편대를 출격시켜 이란 내 1000개 이상의 표적을 정밀 타격했습니다.",
+        "이번 작전은 첫 타격 개시 후 단 4분 만에 2차 타격으로 이어지는 압도적인 화력과 속도전을 선보이며 군사적 우위를 증명했습니다.",
+        "양국의 긴밀한 공조 속에서 단행된 이번 공격은 중동 지역의 정세 변화에 막대한 파장을 미칠 것으로 예상됩니다."
+      ],
+      "pmPoint": "초고속 복합 타격 작전에서 첫 타격 후 4분 만에 2차 타격이 개시되는 실시간 밀리초 단위 자원 통제와 다중 플랫폼 연동 병목이 대규모 분산 시스템의 신뢰성 검증 과제로 대두되고 있습니다. PM 관점의 점검 포인트는 ① 실시간 표적 데이터 수신부터 무기 체계 할당까지의 대기 시간을 최소화하는 저지연 화면 UX 및 비상 상황 원클릭 복구 플로우, ② 통신 두절 상황을 대비한 로컬 캐싱 아키텍처와 작전 성공률·지연 시간을 추적하는 핵심 KPI 및 오동작 방지 가드레일, ③ 긴급 승인 권한 분산과 철저한 감사 로그 기록을 통한 군사적 거버넌스 체계 구축입니다. 현재는 정형화된 실시간 타격 명령 전달과 단일 플랫폼 통제가 즉시 프로덕션 적용 범위이며, 비정상적 네트워크 환경에서의 완전 자동 자율 타격은 보안과 오탐 리스크가 해소되기 전까지 초기 제한 검증 단계로 구분해야 합니다.",
+      "pmCategory": "AI 모델·인프라",
+      "updatedAt": 1798909956250
+    },
+    {
+      "id": "mk-20270103-02",
+      "tab": "mk",
+      "section": "종합",
+      "source": "매일경제",
+      "date": "2027-01-03",
+      "url": "https://www.mk.co.kr/news/world/12248077",
+      "title": "트럼프 “美민주당이 이란의 희망”…탄핵 추진 맹비난",
+      "summary": "도널드 트럼프 미국 대통령이 이란 재공습 단행 직후 기자회견을 열고 자신에 대한 탄핵을 거론하는 민주당을 사악하고 병든 적이라며 강하게 맹비난했습니다. 또한 민주당이 자신과 힘을 합치면 전쟁이 곧 끝날 것이라고 주장했습니다.",
+      "paragraphs": [
+        "도널드 트럼프 미국 대통령은 이란에 대한 전격적인 재공습을 단행한 직후 백악관에서 기자회견을 개최했습니다.",
+        "이 자리에서 그는 자신을 향해 탄핵을 추진하는 미국 민주당을 사악하고 병든 적이라고 강하게 비판했습니다.",
+        "아울러 민주당이 정치적 공세를 멈추고 자신과 협력한다면 이란과의 전쟁을 조기에 종식시킬 수 있을 것이라고 강조했습니다."
+      ],
+      "pmPoint": "정치적 위기와 대외 군사 행동이 맞물린 상황에서 최고 지도자의 돌발 발언과 실시간 여론 반응이 플랫폼 전체의 트래픽 급증과 사용자 이탈을 유발하는 병목으로 작용하고 있습니다. PM 관점의 점검 포인트는 ① 속보 및 기자회견 생중계 시 트래픽 폭주를 흡수하는 동적 스케일링 화면 UX 및 네트워크 단절 시 대체 피드 제공, ② 동시 접속자 수와 서버 응답 속도를 측정하는 인프라 KPI 및 시스템 다운 방지 가드레일, ③ 민감 정치 콘텐츠 확산에 대응하는 실시간 콘텐츠 모데레이션 및 권한 통제 거버넌스입니다. 현재는 대규모 트래픽 분산과 속보 푸시 알림 전송이 즉시 상용 적용 범위이며, 실시간 여론 예측을 통한 자동화된 대응 메시지 발행은 정치적 편향 리스크로 인해 초기 제한 검증 단계로 구분해야 합니다.",
+      "pmCategory": "조직·협업",
+      "updatedAt": 1798909956250
+    },
+    {
+      "id": "mk-20270103-03",
+      "tab": "mk",
+      "section": "종합",
+      "source": "매일경제",
+      "date": "2027-01-03",
+      "url": "https://www.mk.co.kr/news/society/12248076",
+      "title": "로또 1등 31억 당첨자 10명 중 9명이 자동선택…전국 명당 판매처 보니",
+      "summary": "제1257회 동행복권 추첨 결과 1등 당첨번호는 3, 6, 15, 25, 35, 42이며 1등 당첨자의 90%가 자동으로 번호를 선택한 것으로 나타났습니다. 전국 각지의 명당 판매처에 대한 관심이 집중되고 있습니다.",
+      "paragraphs": [
+        "동행복권은 제1257회 로또복권 추첨을 진행한 결과 1등 당첨번호로 6개의 숫자가 선정되었다고 공식 발표했습니다.",
+        "이번 회차에서는 10명의 1등 당첨자 중 9명이 수동이 아닌 자동 선택 방식을 이용해 당첨의 영예를 안았습니다.",
+        "매주 반복되는 로또 추첨마다 전국의 유명 판매처와 자동 선택의 높은 비중이 복권 소비자들 사이에서 큰 화제가 되고 있습니다."
+      ],
+      "pmPoint": "복권 추첨 마감 직전 대규모 트래픽이 몰리는 결제 게이트웨이 병목과 당첨 번호 발표 시점의 동시 접속 폭주가 서비스 안정성을 위협하고 있습니다. PM 관점의 점검 포인트는 ① 간편 충전부터 번호 자동 선택까지의 단계를 단축하고 결제 실패 시 즉시 재시도를 지원하는 구매 워크플로우 UX, ② 결제 승인 성공률과 초당 처리 건수를 모니터링하는 인프라 KPI 및 중복 결제 방지 가드레일, ③ 구매 한도 준수 여부와 자금 세탁 방지를 위한 사용자 인증 및 결제 거버넌스 설계입니다. 현재는 모바일 간편 결제를 통한 복권 예치금 충전과 자동 번호 구매 기능이 즉시 프로덕션 적용 범위이며, 분산 블록체인 기반의 투명한 추첨 시스템 도입은 규제 승인 전까지 초기 제한 검증 단계로 구분해야 합니다.",
+      "pmCategory": "결제·커머스",
+      "updatedAt": 1798909956250
+    },
+    {
+      "id": "mk-20270103-04",
+      "tab": "mk",
+      "section": "종합",
+      "source": "매일경제",
+      "date": "2027-01-03",
+      "url": "https://www.mk.co.kr/news/economy/12248074",
+      "title": "“카드로 이렇게 많이 긁었다고?”…대구·부산·수원 5만원 중 1만원은 의료비",
+      "summary": "대구, 부산, 수원 등 주요 9개 도시에서 카드 결제 중 의료비가 차지하는 비중이 일제히 상승하며 전체 소비 증가분의 상당 부분을 차지했습니다. 특히 부산 지하철 부역명의 상당수가 병원 이름일 정도로 의료 서비스 지출이 급증했습니다.",
+      "paragraphs": [
+        "국내 주요 도시들의 카드 결제 데이터를 분석한 결과 대구와 부산, 수원 등에서 전체 5만 원 지출 중 1만 원 이상이 의료비로 쓰인 것으로 나타났습니다.",
+        "조사 대상인 9개 도시 모두에서 의료비 비중이 일제히 상승했으며 일부 지역에서는 소비 증가분의 28%가 의료 부문에 집중되었습니다.",
+        "부산 지하철의 부역명 중 68%가 병원 이름일 만큼 도시 인프라 전반에서 의료 관련 소비와 접근성이 커지고 있습니다."
+      ],
+      "pmPoint": "오프라인 카드 결제 데이터에서 특정 업종 비중이 급증할 때 가맹점 정산 지연과 실시간 카테고리 분류 오차가 사용자 대시보드 신뢰도를 떨어뜨리는 병목이 되고 있습니다. PM 관점의 점검 포인트는 ① 의료비 지출 패턴을 직관적으로 시각화하고 맞춤형 혜택을 제안하는 마이데이터 소비 분석 화면 UX, ② 일별 결제 데이터 처리 지연율과 카테고리 오분류율을 추적하는 데이터 파이프라인 KPI 및 예산 초과 가드레일, ③ 민감한 의료 소비 정보 수집에 대한 철저한 동의 관리 및 개인정보 보호 거버넌스입니다. 현재는 마이데이터 API를 연동한 정형화된 의료비 지출 통계 대시보드가 즉시 상용 적용 범위이며, 개인별 건강 상태와 연동한 실시간 의료비 예측 및 맞춤 대출 추천은 금융 규제와 의료법 저촉 리스크로 인해 초기 제한 검증 단계로 구분해야 합니다.",
+      "pmCategory": "사용자·UX",
+      "updatedAt": 1798909956250
+    },
+    {
+      "id": "mk-20270103-05",
+      "tab": "mk",
+      "section": "경제·AI",
+      "source": "매일경제",
+      "date": "2027-01-03",
+      "url": "https://www.mk.co.kr/news/economy/12248073",
+      "title": "“어~느새~부터 디지털은 안 멋져~”…다시 아날로그로 돌아가는 은행들",
+      "summary": "글로벌 금융권에서 잇따른 해킹과 디지털 리스크에 대응해 중국 은행의 수작업 검증 부활 및 싱가포르의 영업점 방문 요구 등 아날로그 방식을 재도입하는 현상이 나타나고 있습니다. 디지털 전환의 편리함 이면에 숨겨진 보안 취약점과 운영 리스크를 완화하기 위한 과도기적 조치입니다.",
+      "paragraphs": [
+        "디지털 전환을 주도해 온 글로벌 은행권이 최근 잇따른 해킹 사고와 보안 위협에 직면하며 아날로그 방식을 다시 채택하고 있습니다. 중국 일부 은행은 핵심 거래 검증 과정에 수작업 절차를 부활시켰고, 싱가포르 등에서는 주요 금융 거래 시 영업점 방문을 요구하고 있습니다.",
+        "이는 무분별한 비대면·자동화 중심의 디지털 금융이 가져온 예기치 않은 보안 사각지대와 시스템 장애 역설에 대응하기 위한 자구책입니다. 효율성과 속도만을 좇던 기존 인프라에서 벗어나 리스크 통제를 강화하는 방향으로 패러다임이 선회하고 있습니다.",
+        "금융 소비자의 편의성이 일부 저해되는 부작용이 있지만, 거시적인 자산 보호와 시스템 신뢰성 확보를 위해 오프라인 이중 확인 장치가 재조명받고 있습니다. 향후 보안과 사용자 경험 사이의 균형을 찾는 새로운 하이브리드 운영 모델 정립이 불가피합니다."
+      ],
+      "pmPoint": "글로벌 은행권에서 잇따른 해킹 사고 대응으로 수작업 검증 및 영업점 방문 등 아날로그 절차가 부활하면서 고객 온보딩 마찰과 운영 비용 증가 병목이 동시에 발생하고 있습니다. PM 관점의 점검 포인트는 ① 비대면 인증 실패 및 고위험 거래 시 즉시 대면 프로세스로 전환하는 매끄러운 옴니채널 워크플로우 UX, ② 보안 사고 예방률과 거래 처리 지연 시간 간의 트레이드오프를 관리하는 KPI 및 오탐지 가드레일, ③ 수작업 전환 구간의 철저한 권한 분리와 감사 로그를 확보하는 거버넌스 설계입니다. 현재는 자산 리스크가 높은 고액 거래의 수동 승인 파이프라인 적용이 즉시 프로덕션 범위이며, 전면적인 아날로그 회귀는 비용 구조상 제한 검증 단계로 구분해야 합니다.",
+      "pmCategory": "신뢰·안전·규제",
+      "updatedAt": 1798909999676
+    },
+    {
+      "id": "mk-20270103-06",
+      "tab": "mk",
+      "section": "경제·AI",
+      "source": "매일경제",
+      "date": "2027-01-03",
+      "url": "https://www.mk.co.kr/news/economy/12248063",
+      "title": "“누가 뭐래도 주식보단 부동산?”…광교 집주인 vs 증시 투자자 자산 보니",
+      "summary": "작년 6월 말 이후 자산 시장을 비교한 결과 광교 집주인은 순자산이 대폭 증가한 반면, 고점에 빚을 내어 투자한 전세족은 자산이 감소하는 등 투자 시점과 자산 군에 따른 격차가 심화되었습니다. 주식과 부동산 간의 수익률 양극화가 개인 투자자의 자산 건전성에 직접적인 영향을 미치고 있습니다.",
+      "paragraphs": [
+        "작년 6월 말 동일한 시점에 투자를 시작한 광교의 집주인과 고점 빚투 전세족의 자산 변화를 비교한 결과 명확한 희비가 엇갈렸습니다. 광교 집주인의 순자산이 대폭 증가한 반면, 고점 빚투 전세족은 자산이 크게 감소하며 시장 양극화의 단면을 드러냈습니다.",
+        "특히 같은 전세 거주자라 하더라도 시장 진입 시점에 따라 수천만 원의 격차가 발생하여 타이밍과 레버리지 관리가 자산 형성을 좌우했습니다. 코스피 등 증시 변동성과 맞물려 부동산과 주식 시장 간의 상대적 가치 평가가 투자자들의 희소식을 갈랐습니다.",
+        "이러한 자산 격차 심화는 향후 개인 투자자들의 포트폴리오 재편 압력을 가중시키는 요인으로 작용하고 있습니다. 리스크 관리 역량에 따른 부의 양극화가 고착화될 우려가 커지고 있습니다."
+      ],
+      "pmPoint": "주거용 부동산과 주식 시장 간의 투자 시점별 자산 격차가 심화되면서 개인 고객의 포트폴리오 리밸런싱 수요와 리스크 관리 알림 요구가 급증하고 있습니다. PM 관점의 점검 포인트는 ① 자산 변동성 구간에서 사용자의 손실 위험을 직관적으로 시각화하는 대시보드 화면 UX 및 실시간 시나리오 시뮬레이터, ② 레버리지 비율 및 자산 건전성 지표를 모니터링하는 가드레일 KPI와 비정상 변동 알림 데이터 파이프라인, ③ 금융 상품 가입 시 투자 성향 검증과 고위험 상품 거래 제한을 강제하는 컴플라이언스 거버넌스입니다. 현재는 고객 자산 현황의 정합성 검증과 리스크 리포트 자동화가 즉시 적용 영역이며, 맞춤형 자산 배출 자동 집행은 알고리즘 고도화 전까지 초기 검증 단계입니다.",
+      "pmCategory": "성장·지표",
+      "updatedAt": 1798909999676
+    },
+    {
+      "id": "mk-20270103-07",
+      "tab": "mk",
+      "section": "경제·AI",
+      "source": "매일경제",
+      "date": "2027-01-03",
+      "url": "https://www.mk.co.kr/news/stock/12248062",
+      "title": "“혜택도 없는데 뭐하러 담나요”…8분의 1 토막, 부모들 등돌린 어린이펀드",
+      "summary": "자녀 학자금 마련 수단이었던 어린이펀드 설정액이 17년 만에 88% 급감하며 3천억 원 수준으로 떨어졌습니다. 뚜렷한 세제 혜택 부재와 수익성 저하로 부모들의 외면을 받는 가운데 정부는 비과세 장기투자펀드 출시를 예고했습니다.",
+      "paragraphs": [
+        "한때 부모들 사이에서 자녀 학자금 및 자산 형성을 위한 필수 상품으로 꼽히던 어린이펀드 설정액이 17년여 만에 2조 6천억 원에서 3천억 원 수준으로 88폭 이상 감소했습니다. 매력적인 세제 혜택이나 차별화된 수익률을 제공하지 못하면서 소비자들로부터 외면받은 결과입니다.",
+        "일반 펀드 대비 효용성을 체감하기 어려워지자 가입자 이탈이 가속화되었고, 금융사들도 관련 상품 라인업을 축소하는 악순환이 이어졌습니다. 자녀 금융 상품 시장의 침체가 장기화되는 양상을 보이고 있습니다.",
+        "이에 정부는 시장 활성화를 위해 비과세 장기투자펀드 등 새로운 정책적 지원 상품 출시를 예고하고 있습니다. 향후 새로운 세제 혜택이 과거의 영광을 되찾는 마중물이 될 수 있을지 주목됩니다."
+      ],
+      "pmPoint": "어린이펀드 설정액이 88% 급감하여 3천억 원대로 축소된 상황에서 정부의 비과세 장기투자펀드 출시를 앞두고 신규 상품 온보딩과 고객 유인책 설계가 요구되고 있습니다. PM 관점의 점검 포인트는 ① 장기 투자 목적의 가입 프로세스 마찰을 최소화하고 혜택을 직관적으로 보여주는 모바일 가입 간소화 UX, ② 상품별 장기 수익률 및 세제 혜택 적용 여부를 실시간 연동하는 데이터 아키텍처와 이탈률 가드레일 KPI, ③ 미성년자 계좌 개설 시 법정대리인 증빙과 비대면 서류 검증 자동화를 포함한 컴플라이언스 거버넌스입니다. 현재는 비과세 혜택 시뮬레이터와 부모 타겟 타겟팅 마케팅 퍼널 구축이 즉시 상용화 영역이며, 자녀 명의의 완전 자율 포트폴리오 매매는 규제 환경 정비 후 단계적용 대상입니다.",
+      "pmCategory": "결제·커머스",
+      "updatedAt": 1798909999676
+    },
+    {
+      "id": "mk-20270103-08",
+      "tab": "mk",
+      "section": "IT·테크",
+      "source": "매일경제",
+      "date": "2027-01-03",
+      "url": "https://www.mk.co.kr/news/economy/12248070",
+      "title": "“상급지 갈아타기, 난 포기할란다”…집값 올라도 대출 막히자 ‘한숨’",
+      "summary": "서울 하위 20% 거주자가 상급지로 이동하기 위해 필요한 추가 자금이 수억 원에 달하는 가운데 강력한 대출 규제로 인해 자산 계층 간 이동이 가로막히고 있습니다. 집값 상승에도 불구하고 실수요자의 주거 이동 사다리가 붕괴되며 깊은 한숨이 이어지고 있습니다.",
+      "paragraphs": [
+        "서울 아파트 하위 20% 거주자가 한 단계 위 가격대 아파트로 이주하기 위해 필요한 추가 자금이 올해 초 3억 원에서 최근 3억 7천억 원으로 대폭 늘어났습니다. 자산 가격 상승 폭을 소득 증가 속도가 따라가지 못하면서 상급지 갈아타기의 문턱이 급격히 높아졌습니다.",
+        "여기에 정부의 고강도 대출 규제까지 겹치면서 실수요자들이 필요 자금을 조달할 방법이 요원해졌습니다. 이로 인해 주거 사다리가 끊어지고 자산 계층 간 이동의 고착화 현상이 심화되고 있습니다.",
+        "내집 마련과 거주지 상향이라는 실수요자들의 기본적인 주거 이동 욕구가 제동이 걸린 상태입니다. 시장 유동성과 대출 정책 간의 미스매치가 사회적 갈등 요인으로 부각되고 있습니다."
+      ],
+      "pmPoint": "상급지 갈아타기에 필요한 추가 자금이 수억 원대로 치솟고 대출 규제가 강화되면서 실수요자의 자산 이동 경로가 차단되고 대출 한도 계산 실패에 따른 전환율 병목이 발생하고 있습니다. PM 관점의 점검 포인트는 ① 강화된 규제 기준을 즉각 반영해 대출 가능 금액과 필요 자금을 실시간 시뮬레이션하는 마이데이터 연동 대시보드 UX, ② 대출 승인 확률과 DSR/LTV 한도 초과 오류율을 모니터링하는 가드레일 지표, ③ 금융기관 간 대출 실행 데이터 연동 시 보안 표준 준수 및 규제 변화에 대응하는 거버넌스 아키텍처입니다. 현재는 개인별 맞춤형 대출 한도 진단 및 필요 자금 갭 분석 도구 제공이 즉시 상용 적용 영역이며, 정책 변화에 연동된 자동 대출 갈아타기 추천은 초기 검증 단계로 한정해야 합니다.",
+      "pmCategory": "플랫폼·생태계",
+      "updatedAt": 1798909999676
+    },
+    {
+      "id": "tech-20270103-01",
+      "tab": "tech",
+      "section": "Tech & Product",
+      "source": "The Verge",
+      "date": "2027-01-03",
+      "url": "https://www.theverge.com/tech/1064085/plaud-data-breach-december-2026-ai-recorder",
+      "title": "Plaud says a hacker may have accessed your private recordings and conversations",
+      "titleKo": "플라우드, 해커가 개인 녹음 파일과 대화 내용에 접근했을 수 있다고 밝혀",
+      "cefr": "B2",
+      "summaryEn": "Plaud, a popular AI voice recorder brand, announced a data breach where a hacker may have accessed private user recordings, transcriptions, and AI summaries.",
+      "summaryKo": "인기 AI 음성 녹음기 브랜드 플라우드가 해커가 사용자의 개인 녹음, 전사본, AI 요약본에 접근했을 수 있는 데이터 침해 사고를 발표했습니다.",
+      "paragraphsEn": [
+        "Plaud, a widely used brand for standalone AI voice recorders, recently disclosed a security incident impacting user data. The breach potentially exposed sensitive private recordings, full text transcriptions, and automated AI summaries to an unauthorized party.",
+        "Stand-alone hardware devices integrated with cloud AI services are increasingly becoming targets for sophisticated cyber attacks. Users who recorded personal or professional conversations now face significant privacy risks regarding their most confidential discussions.",
+        "The company is currently investigating the full scope of the breach and notifying affected individuals. This incident highlights the critical need for robust data protection measures in hardware-to-cloud AI ecosystems."
+      ],
+      "paragraphsKo": [
+        "독립형 AI 음성 녹음기로 널리 사용되는 브랜드인 플라우드가 최근 사용자 데이터에 영향을 미친 보안 사고를 공개했습니다. 이번 침해로 인해 민감한 개인 녹음 파일, 전체 텍스트 전사본, 자동화된 AI 요약본이 권한이 없는 자에게 노출되었을 가능성이 있습니다.",
+        "클라우드 AI 서비스와 결합된 독립형 하드웨어 기기는 점차 고도화된 사이버 공격의 표적이 되고 있습니다. 개인적 또는 업무적 대화를 녹음한 사용자들은 이제 가장 기밀스러운 논의에 대한 심각한 프라이버시 리스크에 직면해 있습니다.",
+        "회사는 현재 침해의 전체 범위를 조사하고 피해를 본 개인들에게 통지하고 있습니다. 이번 사건은 하드웨어와 클라우드를 연결하는 AI 생태계에서 강력한 데이터 보호 조치의 절실한 필요성을 보여줍니다."
+      ],
+      "pmPoint": "플라우드 음성 녹음기 해킹 사건은 민감한 음성 데이터와 클라우드 전사본이 유출되면서 프라이버시 신뢰가 무너지는 치명적 보안 공백을 드러냈습니다. PM 관점의 점검 포인트는 ① 녹음 파일의 단말기단 암호화와 제3자 클라우드 전송 시 무손실 보안 파이프라인, ② 유출 탐지 시 즉시 계정 차단 및 원격 데이터 삭제를 지원하는 실패 복구 UX, ③ 프라이버시 동의 철회와 데이터 파기 요청을 투명하게 처리하는 거버넌스 규격입니다. 현재는 보안 인증 강화 및 동의 프로세스 개편이 즉시 상용 적용 가능한 영역이며, 완전한 제로 트러스트 기반 하드웨어 보안 아키텍처 구축은 추가적인 인프라 검증이 필요합니다.",
+      "pmCategory": "신뢰·안전·규제",
+      "updatedAt": 1798910038473
+    },
+    {
+      "id": "tech-20270103-02",
+      "tab": "tech",
+      "section": "Tech & Product",
+      "source": "The Verge",
+      "date": "2027-01-03",
+      "url": "https://www.theverge.com/ai-artificial-intelligence/1063985/anthropic-claude-chat-location-data-sift",
+      "title": "Anthropic says it ‘unintentionally’ sent chat and location data to a third party",
+      "titleKo": "앤스로픽, 챗 및 위치 데이터를 제3자에게 '의도치 않게' 전송했다고 밝혀",
+      "cefr": "B2",
+      "summaryEn": "Anthropic admitted it unintentionally sent Claude chat titles and location data to third-party fraud prevention platform Sift for over two years.",
+      "summaryKo": "앤스로픽은 자사의 클로드 챗 제목과 위치 데이터를 사기 방지 플랫폼인 시프트에 2년 이상 의도치 않게 전송했다고 시인했습니다.",
+      "paragraphsEn": [
+        "Anthropic revealed that it mistakenly transmitted Claude chat titles and user location data to a third-party fraud prevention platform named Sift. The data leakage occurred continuously over a period exceeding two years before being publicly acknowledged.",
+        "The company acknowledged that Sift did not actually require this extensive telemetry data and that the transmission was a technical oversight. Such incidents raise serious questions about data governance, API integrations, and the handling of metadata in enterprise AI systems.",
+        "As privacy expectations tighten globally, accidental data sharing with external vendors damages user trust. Anthropic is working to rectify its data pipelines and ensure that third-party integrations adhere strictly to data minimization principles."
+      ],
+      "paragraphsKo": [
+        "앤스로픽은 클로드 챗 제목과 사용자 위치 데이터를 제3자 사기 방지 플랫폼인 시프트에 실수로 전송했다고 밝혔습니다. 이 데이터 유출은 공개적으로 시인되기 전까지 2년이 넘는 기간 동안 지속적으로 발생했습니다.",
+        "회사는 시프트가 실제로 이러한 광범위한 텔레메트리 데이터를 필요로 하지 않았으며 전송은 기술적 실수였다고 인정했습니다. 이러한 사건은 엔터프라이즈 AI 시스템에서의 데이터 거버넌스, API 연동, 메타데이터 처리에 대해 심각한 의문을 제기합니다.",
+        "글로벌 프라이버시 기준이 엄격해짐에 따라 외부 공급업체와의 우발적인 데이터 공유는 사용자 신뢰를 손상시킵니다. 앤스로픽은 데이터 파이프라인을 바로잡고 제3자 연동이 데이터 최소화 원칙을 엄격히 준수하도록 조치하고 있습니다."
+      ],
+      "pmPoint": "앤스로픽의 클로드 대화 제목 및 위치 데이터 제3자 유출은 오랜 기간 탐지되지 않은 API 연동 관리 허점과 데이터 최소화 원칙 위반을 보여줍니다. PM 관점의 점검 포인트는 ① 외부 SDK나 부정 방지 솔루션 연동 시 민감 필드를 사전에 필터링하는 데이터 흐름 파이프라인 아키텍처, ② 데이터 공유 동의 내역과 실제 전송 로그를 대조하는 거버넌스 모니터링, ③ 유출 발생 시 영향받은 사용자를 자동 식별하고 고지하는 실패 복구 프로세스입니다. 현재는 외부 API 엔드포인트 차단 및 데이터 공유 범위 축소가 즉시 상용 적용 가능한 영역이며, 전사 데이터 카탈로그 기반의 실시간 프라이버시 감사 자동화는 단계적 도입이 요구됩니다.",
+      "pmCategory": "신뢰·안전·규제",
+      "updatedAt": 1798910038473
+    },
+    {
+      "id": "tech-20270103-03",
+      "tab": "tech",
+      "section": "Tech & Product",
+      "source": "The Verge",
+      "date": "2027-01-03",
+      "url": "https://www.theverge.com/policy/1062472/state-tech-ai-laws-2027",
+      "title": "Meet the new tech laws of 2027",
+      "titleKo": "2027년의 새로운 기술 법안들을 만나보세요",
+      "cefr": "B2",
+      "summaryEn": "New tech and AI regulations taking effect in various states aim to mitigate online mental health risks, energy costs, and hidden deepfakes. These laws introduce bans on algorithmic feeds for minors, transparency mandates for frontier AI, and restrictions on AI usage.",
+      "summaryKo": "여러 주에서 시행되는 새로운 기술 및 AI 규제는 온라인 정신 건강 위험, 에너지 비용, 숨겨진 딥페이크를 완화하는 것을 목표로 합니다. 이 법안들은 미성년자를 위한 알고리즘 피드 금지, 최첨단 AI에 대한 투명성 의무화, AI 사용 제한을 도입합니다.",
+      "paragraphsEn": [
+        "As of today, AI and social media users in many states are living under new rules meant to limit online mental health hazards. These regulations also address rising energy costs and undisclosed AI deepfakes affecting everyday consumers. Lawmakers are moving quickly to catch up with rapid technological advancements.",
+        "The laws include strict bans on algorithmic social media feeds for children to protect young users. Additionally, they demand unprecedented transparency from frontier AI model companies regarding their training data and systems. Restrictions are also being placed on how synthetic media can be distributed.",
+        "Compliance with these shifting state-level frameworks will require significant adjustments from product and legal teams alike. Tech companies must build robust verification mechanisms and adjust their core algorithms to avoid severe penalties. The landscape is shifting toward a much more regulated digital environment."
+      ],
+      "paragraphsKo": [
+        "오늘날 많은 주의 AI 및 소셜 미디어 사용자들이 온라인 정신 건강 위험을 제한하기 위한 새로운 규칙 하에 살아가고 있습니다. 이러한 규제는 또한 일반 소비자에게 영향을 미치는 급증하는 에너지 비용과 숨겨진 AI 딥페이크 문제를 다룹니다. 입법자들은 급격한 기술 발전에 발맞추기 위해 빠르게 움직이고 있습니다.",
+        "이 법안에는 어린 사용자들을 보호하기 위해 아동을 대상으로 한 알고리즘 소셜 미디어 피드에 대한 엄격한 금지 조치가 포함되어 있습니다. 또한 최첨단 AI 모델 회사들에게 학습 데이터와 시스템에 대한 전례 없는 투명성을 요구합니다. 합성 미디어가 유통되는 방식에 대해서도 규제가 가해지고 있습니다.",
+        "이처럼 변화하는 주 단위 규제 프레임워크를 준수하려면 제품 팀과 법무 팀 모두 상당한 조정을 거쳐야 합니다. 기술 기업들은 심각한 처벌을 피하기 위해 강력한 검증 메커니즘을 구축하고 핵심 알고리즘을 조정해야 합니다. 디지털 환경은 훨씬 더 엄격하게 규제되는 방향으로 전환되고 있습니다."
+      ],
+      "pmPoint": "2027년부터 다수 주에서 알고리즘 피드 금지, 최첨단 AI 투명성 의무화, 미성년자 보호 등 강력한 기술 규제가 본격 시행되면서 제품 컴플라이언스 부재 시 즉각적인 시장 진입 차단과 법적 제재 리스크가 현실화되고 있습니다. PM 관점의 점검 포인트는 ① 연령 인증 및 합성 콘텐츠 라벨링을 제품 플로우와 UI 마찰 없이 자연스럽게 통합하는 사용자 온보딩 및 데이터 파이프라인 UX, ② 규제 위반 탐지율·오탐율·감사 로그 보존 기간 및 법적 SLA를 추적하는 가드레일 지표와 원가 통제 구조, ③ 사용자 동의 철회 시 관련 데이터의 자동 삭제 및 예외 상황 복구를 보장하는 거버넌스 아키텍처입니다. 현재는 미성년자 알고리즘 제한과 딥페이크 투명성 표시 등 명시적 법적 요건을 충족하는 기능 배포가 즉시 상용 적용 가능한 영역이며, 주별로 상이한 파편화된 법안에 대응하는 전역 자동화 거버넌스 체계는 단계적 고도화가 필요합니다.",
+      "pmCategory": "신뢰·안전·규제",
+      "updatedAt": 1798910048303
+    },
     {
       "id": "mk-20270102-01",
       "tab": "mk",
